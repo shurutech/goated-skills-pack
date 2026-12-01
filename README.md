@@ -21,7 +21,7 @@ Each skill and hook here exists because one of these kept happening.
 
 | | What | Count |
 |---|---|---|
-| 🧠 | **Skills**: step-by-step procedures the agent follows | 12 |
+| 🧠 | **Skills**: step-by-step procedures the agent follows | 13 |
 | 🛡️ | **Hooks**: code that blocks the bad action outright | 6 |
 | 📏 | **Rules**: always-on habits for your `CLAUDE.md` / `AGENTS.md` | 1 file |
 
@@ -84,7 +84,12 @@ Use the whole chain or pick pieces.
 
 **[`module-loop`](skills/module-loop/SKILL.md)**: Redesigns one area of a web app, or makes it responsive. Builds clickable variants inside the running app for you to pick from.
 
-### 3. Everyday helpers
+### 3. Research and plans: before anyone acts on them
+
+**[`research-and-attack`](skills/research-and-attack/SKILL.md)**: For business questions such as go-to-market, pricing, positioning, competitors, customer feedback or "how do we convert these leads". The agent first grounds itself in what the product already does, charges and promises, and asks the blocking questions once. Then parallel agents research the market, tactics, real customer quotes and feature gaps, and the agent drafts a plan. Four fresh agents attack the draft as the buyer, a CFO, a code-and-legal checker and a pre-mortem. Anything published gets a second round: a cold fact-check plus a domain-expert review.
+> *Real example:* the attack cut a launch target that needed 3 times the normal trial conversion rate and removed a refund the Terms forbid. The second-round fact-check found that two "missing features" the plan wanted to build already existed in the code.
+
+### 4. Everyday helpers
 
 **[`commit-review`](skills/commit-review/SKILL.md)**: Explains a commit in plain English: what changed, whether it was needed, and whether the frontend and backend agree.
 

@@ -67,3 +67,14 @@ Your project's own design rules win over any generic guidance these skills give.
 
 Audit skills produce findings, not fixes. Each fix that follows is a normal
 change and goes back through `issue-intake` sizing.
+
+## Business research and go-to-market (example: `coreyhaines31/marketingskills`)
+
+| The task touches | Skill |
+|---|---|
+| A plan the business will act on: getting customers, converting leads, pricing, positioning | `research-and-attack` (this pack; it owns the flow, the rows below compose inside it) |
+| Real customer quotes, reviews, interviews, voice of customer | `customer-research` |
+| A full marketing or go-to-market plan document | `marketing-plan` |
+| Cold or warm outbound emails and follow-ups | `cold-email` |
+| What to charge, tiers, trials | `pricing` |
+| A competitor's prices, claims and moves | `competitor-profiling` |

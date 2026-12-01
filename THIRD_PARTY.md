@@ -18,6 +18,7 @@ Most install with the [skills CLI](https://github.com/vercel-labs/skills): `npx 
 | 3D | threejs-* (fundamentals, geometry, materials, lighting, shaders, performance, ...) | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) |
 | 3D | shader-glsl | [iart-ai/webgl-animation-skills](https://github.com/iart-ai/webgl-animation-skills) |
 | Database | sqlalchemy-alembic-expert-best-practices-code-review | [wispbit-ai/skills](https://github.com/wispbit-ai/skills) |
+| Marketing and sales | marketing-plan, customer-research, cold-email, pricing, launch, referrals, onboarding, competitor-profiling | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |
 | Discovery | find-skills | [vercel-labs/skills](https://github.com/vercel-labs/skills) |
 
 ## Included with attribution

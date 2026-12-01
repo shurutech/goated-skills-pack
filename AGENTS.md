@@ -27,6 +27,7 @@ Use this table to pick skills. The `description` field in each `SKILL.md` is the
 | [`bugfix-loop`](skills/bugfix-loop/SKILL.md) | "Fix my assigned bugs" or "next ticket" (Linear, Jira, GitHub Issues) | a builder skill; tracker access |
 | [`module-loop`](skills/module-loop/SKILL.md) | Redesigning one area of a web app, or making it responsive | a browser tool, `plan-contract` |
 | [`doc-sync`](skills/doc-sync/SKILL.md) | A change altered behaviour, routes or file names, and the docs may now be stale | none |
+| [`research-and-attack`](skills/research-and-attack/SKILL.md) | A business question needs a researched, tested plan: go-to-market, converting leads, pricing, positioning, competitors, customer feedback; or "attack this plan" | subagents and web search; optional: `customer-research` and other marketing skills (see THIRD_PARTY.md) |
 | [`commit-review`](skills/commit-review/SKILL.md) | "Explain this commit" or "was this change necessary?" | git |
 | [`ship-pr`](skills/ship-pr/SKILL.md) | Only when the user types `/ship-pr`: review, run local CI, open PRs, merge | `gh` |
 | [`standup-summary`](skills/standup-summary/SKILL.md) | "What did I do today?" | `gh`, tracker access |
