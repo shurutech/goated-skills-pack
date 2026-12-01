@@ -1,29 +1,31 @@
-# goated-skills-pack
+<p align="center">
+  <img src="assets/banner.svg" alt="goated-skills-pack: skills, hooks and rules that make AI coding agents check before they claim and plan before they build" width="100%">
+</p>
 
-**Make your AI coding agent check before it claims, plan before it builds, and get reviewed by fresh eyes.**
+<p align="center">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-5fae8c"></a>
+  <img alt="13 skills" src="https://img.shields.io/badge/skills-13-7d93c9">
+  <img alt="6 hooks" src="https://img.shields.io/badge/hooks-6-e0784f">
+  <img alt="Works with Claude Code, Codex, Cursor, Gemini CLI" src="https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Cursor%20%C2%B7%20Gemini%20CLI-555">
+</p>
 
-Skills, hooks and rules for Claude Code and other agent harnesses. MIT-licensed, not tied to any project, built from hundreds of real sessions.
+**Make your AI coding agent check before it claims, plan before it builds, and get reviewed by fresh eyes.** Skills, hooks and rules for Claude Code and other agent harnesses. MIT-licensed, not tied to any project, built from hundreds of real sessions.
+
+**Jump to:** [Why](#why) · [Quick start](#quick-start) · [How it fits together](#how-it-fits-together) · [Find what you need](#find-what-you-need) · [Skills](#skills) · [Hooks](#hooks) · [Rules](#rules) · [Other harnesses](#other-harnesses) · [More](#more)
 
 ---
 
 ## Why
 
-AI agents keep failing in the same few ways:
+AI agents keep failing in the same few ways. Each piece of this pack exists because one of these kept happening.
 
-- They say **"tests pass"** without running them.
-- They **change their answer** as soon as you ask "are you sure?"
-- They **push a PR** that then needs four follow-up fixes.
-- They let the **docs drift** away from the code.
-
-Each skill and hook here exists because one of these kept happening.
-
-## What's inside
-
-| | What | Count |
-|---|---|---|
-| 🧠 | **Skills**: step-by-step procedures the agent follows | 13 |
-| 🛡️ | **Hooks**: code that blocks the bad action outright | 6 |
-| 📏 | **Rules**: always-on habits for your `CLAUDE.md` / `AGENTS.md` | 1 file |
+| The agent... | What stops it |
+|---|---|
+| says **"tests pass"** without running them | [`claim-guard`](hooks/claim-guard.js) hook, `[V]`/`[I]` [rules](rules/CLAUDE.md) |
+| **changes its answer** as soon as you ask "are you sure?" | [`verify-claim`](skills/verify-claim/SKILL.md), [`anti-sycophancy`](skills/anti-sycophancy/SKILL.md) |
+| **pushes a PR** that then needs four follow-up fixes | [`plan-contract`](skills/plan-contract/SKILL.md), [`ship-pr`](skills/ship-pr/SKILL.md), [`ci-push-guard`](hooks/ci-push-guard.js) |
+| lets the **docs drift** away from the code | [`doc-sync`](skills/doc-sync/SKILL.md) |
+| hands you a **plan nobody tested** | [`research-and-attack`](skills/research-and-attack/SKILL.md) |
 
 ## Quick start
 
@@ -36,11 +38,64 @@ cd goated-skills-pack
 ./install.sh --hooks --rules                # plus hooks and rules
 ```
 
-**Update:** `git pull && ./install.sh`
+| | |
+|---|---|
+| **Update** | `git pull && ./install.sh` |
+| **Let your agent do it** | Tell it: *"Read AGENTS.md in this repo and set the pack up for my project."* |
+| **Not on Claude Code?** | The skills use the open `SKILL.md` format. See [Other harnesses](#other-harnesses). |
 
-**Let your agent do it:** tell it *"Read AGENTS.md in this repo and set the pack up for my project."*
+> [!TIP]
+> New here? Install [`verify-claim`](skills/verify-claim/SKILL.md) and [`anti-sycophancy`](skills/anti-sycophancy/SKILL.md) first. They need no setup and change how every answer is checked.
 
-**Not using Claude Code?** The skills use the open `SKILL.md` format. [`AGENTS.md`](AGENTS.md) covers Codex, Cursor, Gemini CLI and others.
+---
+
+## How it fits together
+
+Three layers. **Skills** are procedures the agent follows. **Hooks** are code that blocks a bad action even when the agent skips a procedure. **Rules** are habits that apply to every message.
+
+```mermaid
+flowchart TD
+    REQ(["You: 'fix this' / 'build X'"]) --> INT{{issue-intake}}
+    INT -- "medium or large change" --> PLAN[plan-contract]
+    INT -- "small change" --> BUILD[feature builder<br/>frontend or backend]
+    INT -- "assigned bugs" --> BUG[bugfix-loop]
+    INT -- "redesign or responsive" --> MOD[module-loop]
+    PLAN --> BUILD
+    BUG --> BUILD
+    MOD --> PLAN
+    BUILD --> DOCS[doc-sync]
+    DOCS --> SHIP[ship-pr]
+
+    BIZ(["You: 'how do we get customers?'"]) --> RES[research-and-attack]
+
+    subgraph ALWAYS["Always on"]
+        direction LR
+        VER[verify-claim]
+        ANTI[anti-sycophancy]
+        RULES["rules: tag claims [V] or [I]"]
+    end
+```
+
+---
+
+## Find what you need
+
+| I want to... | Use |
+|---|---|
+| Stop the agent folding when I ask "are you sure?" | [`verify-claim`](skills/verify-claim/SKILL.md) |
+| Get an honest opinion, not agreement | [`anti-sycophancy`](skills/anti-sycophancy/SKILL.md) |
+| Turn "fix this" or "build X" into a sized, de-duplicated task | [`issue-intake`](skills/issue-intake/SKILL.md) |
+| Plan a medium or large change and have it attacked before coding | [`plan-contract`](skills/plan-contract/SKILL.md) |
+| Build a frontend or backend feature end to end | [`frontend-feature-builder`](skills/frontend-feature-builder/SKILL.md) · [`backend-feature-builder`](skills/backend-feature-builder/SKILL.md) |
+| Work through my assigned bugs one by one | [`bugfix-loop`](skills/bugfix-loop/SKILL.md) |
+| Redesign a screen or make it responsive | [`module-loop`](skills/module-loop/SKILL.md) |
+| Keep docs true after a code change | [`doc-sync`](skills/doc-sync/SKILL.md) |
+| Review, run CI and merge my PRs safely | [`ship-pr`](skills/ship-pr/SKILL.md) (you type `/ship-pr`) |
+| Research a business question and get a plan that survived an attack | [`research-and-attack`](skills/research-and-attack/SKILL.md) |
+| Understand what a commit did and whether it was needed | [`commit-review`](skills/commit-review/SKILL.md) |
+| Get a verified summary of what I shipped today | [`standup-summary`](skills/standup-summary/SKILL.md) |
+| Block "tests pass" with nothing run | [`claim-guard`](hooks/claim-guard.js) hook |
+| Block pushing or merging before CI is green | [`ci-push-guard`](hooks/ci-push-guard.js) · [`main-ci-gate`](hooks/main-ci-gate.js) hooks |
 
 ---
 
@@ -50,52 +105,85 @@ cd goated-skills-pack
 
 These need no setup.
 
-**[`anti-sycophancy`](skills/anti-sycophancy/SKILL.md)**: The agent judges your claim on its own merits, gives its conclusion first, and keeps its position unless you give it a reason to change.
-> *Real example:* asked to swap loading skeletons for spinners, it pointed out the real problem: two skeletons that didn't match the shape of the content.
+| Skill | Use it when | What it does |
+|---|---|---|
+| [`anti-sycophancy`](skills/anti-sycophancy/SKILL.md) | You want an honest review or push back on an answer | Judges your claim on its merits, gives the conclusion first, and holds its position unless you give a reason to change |
+| [`verify-claim`](skills/verify-claim/SKILL.md) | You ask "are you sure?" or need a PR body checked against its diff | Restates the claim as a plain sentence and has isolated checkers try to disprove it from the source, instead of re-reading its own answer |
 
-**[`verify-claim`](skills/verify-claim/SKILL.md)**: When you ask "are you sure?", the agent restates the claim as a plain sentence and has isolated checkers try to disprove it from the source. It doesn't re-read its own earlier answer, which is what causes flip-flopping.
-> *Real example:* 11 checkers tested a plan's claims before any code was written. One claim was wrong: an endpoint didn't return a field the plan relied on. "No backend change needed" was withdrawn.
+<details>
+<summary><b>Real examples</b></summary>
+
+- **anti-sycophancy:** asked to swap loading skeletons for spinners, it pointed out the real problem: two skeletons that didn't match the shape of the content.
+- **verify-claim:** 11 checkers tested a plan's claims before any code was written. One was wrong: an endpoint didn't return a field the plan relied on, so "no backend change needed" was withdrawn.
+
+</details>
 
 ### 2. Build workflow: from "fix this" to a merged PR
 
-```
-issue-intake → plan-contract → feature builder → doc-sync → ship-pr
-                                     ↑
-                         bugfix-loop (for assigned bugs)
-```
-
 Use the whole chain or pick pieces.
 
-**[`issue-intake`](skills/issue-intake/SKILL.md)**: The front door for every request. Asks all the blocking questions at once, sizes the work, and checks for duplicate tickets and open PRs.
-> *Real example:* found that two tickets for the requested work already existed, so nothing got built twice.
+```mermaid
+flowchart LR
+    A["issue-intake<br/>ask, size, de-duplicate"] --> B["plan-contract<br/>plan, attack, freeze"]
+    B --> C["feature builder<br/>build and prove it"]
+    C --> D["doc-sync<br/>docs match code"]
+    D --> E["ship-pr<br/>review, CI, merge"]
+    F["bugfix-loop<br/>assigned bugs"] --> C
+```
 
-**[`plan-contract`](skills/plan-contract/SKILL.md)**: For medium and large changes. Investigates, checks claims against the code, and writes per-file task cards. Fresh agents attack the plan before it's frozen.
-> *Real example:* the plan attack caught a typo path that would have wiped saved data, a lookup missing its tenant scope, and an undo action without a permission check, all before any code existed.
+| Skill | Use it when | What it does |
+|---|---|---|
+| [`issue-intake`](skills/issue-intake/SKILL.md) | Any code-change request, before a branch or ticket exists | Asks all blocking questions at once, sizes the work, checks for duplicate tickets and open PRs, then routes it |
+| [`plan-contract`](skills/plan-contract/SKILL.md) | The change touches queries, endpoints, permissions, migrations, deletes or renames | Investigates, checks claims against the code, writes per-file task cards, and has fresh agents attack the plan before it's frozen |
+| [`frontend-feature-builder`](skills/frontend-feature-builder/SKILL.md) · [`backend-feature-builder`](skills/backend-feature-builder/SKILL.md) | Building or fixing a feature | Reuses what exists, verifies the API contract field by field, and proves the change in a real browser or with a real request. Reference stacks: Next.js and FastAPI |
+| [`bugfix-loop`](skills/bugfix-loop/SKILL.md) | "Fix my assigned bugs" | Pulls bugs from Linear, Jira or GitHub Issues and fixes them one branch at a time, each verified by exercising it |
+| [`doc-sync`](skills/doc-sync/SKILL.md) | A change altered behaviour, routes or file names | One agent updates every doc citing the changed files; a second, told the edits are wrong, checks them against the code |
+| [`ship-pr`](skills/ship-pr/SKILL.md) | Only when you type `/ship-pr` | Fresh-eyes review, local CI on the exact commit, then PRs opened and merged bottom-up, each merge confirmed with git |
+| [`module-loop`](skills/module-loop/SKILL.md) | Redesigning one area of a web app, or making it responsive | Builds clickable variants inside the running app for you to pick from, then plans and ships the chosen one |
 
-**[`frontend-feature-builder`](skills/frontend-feature-builder/SKILL.md)** / **[`backend-feature-builder`](skills/backend-feature-builder/SKILL.md)**: End-to-end build loops. Reuse what exists, verify the API contract field by field, and prove the change in a real browser or with a real request. Reference stacks: Next.js and FastAPI. Adapt them to yours.
+<details>
+<summary><b>Real examples</b></summary>
 
-**[`bugfix-loop`](skills/bugfix-loop/SKILL.md)**: Pulls your assigned bugs from Linear, Jira or GitHub Issues and fixes them one branch at a time. Each fix is verified by actually exercising it.
+- **issue-intake:** found that two tickets for the requested work already existed, so nothing got built twice.
+- **plan-contract:** the attack caught a typo path that would have wiped saved data, a lookup missing its tenant scope, and an undo action without a permission check, all before any code existed.
+- **doc-sync:** exists because a docs linter passed clean while about 60 facts in the docs were wrong.
+- **ship-pr:** the review caught personal data on its way into an error tracker's logs, before merge.
 
-**[`doc-sync`](skills/doc-sync/SKILL.md)**: After a change, one agent updates every doc that cites the changed files. A second agent, told the edits are wrong, checks them against the code.
-> *Why it exists:* a docs linter passed clean while about 60 facts in the docs were wrong.
+</details>
 
-**[`ship-pr`](skills/ship-pr/SKILL.md)**: Runs only when you type `/ship-pr`. Fresh-eyes review, local CI on the exact commit, then the PRs are opened and merged bottom-up. Each merge is confirmed with git.
-> *Real example:* the review caught personal data on its way into an error tracker's logs, before merge.
-
-**[`module-loop`](skills/module-loop/SKILL.md)**: Redesigns one area of a web app, or makes it responsive. Builds clickable variants inside the running app for you to pick from.
+> [!NOTE]
+> The builders start with a **"Configure for your project"** table: test commands, default branch and so on. Fill it in once, or ask your agent to.
 
 ### 3. Research and plans: before anyone acts on them
 
-**[`research-and-attack`](skills/research-and-attack/SKILL.md)**: For business questions such as go-to-market, pricing, positioning, competitors, customer feedback or "how do we convert these leads". The agent first grounds itself in what the product already does, charges and promises, and asks the blocking questions once. Then parallel agents research the market, tactics, real customer quotes and feature gaps, and the agent drafts a plan. Four fresh agents attack the draft as the buyer, a CFO, a code-and-legal checker and a pre-mortem. Anything published gets a second round: a cold fact-check plus a domain-expert review.
-> *Real example:* the attack cut a launch target that needed 3 times the normal trial conversion rate and removed a refund the Terms forbid. The second-round fact-check found that two "missing features" the plan wanted to build already existed in the code.
+```mermaid
+flowchart LR
+    G["Ground in<br/>the product"] --> Q["Ask blocking<br/>questions once"]
+    Q --> R["Research x4<br/>market, tactics,<br/>customer quotes, gaps"]
+    R --> D["Check claims,<br/>draft plan"]
+    D --> A["Attack x4<br/>buyer, CFO,<br/>code and legal, pre-mortem"]
+    A --> V["Verify the attack,<br/>revise"]
+    V --> P[Publish]
+    P --> A2["Second attack<br/>fact-check and<br/>expert review"]
+```
+
+| Skill | Use it when | What it does |
+|---|---|---|
+| [`research-and-attack`](skills/research-and-attack/SKILL.md) | Go-to-market, converting leads, pricing, positioning, competitors, customer feedback, or "attack this plan" | Grounds itself in what the product already does and promises, researches in parallel, drafts a plan, has four fresh agents attack it, and fact-checks anything it publishes |
+
+<details>
+<summary><b>Real example</b></summary>
+
+The attack cut a launch target that needed 3 times the normal trial conversion rate and removed a refund the Terms forbid. The second-round fact-check found that two "missing features" the plan wanted to build already existed in the code.
+
+</details>
 
 ### 4. Everyday helpers
 
-**[`commit-review`](skills/commit-review/SKILL.md)**: Explains a commit in plain English: what changed, whether it was needed, and whether the frontend and backend agree.
-
-**[`standup-summary`](skills/standup-summary/SKILL.md)**: A verified summary of what you shipped today, built from GitHub and your tracker.
-
-> 💡 The builders start with a **"Configure for your project"** table: test commands, default branch and so on. Fill it in once, or ask your agent to.
+| Skill | Use it when | What it does |
+|---|---|---|
+| [`commit-review`](skills/commit-review/SKILL.md) | "Explain this commit" or "was this change needed?" | Explains it in plain English: what changed, whether it was needed, and whether frontend and backend agree |
+| [`standup-summary`](skills/standup-summary/SKILL.md) | "What did I do today?" | A verified summary of what you shipped, built from GitHub and your tracker |
 
 ---
 
@@ -103,18 +191,34 @@ Use the whole chain or pick pieces.
 
 Skills are instructions, and agents sometimes skip instructions. **Hooks are code that blocks the action.** They're for Claude Code; wiring is in [`hooks/README.md`](hooks/README.md).
 
-| Hook | Stops | Born from |
-|---|---|---|
-| [`claim-guard`](hooks/claim-guard.js) | "Tests pass" with no output to prove it | Agents passing off a helper's test results as their own |
-| [`pr-claim-review`](hooks/pr-claim-review.js) | PR descriptions that don't match the diff | It caught "removed everywhere" when the item was still in a side panel |
-| [`ci-push-guard`](hooks/ci-push-guard.js) | Pushing before local CI passes on that commit | A PR that needed four follow-up fixes |
-| [`main-ci-gate`](hooks/main-ci-gate.js) | Merging while main's CI is red | One day: 25 merges, 15 cancelled and 4 failed CI runs |
-| [`heavy-job-lock`](hooks/heavy-job-lock.js) | Agents running lint and test jobs in parallel | 6 parallel lint runs, load at 51 on 15 cores |
-| [`no-ai-attribution`](hooks/no-ai-attribution.js) | AI co-author lines in commits and PRs | Teams that want a clean history |
+Where each hook fires in a normal change:
 
-The repo-specific hooks stay **off until you name your repos** in their environment variables.
+```mermaid
+flowchart LR
+    T["Run tests,<br/>lint, build"] --> C[git commit] --> P["git push /<br/>open PR"] --> M[gh pr merge]
+    R["Agent says<br/>'it works'"]
 
-**Rough edges:** `claim-guard` also fires on quoted examples. Use its escape token when you're quoting.
+    H1{{heavy-job-lock}} -.-> T
+    H2{{no-ai-attribution}} -.-> C
+    H3{{ci-push-guard}} -.-> P
+    H4{{pr-claim-review}} -.-> P
+    H5{{main-ci-gate}} -.-> M
+    H6{{claim-guard}} -.-> R
+```
+
+| Hook | Fires | Stops | Born from |
+|---|---|---|---|
+| [`claim-guard`](hooks/claim-guard.js) | When the agent finishes a reply | "Tests pass" with no output to prove it | Agents passing off a helper's test results as their own |
+| [`pr-claim-review`](hooks/pr-claim-review.js) | After a PR is created or edited | PR descriptions that don't match the diff | It caught "removed everywhere" when the item was still in a side panel |
+| [`ci-push-guard`](hooks/ci-push-guard.js) | Before `git push` / `gh pr create` | Pushing before local CI passes on that commit | A PR that needed four follow-up fixes |
+| [`main-ci-gate`](hooks/main-ci-gate.js) | Before `gh pr merge` | Merging while main's CI is red | One day: 25 merges, 15 cancelled and 4 failed CI runs |
+| [`heavy-job-lock`](hooks/heavy-job-lock.js) | Before tests, lint, typecheck, builds | Agents running heavy jobs in parallel | 6 parallel lint runs, load at 51 on 15 cores |
+| [`no-ai-attribution`](hooks/no-ai-attribution.js) | Before commits, PRs, releases, comments | AI co-author lines | Teams that want a clean history |
+
+> [!IMPORTANT]
+> The repo-specific hooks (`ci-push-guard`, `main-ci-gate`, `heavy-job-lock`) stay **off until you name your repos** in their environment variables.
+
+**Rough edge:** `claim-guard` also fires on quoted examples. Use its escape token when you're quoting.
 
 ---
 
@@ -122,17 +226,29 @@ The repo-specific hooks stay **off until you name your repos** in their environm
 
 [`rules/CLAUDE.md`](rules/CLAUDE.md) holds always-on habits. The main ones:
 
-- Tag every claim **`[V]` verified** (with proof) or **`[I]` inferred** (with what would check it).
-- **Pushback isn't evidence.** "Are you sure?" means re-check, not fold.
-- Ask the blocking questions **up front**, each with a default.
-- **Reviews go to a fresh agent**, never the one that wrote the code.
+| Rule | In practice |
+|---|---|
+| Tag every claim | **`[V]` verified** with proof, or **`[I]` inferred** with what would check it |
+| Pushback isn't evidence | "Are you sure?" means re-check the source, not fold |
+| Ask up front | All blocking questions at the start, each with a default |
+| Fresh eyes review | Reviews go to a fresh agent, never the one that wrote the code |
 
-Install with `./install.sh --rules`, or paste it into your `AGENTS.md` / `GEMINI.md` / Cursor rules.
+Install with `./install.sh --rules`, or paste the file into your `AGENTS.md` / `GEMINI.md` / Cursor rules.
+
+---
+
+## Other harnesses
+
+| Harness | How |
+|---|---|
+| **Claude Code** | `./install.sh` (add `--project` for `./.claude`, `--link` to symlink so `git pull` updates) |
+| **Codex, Gemini CLI, OpenCode, Cursor, Windsurf, Copilot** | Copy `skills/*` into the harness's skills folder, or append `rules/CLAUDE.md` to its rules file. Step by step in [`AGENTS.md`](AGENTS.md) |
+| **Hooks elsewhere** | Hooks are Claude Code only. Carry their intent over as rules, for example "never push without a green local CI run on this exact commit" |
 
 ---
 
 ## More
 
-- **Pairs well with:** superpowers, three.js, motion design and other skills, all linked in [`THIRD_PARTY.md`](THIRD_PARTY.md).
+- **Pairs well with:** superpowers, marketing, three.js, motion design and other skills, all linked in [`THIRD_PARTY.md`](THIRD_PARTY.md).
 - **Contributing:** PRs welcome. A new skill should come from a failure you actually saw and include one real example. No project-specific names.
 - **License:** MIT. `anti-sycophancy` is adapted from [mskadu/opencode-agent-skills](https://github.com/mskadu/opencode-agent-skills) (MIT).
