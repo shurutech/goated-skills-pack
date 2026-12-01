@@ -38,7 +38,7 @@ cd goated-skills-pack
 ./install.sh --hooks --rules                # plus hooks and rules
 ```
 
-| | |
+| To... | Do this |
 |---|---|
 | **Update** | `git pull && ./install.sh` |
 | **Let your agent do it** | Tell it: *"Read AGENTS.md in this repo and set the pack up for my project."* |
@@ -157,14 +157,16 @@ flowchart LR
 ### 3. Research and plans: before anyone acts on them
 
 ```mermaid
-flowchart LR
-    G["Ground in<br/>the product"] --> Q["Ask blocking<br/>questions once"]
-    Q --> R["Research x4<br/>market, tactics,<br/>customer quotes, gaps"]
-    R --> D["Check claims,<br/>draft plan"]
-    D --> A["Attack x4<br/>buyer, CFO,<br/>code and legal, pre-mortem"]
-    A --> V["Verify the attack,<br/>revise"]
-    V --> P[Publish]
-    P --> A2["Second attack<br/>fact-check and<br/>expert review"]
+flowchart TB
+    subgraph S1["1. Research"]
+        direction LR
+        G["Ground in<br/>the product"] --> Q["Ask blocking<br/>questions once"] --> R["4 agents research:<br/>market, tactics,<br/>customer quotes, gaps"] --> D["Check their claims,<br/>draft the plan"]
+    end
+    subgraph S2["2. Attack and publish"]
+        direction LR
+        A["4 fresh agents attack:<br/>buyer, CFO,<br/>code and legal, pre-mortem"] --> V["Verify the attack,<br/>revise"] --> P[Publish] --> A2["2 more agents attack<br/>what was published"]
+    end
+    S1 --> S2
 ```
 
 | Skill | Use it when | What it does |
@@ -195,15 +197,25 @@ Where each hook fires in a normal change:
 
 ```mermaid
 flowchart LR
-    T["Run tests,<br/>lint, build"] --> C[git commit] --> P["git push /<br/>open PR"] --> M[gh pr merge]
-    R["Agent says<br/>'it works'"]
+    subgraph T["1. Tests, lint, build"]
+        H1{{heavy-job-lock}}
+    end
+    subgraph C["2. git commit"]
+        H2{{no-ai-attribution}}
+    end
+    subgraph P["3. Push, open PR"]
+        direction TB
+        H3{{ci-push-guard}}
+        H4{{pr-claim-review}}
+    end
+    subgraph M["4. Merge"]
+        H5{{main-ci-gate}}
+    end
+    T --> C --> P --> M
 
-    H1{{heavy-job-lock}} -.-> T
-    H2{{no-ai-attribution}} -.-> C
-    H3{{ci-push-guard}} -.-> P
-    H4{{pr-claim-review}} -.-> P
-    H5{{main-ci-gate}} -.-> M
-    H6{{claim-guard}} -.-> R
+    subgraph R["Every reply that says 'it works'"]
+        H6{{claim-guard}}
+    end
 ```
 
 | Hook | Fires | Stops | Born from |
