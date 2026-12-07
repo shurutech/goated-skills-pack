@@ -227,6 +227,7 @@ flowchart LR
 | [`main-ci-gate`](hooks/main-ci-gate.js) | Before `gh pr merge` | Merging while main's CI is red | One day: 25 merges, 15 cancelled and 4 failed CI runs |
 | [`heavy-job-lock`](hooks/heavy-job-lock.js) | Before tests, lint, typecheck, builds | Agents running heavy jobs in parallel | 6 parallel lint runs, load at 51 on 15 cores |
 | [`no-ai-attribution`](hooks/no-ai-attribution.js) | Before commits, PRs, releases, comments | AI co-author lines | Teams that want a clean history |
+| [`pr-needs-images`](hooks/pr-needs-images.js) | After a PR is opened, before it is merged | A visible change with no before and after images | Teams that review UI from the PR page |
 
 > [!IMPORTANT]
 > The repo-specific hooks (`ci-push-guard`, `main-ci-gate`, `heavy-job-lock`) stay **off until you name your repos** in their environment variables.
