@@ -23,7 +23,7 @@ for f in glob.glob(P+'/*.jsonl')+glob.glob(P+'/*/subagents/*.jsonl'):
 M=P+'/memory'
 allf=[os.path.basename(x) for x in glob.glob(M+'/*.md')]
 never=[f for f in allf if reads[f]==0 and f!='MEMORY.md']
-print('files',len(allf),'read at least once since Nov6:',len(allf)-len(never)-1,'never read:',len(never))
+print('files',len(allf),'opened at least once in the saved sessions:',len(allf)-len(never)-1,'never read:',len(never))
 print('top reads',reads.most_common(25))
 print('top writes',writes.most_common(15))
 print('sessions reading any memory file:',len(sess_reads))

@@ -74,6 +74,8 @@ Briefs are in `references/agent-briefs.md`.
 
 ## 7. Verify the attack, then revise
 
+Write each attacker's findings to `attack.md` in the research folder as they come in (angle, finding, your verdict after checking, change made).
+
 Attackers are wrong sometimes too. For each finding that would change the plan, check the decisive fact yourself. When a finding contradicts something you said earlier, say so out loud: what you said, what is true now, and which side had a receipt.
 
 When an attacker's fix would change a public promise (price, deadline, refund, lock-in), don't adopt it silently. Make it an owner decision with a recommendation.

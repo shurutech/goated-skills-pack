@@ -5,13 +5,13 @@ txt=open(S+'/user_msgs.txt').read()
 msgs=re.findall(r'=== (\S+) (\w+)\n(.*?)(?=\n=== |\Z)',txt,flags=re.S)
 cats={
  'waiting/slow':r"waiting|too much time|taking.*time|stuck|hours? now|what is up|speed (it )?up|fasten|so long|running since|done yet|how much time",
- 'simplify':r"simple words|too much info|tmi\b|simplif|don't understand|do not understand|not able to understand|very short|crisp|one.?liner|blah",
+ 'simplify':r"simple words|too much info|tmi\b|simplif|don't understand|do not understand|not able to understand|very short|crisp|one.?liner",
  'did-you-review/be-sure':r"reviewed|review.*(properly|thorough|deep)|be (super |very )?sure|recheck|check again|thorough|are you (very )?sure|make no mistakes",
  'proper-fix/web-search':r"proper (fix|way)|right way|web ?search.*convention|convention",
  'just-do-it':r"don't ask|do not ask|handle it|permission|what are you waiting|why aren't you",
  'status?':r"where are we|what is left|what's left|progress|what next|what now|merged or not|deployed or not|deployment done|clean ?up done",
  'links':r"give me link|links? (of|to|for)|link of",
- 'skills-skipped':r"without going through the skills|used ponytail|use (the )?skills|not following the workflow|use ponytail",
+ 'skills-skipped':r"without going through the skills|use (the )?skills|not following the workflow",
  'design-reject':r"looks? (really )?bad|liked n(one|either)|didn't like|do not like|not happy|sucks|looks broken|seems to be broken|not helpful|inconsistent",
  'continue':r"^continue$",
 }

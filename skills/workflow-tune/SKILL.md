@@ -9,18 +9,21 @@ A rule that the owner has to repeat is a rule that is not loading at the moment
 it matters. This skill finds those rules from the evidence (what the owner typed), not
 from what the memory files claim, and moves each one to a place that loads.
 
-Run the scripts from the project root. They read the saved sessions for the
-current folder; set `TRANSCRIPTS=<dir>` to point elsewhere. `OUT` is a scratch folder.
+The scripts are in this skill's own `scripts/` folder (`$SKILL` below). Run them
+with the project root as the working directory. The first four read the saved
+sessions for that folder; set `TRANSCRIPTS=<dir>` to point elsewhere.
+`skill_use.py` reads every project's sessions on purpose, so a skill used in
+another project is not counted as unused. `OUT` is a scratch folder.
 
 ## 1. Measure (no edits)
 
-1. `python3 scripts/extract_messages.py $OUT` writes `user_msgs.txt` (every typed
+1. `python3 $SKILL/scripts/extract_messages.py $OUT` writes `user_msgs.txt` (every typed
    message, dated) and `stats.tsv` (per session: messages, agents, skills).
 2. Read `user_msgs.txt` in full. Keyword counts miss tone; the reading is the audit.
-3. `python3 scripts/count_nudges.py $OUT` gives nudge counts per week. Edit the
-   categories at the top to match what you read. Say the counts are rough.
-4. `python3 scripts/memory_use.py` shows which memory files were opened, and old names.
-5. `python3 scripts/skill_use.py` shows which installed skills have any sign of use.
+3. `python3 $SKILL/scripts/count_nudges.py $OUT` gives nudge counts per week. The
+   categories at the top are starter phrases: edit them to match what you read. Say the counts are rough.
+4. `python3 $SKILL/scripts/memory_use.py` shows which memory files were opened, and old names.
+5. `python3 $SKILL/scripts/skill_use.py` shows which installed skills have any sign of use.
 
 ## 2. Report in plain words
 
@@ -51,7 +54,8 @@ Stop here and wait for the owner's yes before changing anything.
 
 ## 4. Verify and close
 
-- No dead links and no unlisted files in memory (script check, not a read).
+- `python3 $SKILL/scripts/check_memory_index.py` exits 0: no dead links and no
+  unlisted files in memory.
 - Every skill named in global rules and routing tables exists.
 - Write one dated audit memory: what recurred, what moved where, where the backup is.
 - Tell the owner in plain words what changed, what was deleted and how to get it back,
