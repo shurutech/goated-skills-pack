@@ -8,9 +8,8 @@ subagent builds or reviews a PR.
 Per PR: one implementer executes the frozen `plan-contract` cards, then one
 fresh verifier checks the diff against the cards beside the fast gates, only the
 mismatched cards are fixed, then one local CI. One correctness reviewer reads the
-diff; an over-engineering reviewer is added only when no `plan-contract` plan
-was attacked for the branch (the over-engineering pass happens when the plan is
-attacked). `ship-pr` uses the same count and skips review when the head was
+diff; an over-engineering reviewer reads every diff that changes code (a plan
+attack does not replace it). `ship-pr` uses the same count and skips review when the head was
 already reviewed. Reviewers get the diff and the plan, never the author's
 reasoning, and re-check each finding against a concrete failure scenario before
 reporting. The claim audit runs once, on the PR.

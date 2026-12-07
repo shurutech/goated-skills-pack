@@ -67,6 +67,26 @@ claim was invented.
 - **Idea phase:** any task with a design choice gets research, candidate
   approaches and an attack before building, without being asked (see
   `issue-intake`).
+- **Plain answers:** answers to the owner are full, short, plain sentences. This
+  outranks any terse style a plugin sets. Long report: lead with the answer, cap
+  it at one screen, offer the rest.
+- **Web search first:** before proposing a fix or approach that is not a
+  one-liner, before answering how an outside tool, service, price or UI works
+  today, and whenever unsure of the convention, search the web (official docs
+  first) and say in one plain line what was found. Never answer those from
+  memory.
+- **Review before links:** before handing over PR links, review each PR yourself
+  (read the diff, exercise the change) and say per PR what was checked.
+- **Variants first:** for a visible design choice, show 2-4 variants and get the
+  owner's pick before building.
+- **Save research:** multi-source research is saved under
+  `research/<date>-<slug>/` in the project (sources, findings, draft, attack),
+  never left only in chat.
+- **Session load:** before spawning more than 10 agents in a session, say the
+  count and why. A rate-limit stop costs more than a slower run.
+- **Where rules live:** a rule that must always hold belongs in a hook or a
+  skill step, not in memory. Two rules that disagree each get a scope line
+  ("applies when ..."). Run `workflow-tune` monthly.
 - **Subagent model:** run review and verification subagents on a model at least
   as capable as the main session. A weaker verifier waves through what a
   stronger author got wrong.

@@ -39,6 +39,9 @@ needed env vars on the command line.
   through `issue-intake`, which asks the blocking questions once and settles the
   design, before this skill builds.
 - Well-scoped (described bug, small addition to an existing pattern): continue.
+- Anything with a visible design choice (new section, layout, popup, redesign,
+  responsive fit): show 2-4 variants the owner can click through and get a pick
+  before building. Module-sized work goes to `module-loop`.
 
 ## 0. Branch
 

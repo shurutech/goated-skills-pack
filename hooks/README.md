@@ -13,6 +13,7 @@ All hooks are plain Node (no dependencies) and fail open: bad input, a missing
 | `claim-guard.js` | Stop | If the final message says "tests pass", "build succeeds", "lint is clean" or "verified it works" and no matching command ran since the last edit, blocks once and asks for the command's output or an explicit `[I]` (inferred) tag. | Confident "it works" with nothing run behind it is the most common false claim an agent makes. |
 | `no-ai-attribution.js` | PreToolUse (Bash) | Blocks `git commit`, `gh pr create/edit`, releases and issue comments that carry `Co-Authored-By: Claude`, `Generated with Claude Code` or an `@anthropic.com` author. | For teams that don't want AI attribution in history. A preference in CLAUDE.md can be overridden by a later system message; this can't. Skip it if you want attribution. |
 | `pr-claim-review.js` | PostToolUse (Bash) | After a PR is created (or its body edited), blocks once and tells the agent to spawn a fresh-context subagent that audits every claim in the PR body against the diff (the `verify-claim` skill's PR mode). | PR bodies drift from their diffs: "frontend only" with a migration in it, "tests pass" with no run. A reviewer that did not write the PR catches it. |
+| `pr-needs-images.js` | PostToolUse and PreToolUse (Bash) | After `gh pr create`, tells the agent to add before and after images when the PR changes files people can see (tsx, css, html, svg ...). Blocks `gh pr merge` on your own such PRs until the body has an image or the line "No visual change: <why>". Skips colleagues' PRs and release PRs from main. | "Add before and after images" was a written rule and still had to be repeated. |
 | `ci-push-guard.js` | PreToolUse (Bash) | In repos you list, refuses `git push` / `gh pr create` unless a full local CI run passed on the exact HEAD (a stamp written by `bin/ci-local-stamp.sh`). | "Push and see if CI passes" wastes CI minutes and reviewer attention. Green locally first. |
 | `main-ci-gate.js` | PreToolUse (Bash) | In repos you list, refuses `gh pr merge` while the default branch's latest CI run is still running or red; re-triggers a cancelled run. `MAIN_FIX=1 gh pr merge ...` lets the fix for a red main through. | When CI cancels in-flight runs on each push, rapid merges leave a red main that can't be traced to one PR. One merge per CI result. |
 | `heavy-job-lock.js` | PreToolUse (Bash) | Under the paths you list, refuses test runs, lint, typecheck, builds and husky commits unless they go through `bin/with-lock.sh` (a machine-wide FIFO lock). | Several agent sessions running heavy gates at once can push a laptop into swap until everything times out. |
@@ -50,7 +51,8 @@ Then add the hooks you want to `~/.claude/settings.json` (or a project's
           { "type": "command", "command": "node \"$HOME/.claude/hooks/no-ai-attribution.js\"", "timeout": 5 },
           { "type": "command", "command": "node \"$HOME/.claude/hooks/ci-push-guard.js\"", "timeout": 10 },
           { "type": "command", "command": "node \"$HOME/.claude/hooks/main-ci-gate.js\"", "timeout": 10 },
-          { "type": "command", "command": "node \"$HOME/.claude/hooks/heavy-job-lock.js\"", "timeout": 5 }
+          { "type": "command", "command": "node \"$HOME/.claude/hooks/heavy-job-lock.js\"", "timeout": 5 },
+          { "type": "command", "command": "node \"$HOME/.claude/hooks/pr-needs-images.js\"", "timeout": 30 }
         ]
       }
     ],
@@ -58,7 +60,8 @@ Then add the hooks you want to `~/.claude/settings.json` (or a project's
       {
         "matcher": "Bash",
         "hooks": [
-          { "type": "command", "command": "node \"$HOME/.claude/hooks/pr-claim-review.js\"", "timeout": 10, "statusMessage": "Checking PR claims..." }
+          { "type": "command", "command": "node \"$HOME/.claude/hooks/pr-claim-review.js\"", "timeout": 10, "statusMessage": "Checking PR claims..." },
+          { "type": "command", "command": "node \"$HOME/.claude/hooks/pr-needs-images.js\"", "timeout": 30 }
         ]
       }
     ],
