@@ -29,8 +29,9 @@ Use this table to pick skills. The `description` field in each `SKILL.md` is the
 | [`doc-sync`](skills/doc-sync/SKILL.md) | A change altered behaviour, routes or file names, and the docs may now be stale | none |
 | [`research-and-attack`](skills/research-and-attack/SKILL.md) | A business question needs a researched, tested plan: go-to-market, converting leads, pricing, positioning, competitors, customer feedback; or "attack this plan" | subagents and web search; optional: `customer-research` and other marketing skills (see THIRD_PARTY.md) |
 | [`commit-review`](skills/commit-review/SKILL.md) | "Explain this commit" or "was this change necessary?" | git |
-| [`ship-pr`](skills/ship-pr/SKILL.md) | Only when the user types `/ship-pr`: review, run local CI, open PRs, merge | `gh` |
+| [`ship-pr`](skills/ship-pr/SKILL.md) | The user types `/ship-pr` or says "merge" or "raise the PR": review, run local CI, open PRs; merge only on their typed word | `gh` |
 | [`standup-summary`](skills/standup-summary/SKILL.md) | "What did I do today?" | `gh`, tracker access |
+| [`workflow-tune`](skills/workflow-tune/SKILL.md) | "What do I keep repeating?", "clean up memory and skills", or a monthly tidy | saved session transcripts, python3 |
 
 ## Install, by harness
 
@@ -60,5 +61,5 @@ git clone <this repo> && cd <repo>
 
 - Read a skill's `SKILL.md` in full before you act on it. Load its `references/` files when the skill tells you to.
 - Process skills (`issue-intake`, `plan-contract`) run before implementation skills.
-- Never invoke `ship-pr` on your own. The user starts it by typing the command.
+- `ship-pr` may open PRs on its own once a build is done. It merges only when the user typed `/ship-pr` or "merge" in this session.
 - Report what you installed and adapted, plus anything you skipped and why.

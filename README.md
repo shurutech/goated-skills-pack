@@ -90,7 +90,7 @@ flowchart TD
 | Work through my assigned bugs one by one | [`bugfix-loop`](skills/bugfix-loop/SKILL.md) |
 | Redesign a screen or make it responsive | [`module-loop`](skills/module-loop/SKILL.md) |
 | Keep docs true after a code change | [`doc-sync`](skills/doc-sync/SKILL.md) |
-| Review, run CI and merge my PRs safely | [`ship-pr`](skills/ship-pr/SKILL.md) (you type `/ship-pr`) |
+| Review, run CI and merge my PRs safely | [`ship-pr`](skills/ship-pr/SKILL.md) (type `/ship-pr` or say "merge") |
 | Research a business question and get a plan that survived an attack | [`research-and-attack`](skills/research-and-attack/SKILL.md) |
 | Understand what a commit did and whether it was needed | [`commit-review`](skills/commit-review/SKILL.md) |
 | Get a verified summary of what I shipped today | [`standup-summary`](skills/standup-summary/SKILL.md) |
@@ -138,7 +138,7 @@ flowchart LR
 | [`frontend-feature-builder`](skills/frontend-feature-builder/SKILL.md) · [`backend-feature-builder`](skills/backend-feature-builder/SKILL.md) | Building or fixing a feature | Reuses what exists, verifies the API contract field by field, and proves the change in a real browser or with a real request. Reference stacks: Next.js and FastAPI |
 | [`bugfix-loop`](skills/bugfix-loop/SKILL.md) | "Fix my assigned bugs" | Pulls bugs from Linear, Jira or GitHub Issues and fixes them one branch at a time, each verified by exercising it |
 | [`doc-sync`](skills/doc-sync/SKILL.md) | A change altered behaviour, routes or file names | One agent updates every doc citing the changed files; a second, told the edits are wrong, checks them against the code |
-| [`ship-pr`](skills/ship-pr/SKILL.md) | Only when you type `/ship-pr` | Fresh-eyes review, local CI on the exact commit, then PRs opened and merged bottom-up, each merge confirmed with git |
+| [`ship-pr`](skills/ship-pr/SKILL.md) | You type `/ship-pr` or say "merge" or "raise the PR" (it merges only on your word) | Fresh-eyes review, local CI on the exact commit, then PRs opened and merged bottom-up, each merge confirmed with git |
 | [`module-loop`](skills/module-loop/SKILL.md) | Redesigning one area of a web app, or making it responsive | Builds clickable variants inside the running app for you to pick from, then plans and ships the chosen one |
 
 <details>
@@ -186,6 +186,7 @@ The attack cut a launch target that needed 3 times the normal trial conversion r
 |---|---|---|
 | [`commit-review`](skills/commit-review/SKILL.md) | "Explain this commit" or "was this change needed?" | Explains it in plain English: what changed, whether it was needed, and whether frontend and backend agree |
 | [`standup-summary`](skills/standup-summary/SKILL.md) | "What did I do today?" | A verified summary of what you shipped, built from GitHub and your tracker |
+| [`workflow-tune`](skills/workflow-tune/SKILL.md) | "What do I keep repeating?", "clean up memory and skills", or once a month | Reads what you typed in past sessions, counts the nudges you repeat, finds unused or stale memories and skills, then fixes them with a backup first |
 
 ---
 

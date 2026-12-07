@@ -47,9 +47,18 @@ Treat every subagent claim as inferred until you have looked yourself. Spot-chec
 
 Counts that live only in the database (users, trials, leads) stay unverified unless the owner confirmed them. Say so.
 
-## 5. Draft locally first
+## 5. Save the research, then draft locally
 
-Write the draft to the scratchpad: facts, target, moves, offer, channels, product changes, positioning, and weekly numbers. The attack agents read this file. It also means the published version can carry the fixes rather than patches.
+Research is kept, never left in the chat or a temp folder. Create
+`research/<YYYY-MM-DD>-<short-slug>/` in the project root (or the folder the
+project already uses for such notes) and write:
+- `sources.md`: every URL used, one line each on what it supports, date read.
+- `findings.md`: each agent's hand-back, trimmed, with its `[V]` or UNCONFIRMED marks.
+- `draft.md`: the draft below.
+- `attack.md`: added in step 7 (angle, finding, verdict, change made).
+Update the same folder when the question is re-opened; do not start a second one.
+
+Write the draft to `draft.md` in that folder: facts, target, moves, offer, channels, product changes, positioning, and weekly numbers. The attack agents read this file. It also means the published version can carry the fixes rather than patches.
 
 Ground the target in funnel math with sourced rates. Count only what the business counts, such as cash collected, never promises.
 
@@ -94,7 +103,7 @@ Tell the owner, in plain words:
 - Open decisions, each with a default.
 - What you could not verify.
 
-Save a one-line project memory pointing at the doc and the business state it rests on, such as payment status or lead counts.
+Give the path of the saved research folder on its own line. Save a one-line project memory pointing at the doc, the research folder and the business state it rests on, such as payment status or lead counts.
 
 ## Cost note
 

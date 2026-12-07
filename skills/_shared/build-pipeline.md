@@ -33,6 +33,11 @@ every step below has a concrete command:
 
 ## 1. Orient from the code, not the docs
 
+Before proposing a fix or approach that is not a one-liner, web-search how it
+is conventionally done (official docs first, matched to the pinned versions)
+and say in one plain line what you found. A fix offered without that check gets
+the question "is this the proper fix?" every time.
+
 Read `AGENTS.md` / `CLAUDE.md` for hard constraints and the docs index for what
 the task touches. Then take facts from `origin/<default branch>` code or
 installed library source: docs, memory, prototypes and old plans are leads, not
@@ -116,9 +121,8 @@ unsure something is doc-worthy; prove each doc sentence by grep.
 
 One correctness reviewer, in a fresh context, gets only the diff
 (`git diff origin/<default branch>...HEAD`, plus `--numstat`: a `- -` row is a
-binary file). Skip it only for docs-only or test-only diffs. Add an
-over-engineering review pass only when no `plan-contract` plan was attacked for
-this branch. `ship-pr` counts the same reviewers, so a branch reviewed here is
+binary file). Skip it only for docs-only or test-only diffs. Also run an
+over-engineering review pass on every diff that changes code. `ship-pr` counts the same reviewers, so a branch reviewed here is
 not reviewed again.
 
 Round 2 covers only files the fix touched plus their direct callers. Maximum two
@@ -148,6 +152,7 @@ the owner.
 ## 10. Final summary (plain words)
 
 What changed for the user, how it was checked (one plain sentence per claim),
+what you reviewed yourself per PR (diff read, behaviour exercised),
 pre-existing breakage kept separate from your diff, what was found late, what was
 deferred. No file:line or identifiers unless asked; links on their own line.
 Anything unchecked is said to be unchecked.

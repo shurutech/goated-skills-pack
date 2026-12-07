@@ -1,13 +1,14 @@
 ---
 name: ship-pr
-description: Take every branch of work from this session from "built" to "merged into main and proven there". Reviews each branch once with fresh reviewers (skipped when the head is already reviewed and stamped), one batched fix, one local CI run on the exact head, catches up with main, opens or updates the PRs, merges bottom-up only after local CI on that head is green, verifies each merge actually reached main, moves tracker tickets to In Review, cleans up, and ends with one plain status block. User-invoked only - use when the owner types /ship-pr. `/ship-pr pr` stops after the PRs are open.
-disable-model-invocation: true
+description: Take every branch of work from this session from "built" to "merged into main and proven there". Reviews each branch once with fresh reviewers (skipped when the head is already reviewed and stamped), one batched fix, one local CI run on the exact head, catches up with main, opens or updates the PRs, merges bottom-up only after local CI on that head is green, verifies each merge actually reached main, moves tracker tickets to In Review, cleans up, and ends with one plain status block. Use when the owner types /ship-pr, or says "merge", "merge it", "ship it", "raise the PR", or when a build has finished and its PR is not open yet. Started without a typed "merge" or /ship-pr it runs as `/ship-pr pr`: it stops after the PRs are open.
 ---
 
 # Ship PR
 
-Typing /ship-pr is the go-ahead for the whole chain: do not stop to ask between
-steps. Rules that hold throughout:
+Typing /ship-pr, or the word "merge" about this work, is the go-ahead for the
+whole chain: do not stop to ask between steps. If you started this skill
+yourself (a build finished, or the owner said "raise the PR"), run `/ship-pr pr`
+only: no merge. Rules that hold throughout:
 
 - Commit, push, open or update PRs, and clean up without asking, once the
   branch's local gates are green. Never end a turn on "say go" for these.
@@ -81,8 +82,8 @@ below):
   verifier ran on this head), the repo's AGENTS.md / CLAUDE.md rules, PR size,
   and anything that belongs in another PR.
 - Reviewer 2: an over-engineering review (what can be deleted, what reinvents
-  the stdlib or an existing helper), only when no `plan-contract` plan was
-  attacked for this branch.
+  the stdlib or an existing helper) on every diff that changes code. A plan
+  attack does not replace it.
 - A docs-only or test-only diff needs no diff reviewer.
 
 Real findings go to one implementer pass. Round 2 reviews the files that fix
@@ -145,6 +146,10 @@ Plain words, short. Also write this block after a context compaction.
 - Next step.
 - What it is waiting on, if anything.
 
+Per PR also say what you reviewed yourself (diff read, behaviour exercised),
+so the owner never has to ask "did you review each one?". PR links go on their
+own lines.
+
 Then one line each for anything held back, anything another session owns, and
 tickets spun off. If the change is ready for staging, offer a staging deploy in
-one sentence; never run it yourself.
+one sentence; run it only when the owner typed a deploy ask in this session.
