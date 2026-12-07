@@ -4,8 +4,8 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-5fae8c"></a>
-  <img alt="13 skills" src="https://img.shields.io/badge/skills-13-7d93c9">
-  <img alt="6 hooks" src="https://img.shields.io/badge/hooks-6-e0784f">
+  <img alt="14 skills" src="https://img.shields.io/badge/skills-14-7d93c9">
+  <img alt="7 hooks" src="https://img.shields.io/badge/hooks-7-e0784f">
   <img alt="Works with Claude Code, Codex, Cursor, Gemini CLI" src="https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Cursor%20%C2%B7%20Gemini%20CLI-555">
 </p>
 
@@ -67,6 +67,10 @@ flowchart TD
     DOCS --> SHIP[ship-pr]
 
     BIZ(["You: 'how do we get customers?'"]) --> RES[research-and-attack]
+    RES --> SAVE[("research/ folder<br/>sources, findings, attack")]
+
+    TUNE(["You: 'what do I keep repeating?'"]) --> WT[workflow-tune]
+    WT --> FIX["memory, skills and rules<br/>tidied, backup first"]
 
     subgraph ALWAYS["Always on"]
         direction LR
@@ -127,7 +131,7 @@ flowchart LR
     A["issue-intake<br/>ask, size, de-duplicate"] --> B["plan-contract<br/>plan, attack, freeze"]
     B --> C["feature builder<br/>build and prove it"]
     C --> D["doc-sync<br/>docs match code"]
-    D --> E["ship-pr<br/>review, CI, merge"]
+    D --> E["ship-pr<br/>review, CI, PR;<br/>merge on your word"]
     F["bugfix-loop<br/>assigned bugs"] --> C
 ```
 
@@ -160,7 +164,7 @@ flowchart LR
 flowchart TB
     subgraph S1["1. Research"]
         direction LR
-        G["Ground in<br/>the product"] --> Q["Ask blocking<br/>questions once"] --> R["4 agents research:<br/>market, tactics,<br/>customer quotes, gaps"] --> D["Check their claims,<br/>draft the plan"]
+        G["Ground in<br/>the product"] --> Q["Ask blocking<br/>questions once"] --> R["4 agents research:<br/>market, tactics,<br/>customer quotes, gaps"] --> D["Check their claims,<br/>save the research,<br/>draft the plan"]
     end
     subgraph S2["2. Attack and publish"]
         direction LR
@@ -208,9 +212,12 @@ flowchart LR
         direction TB
         H3{{ci-push-guard}}
         H4{{pr-claim-review}}
+        H7{{pr-needs-images<br/>asks for images}}
     end
     subgraph M["4. Merge"]
+        direction TB
         H5{{main-ci-gate}}
+        H8{{pr-needs-images<br/>blocks without them}}
     end
     T --> C --> P --> M
 
