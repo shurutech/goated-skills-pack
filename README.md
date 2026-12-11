@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-5fae8c"></a>
-  <img alt="14 skills" src="https://img.shields.io/badge/skills-14-7d93c9">
+  <img alt="15 skills" src="https://img.shields.io/badge/skills-15-7d93c9">
   <img alt="7 hooks" src="https://img.shields.io/badge/hooks-7-e0784f">
   <img alt="Works with Claude Code, Codex, Cursor, Gemini CLI" src="https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Cursor%20%C2%B7%20Gemini%20CLI-555">
 </p>
@@ -65,6 +65,7 @@ flowchart TD
     MOD --> PLAN
     BUILD --> DOCS[doc-sync]
     DOCS --> SHIP[ship-pr]
+    SHIP -- "after a deploy" --> VD[verify-deploy]
 
     BIZ(["You: 'how do we get customers?'"]) --> RES[research-and-attack]
     RES --> SAVE[("research/ folder<br/>sources, findings, attack")]
@@ -95,6 +96,7 @@ flowchart TD
 | Redesign a screen or make it responsive | [`module-loop`](skills/module-loop/SKILL.md) |
 | Keep docs true after a code change | [`doc-sync`](skills/doc-sync/SKILL.md) |
 | Review, run CI and merge my PRs safely | [`ship-pr`](skills/ship-pr/SKILL.md) (type `/ship-pr` or say "merge") |
+| Check a deploy really works in a browser before calling it live | [`verify-deploy`](skills/verify-deploy/SKILL.md) |
 | Research a business question and get a plan that survived an attack | [`research-and-attack`](skills/research-and-attack/SKILL.md) |
 | Understand what a commit did and whether it was needed | [`commit-review`](skills/commit-review/SKILL.md) |
 | Get a verified summary of what I shipped today | [`standup-summary`](skills/standup-summary/SKILL.md) |
@@ -132,6 +134,7 @@ flowchart LR
     B --> C["feature builder<br/>build and prove it"]
     C --> D["doc-sync<br/>docs match code"]
     D --> E["ship-pr<br/>review, CI, PR;<br/>merge on your word"]
+    E --> G["verify-deploy<br/>open the deployed site,<br/>check pages and the change"]
     F["bugfix-loop<br/>assigned bugs"] --> C
 ```
 
@@ -140,9 +143,10 @@ flowchart LR
 | [`issue-intake`](skills/issue-intake/SKILL.md) | Any code-change request, before a branch or ticket exists | Asks all blocking questions at once, sizes the work, checks for duplicate tickets and open PRs, then routes it |
 | [`plan-contract`](skills/plan-contract/SKILL.md) | The change touches queries, endpoints, permissions, migrations, deletes or renames | Investigates, checks claims against the code, writes per-file task cards, and has fresh agents attack the plan before it's frozen |
 | [`frontend-feature-builder`](skills/frontend-feature-builder/SKILL.md) · [`backend-feature-builder`](skills/backend-feature-builder/SKILL.md) | Building or fixing a feature | Reuses what exists, verifies the API contract field by field, and proves the change in a real browser or with a real request. Reference stacks: Next.js and FastAPI |
-| [`bugfix-loop`](skills/bugfix-loop/SKILL.md) | "Fix my assigned bugs" | Pulls bugs from Linear, Jira or GitHub Issues and fixes them one branch at a time, each verified by exercising it |
+| [`bugfix-loop`](skills/bugfix-loop/SKILL.md) | "Fix my assigned bugs" | Pulls bugs from Linear, Jira or GitHub Issues and fixes them one branch at a time, each verified by exercising it and leaving a permanent test built from the reporter's steps |
 | [`doc-sync`](skills/doc-sync/SKILL.md) | A change altered behaviour, routes or file names | One agent updates every doc citing the changed files; a second, told the edits are wrong, checks them against the code |
 | [`ship-pr`](skills/ship-pr/SKILL.md) | You type `/ship-pr` or say "merge" or "raise the PR" (it merges only on your word) | Fresh-eyes review, local CI on the exact commit, then PRs opened and merged bottom-up, each merge confirmed with git |
+| [`verify-deploy`](skills/verify-deploy/SKILL.md) | A deploy just finished, or "is it working on staging?" | Opens the deployed site in a headless browser, loads your key pages plus the changed ones, fails on errors, failed requests, blank pages or a bounce to sign-in, then exercises the change itself |
 | [`module-loop`](skills/module-loop/SKILL.md) | Redesigning one area of a web app, or making it responsive | Builds clickable variants inside the running app for you to pick from, then plans and ships the chosen one |
 
 <details>

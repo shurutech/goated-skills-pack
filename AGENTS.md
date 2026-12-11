@@ -30,6 +30,7 @@ Use this table to pick skills. The `description` field in each `SKILL.md` is the
 | [`research-and-attack`](skills/research-and-attack/SKILL.md) | A business question needs a researched, tested plan: go-to-market, converting leads, pricing, positioning, competitors, customer feedback; or "attack this plan" | subagents and web search; optional: `customer-research` and other marketing skills (see THIRD_PARTY.md) |
 | [`commit-review`](skills/commit-review/SKILL.md) | "Explain this commit" or "was this change necessary?" | git |
 | [`ship-pr`](skills/ship-pr/SKILL.md) | The user types `/ship-pr` or says "merge" or "raise the PR": review, run local CI, open PRs; merge only on their typed word | `gh` |
+| [`verify-deploy`](skills/verify-deploy/SKILL.md) | A deploy to staging, a preview or production just finished, or "is it working there?" | a browser tool; Playwright for the page sweep script |
 | [`standup-summary`](skills/standup-summary/SKILL.md) | "What did I do today?" | `gh`, tracker access |
 | [`workflow-tune`](skills/workflow-tune/SKILL.md) | "What do I keep repeating?", "clean up memory and skills", or a monthly tidy | saved session transcripts, python3 |
 

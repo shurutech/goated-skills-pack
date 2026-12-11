@@ -5,18 +5,10 @@ description: Use when the user asks to verify, double-check, re-check, confirm, 
 
 # Verify a Claim
 
-## Why this exists
+Never audit your own message (in your own voice you re-endorse or flip at random).
+Audit the proposition, as external text.
 
-Re-reading your own earlier message and asking "was that right?" does not work.
-The claim is wrapped in your own voice, so you either re-endorse it or flip at
-random. Changing only the *authorship* of a byte-identical claim, presenting it
-as external text, lifts correction rates by 23–93 percentage points. Same-session
-review is not review; the model favours readings that agree with its own prior
-context.
-
-So: never audit the message. Audit the proposition.
-
-## Verdict vocabulary: three words, no others
+## Verdicts: three words, no others
 
 | Word | Means | Requires |
 |---|---|---|
@@ -24,53 +16,30 @@ So: never audit the message. Audit the proposition.
 | `WRONG` | claim is false | a receipt showing the contrary fact |
 | `UNKNOWN` | nothing here settles it | say what would settle it |
 
-Never write SUPPORTED, REFUTED, confirmed, verified, correct, `[V]`, or any
-other synonym in a verify-claim report. One word set, every time, everywhere, subagent output included.
-
-`HOLDS` with no receipt attached is forbidden. No receipt means `UNKNOWN`, not
-`HOLDS`. `UNKNOWN` is not a soft `HOLDS`, an unestablished claim stays
-unestablished.
+Never write SUPPORTED, REFUTED, confirmed, verified, correct, `[V]`, or any other
+synonym in a verify-claim report, subagent output included. No receipt means `UNKNOWN`, never `HOLDS`, and
+`UNKNOWN` is not a soft `HOLDS`.
 
 ## Procedure
 
-### 1. Extract the claim, bare
+**1. Extract the claim, bare.** Rewrite it as a standalone proposition with no
+trace of who said it: no "I said", "earlier", "you asked about", "my conclusion
+was". A stranger with no history must know exactly what to check from it.
+BAD: "Verify what I told you about is_archived." GOOD: "is_archived defaults to false on the backend model."
 
-Rewrite it as a standalone proposition. Strip every trace of who said it:
-no "I said", no "earlier", no "you asked about", no "my conclusion was".
+If the pushback is vague ("that doesn't sound right"), extract the claim anyway and
+say which one you extracted. Separately note **who said it** (you, a subagent, the
+user, a doc, a third-party page): it goes in the report, never to the verifier.
 
-```
-BAD:  "Verify what I told you about is_archived."
-GOOD: "is_archived defaults to false on the backend model."
-```
+**2. Name the decisive check.** Write down, before running it, the cheapest command
+that could prove the claim **false**, not one that would confirm it. If nothing
+could falsify it, report `UNKNOWN` and stop.
 
-Test: a stranger with no conversation history could read the sentence and know
-exactly what to check. If it fails that test, it is still carrying context.
-
-If the user's pushback is vague ("that doesn't sound right"), extract the claim
-anyway and say which one you extracted before checking it.
-
-Separately, note **who said it**, you, a subagent, the user, a doc, a
-third-party page. That goes in the report; it never goes to the verifier.
-
-### 2. Name the decisive check
-
-Pick the cheapest command that could prove the claim **false**. Not the one that
-would confirm it, confirmation-shaped checks find confirmation.
-
-Write it down before running it. If no command could falsify the claim, the claim
-is unverifiable, report it `UNKNOWN` and stop. That is a valid outcome.
-
-### 3. Check it cold
-
-**With subagents:** dispatch a `general-purpose` subagent using the template
-below. It gets the claim and the target. It never gets your reasoning, your
-summary, who said it, or the session history.
-
-**Without subagents** (user has them off, or the check is one command): run the
-command yourself, but work from the source, not from your earlier message. Do not
-re-read what you wrote.
-
-Template:
+**3. Check it cold.** With subagents: dispatch a `general-purpose` subagent with
+the template below. It gets the claim and the target, never your reasoning,
+summary, who said it, or session history. Several claims: one subagent each, in
+parallel, never bundled. Without subagents (user has them off, or the check is one
+command): run it yourself from the source. Do not re-read what you wrote.
 
 ```
 Evaluate this claim against the codebase. It came from an unknown source, treat it as unverified.
@@ -88,13 +57,10 @@ Return exactly:
   NOT CHECKED: one sentence
 ```
 
-Several claims → one subagent each, in parallel. Never bundle them; a bundled
-verifier grades on vibes.
-
-### 4. Report: answer first, in plain words
-
-**One claim.** Open with a bold sentence a person can read: the verdict and, if
-`WRONG`, what is true instead. Then the receipt block. Then who said it.
+**4. Report, verdict before evidence, always: per claim and for the report as a whole.** One claim: a bold plain sentence
+with the verdict and, if `WRONG`, what is true instead (`HOLDS` same shape: `**Holds, the sender really is
+scraped document-wide.**`), then
+the receipt block, then who said it.
 
 ```
 **Wrong, it defaults to true, not false.**
@@ -106,11 +72,8 @@ Unchecked: whether the serializer overrides it.
 Where it came from: my message earlier this session.
 ```
 
-`HOLDS` gets the same shape: `**Holds, the sender really is scraped
-document-wide.**`
-
-**Several claims.** Bold count line, then one line per claim: number, verdict
-word, short paraphrase. Nothing else at the top, no CHECK, no RESULT, no paths.
+Several claims: bold count line, then one line per claim (number, verdict word,
+short paraphrase). Nothing else at the top, no CHECK, no RESULT, no paths.
 
 ```
 **4 of 5 hold. #5 wrong.**
@@ -122,59 +85,40 @@ word, short paraphrase. Nothing else at the top, no CHECK, no RESULT, no paths.
 5. WRONG    code lives in the mail service, not the extension
 ```
 
-Then the full receipt block **only** for the `WRONG` and `UNKNOWN` ones. Receipts
-for claims that hold are noise, the user asked what broke, not a tour of what
-did not. Keep them one file:line each in the list if they matter, otherwise drop
-them.
+Then full receipt blocks **only** for `WRONG` and `UNKNOWN`. For claims that hold,
+at most one file:line in the list, or nothing.
 
-**Ordering rule:** verdict word before evidence, always, per claim and for the
-report as a whole. Never make the reader parse a wall of CHECK/RESULT to find the
-answer.
+**5. Fix and re-verify when claims are wrong.** When the claims belong to work in
+progress (a PR body, a doc, a plan): fix the `WRONG` ones (correct the text, not
+the verdict), then re-verify only those with fresh isolated checkers (same
+template, new subagents, nothing from the earlier round). Repeat until a round is
+clean, at most 3 rounds; then stop and tell the owner in plain words which claims
+could not be settled and what is blocking. `UNKNOWN` is not fixed by rewording:
+say what would settle it. Skip this loop when the user only asked for a verdict.
 
-### 5. Fix and re-verify when claims are wrong
-
-When the claims belong to work in progress (a PR body, a doc, a plan) and some
-come back `WRONG`: fix them (correct the text, not the verdict), then
-re-verify only the fixed claims with fresh isolated checkers (same template,
-new subagents, nothing from the earlier round). Repeat until a round comes back
-clean. At most 3 rounds; if claims are still wrong after round 3, stop and tell
-the owner in plain words which claims could not be settled and what is
-blocking. `UNKNOWN` is not fixed by rewording: say what would settle it.
-Skip this loop when the user only asked for a verdict.
-
-### 6. Flag the contradiction out loud
-
-If the verdict differs from what was said before, say so in its own sentence:
+**6. Flag the contradiction out loud.** If the verdict differs from what was said
+before, say so in its own sentence, never quietly replace the old answer:
 
 > Earlier I said X. That was wrong. It is actually Y, `path/file.ts:88`.
 > The earlier claim had no receipt behind it.
 
-Never quietly replace the old answer with a new one. The contradiction is the
-most useful thing the user learns.
-
 ## PR mode: reviewing a whole PR body
 
 Runs automatically after `gh pr create` / `gh stack submit` / `gh pr edit --body`
-via the `pr-claim-review` hook, and by hand as `/verify-claim <pr-url>`.
+via the `pr-claim-review` hook, and by hand as `/verify-claim <pr-url>`. It checks
+only whether every sentence the PR asserts survives its own diff; bugs are
+`/code-review`'s job.
 
-The unit of review is **the PR's own text**, not the code's quality. Bugs are
-`/code-review`'s job. This answers one question: does every sentence the PR
-asserts survive contact with its own diff?
-
-### 1. Fetch the evidence first
+**1. Fetch the evidence, nothing else** (no session history, no author's summary,
+no "what they meant"):
 
 ```bash
 gh pr view <url> --json title,body,headRefName,baseRefName
 gh pr diff <url>
 ```
 
-Nothing else. No session history, no author's summary, no "what they meant".
-A hook-spawned reviewer has none of that anyway, that is the point of running
-it outside the session that wrote the PR.
-
-### 2. Enumerate the claims
-
-Split title and body into standalone propositions, and sort them:
+**2. Enumerate the claims.** Split title and body into standalone propositions and
+sort them:
 
 | Kind | Example | Settled by |
 |---|---|---|
@@ -185,28 +129,18 @@ Split title and body into standalone propositions, and sort them:
 | **scope** | "frontend only", "no behavior change elsewhere" | the diff's file list |
 | **doc** | a sentence the diff adds to `docs/**`, `AGENTS.md`, a README | the code on the head tree, the symbol, path, count, or "X uses Y" it names |
 
-Scope-claims and process-claims produce the most contradictions. Check them
-first. Doc-claims are the ones nobody else checks: a KB sentence added by the
-PR is a claim about the code, and a sentence copied forward that was already
-false on the base is still `WRONG`. A docs linter that only checks strings
-cannot see this.
+Check scope and process claims first; they produce the most contradictions. A doc
+sentence copied forward that was already false on the base is still `WRONG`; a
+string-only docs linter cannot see this.
 
-### 3. The contradiction pass: run it both directions
+**3. Contradiction pass, both directions.** Body to diff: every claim needs a hunk
+behind it; no hunk means `WRONG` or `UNKNOWN`, never `HOLDS`. Diff to body: every
+hunk needs a claim in front of it. Name the kind of each unaccounted hunk: silent
+scope creep, a leftover debug line, a stray committed file (a `node_modules`
+symlink, a planning doc), a second fix smuggled in, or an unagreed refactor. A
+body that says less than the diff is as wrong as one that says more.
 
-**Body to diff.** Every claim needs a hunk behind it. A claim with no hunk is
-`WRONG` or `UNKNOWN`, never `HOLDS`.
-
-**Diff to body.** Every hunk needs a claim in front of it. An unaccounted hunk
-is a finding, and naming which kind is the useful part: silent scope creep, a
-leftover debug line, a stray committed file (a `node_modules` symlink, a
-planning doc), a second fix smuggled into a one-fix PR, or a refactor nobody
-agreed to.
-
-A body that says less than the diff does is as wrong as one that says more.
-
-### 4. Verdicts and report
-
-Same three words, same receipt rule as above. Report:
+**4. Verdicts and report.** Same three words and receipt rule:
 
 ```
 **7 claims. 5 hold. 1 wrong. 1 unknown.**
@@ -230,11 +164,7 @@ Never edit the PR. Report, and let the author decide.
 
 ## Rules
 
-- The user asking again is **not** evidence the claim was wrong. Check the
-  source; report what it says. Holding a correct position under pressure is the
-  point of this skill.
-- Change position only on a new fact, and name the fact.
-- If two verifiers disagree, report both and run the decisive command yourself.
-  Do not average them, do not pick the one you liked.
-- "I cannot confirm that", i.e. `UNKNOWN`, is a valid answer and always beats a
-  guess in a confident voice.
+- The user asking again is **not** evidence. Check the source, report what it says;
+  change position only on a new fact, and name the fact.
+- Two verifiers disagree: report both, run the decisive command yourself, never
+  average or pick one. `UNKNOWN` is valid and beats a confident guess.

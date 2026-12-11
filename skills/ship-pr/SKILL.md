@@ -142,7 +142,8 @@ Plain words, short. Also write this block after a context compaction.
 
 - PRs: per PR, one plain line of what it does, reviewed (yes/no), CI (green/red/
   running), merged into main (merge-base result, not GitHub's MERGED), deployed
-  (staging run id and sha, or "not deployed").
+  (staging run id and sha, or "not deployed"), and for a deploy the
+  `verify-deploy` result (pages passed, change exercised, or what is unchecked).
 - Next step.
 - What it is waiting on, if anything.
 
@@ -153,3 +154,4 @@ own lines.
 Then one line each for anything held back, anything another session owns, and
 tickets spun off. If the change is ready for staging, offer a staging deploy in
 one sentence; run it only when the owner typed a deploy ask in this session.
+When a deploy finishes, run `verify-deploy` before this status block.
