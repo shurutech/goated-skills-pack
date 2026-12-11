@@ -4,12 +4,14 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-5fae8c"></a>
-  <img alt="15 skills" src="https://img.shields.io/badge/skills-15-7d93c9">
+  <img alt="16 skills" src="https://img.shields.io/badge/skills-16-7d93c9">
   <img alt="7 hooks" src="https://img.shields.io/badge/hooks-7-e0784f">
   <img alt="Works with Claude Code, Codex, Cursor, Gemini CLI" src="https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Cursor%20%C2%B7%20Gemini%20CLI-555">
 </p>
 
 **Make your AI coding agent check before it claims, plan before it builds, and get reviewed by fresh eyes.** Skills, hooks and rules for Claude Code and other agent harnesses. MIT-licensed, not tied to any project, built from hundreds of real sessions.
+
+**Website:** https://shurutech.github.io/goated-skills-pack/
 
 **Jump to:** [Why](#why) · [Quick start](#quick-start) · [How it fits together](#how-it-fits-together) · [Find what you need](#find-what-you-need) · [Skills](#skills) · [Hooks](#hooks) · [Rules](#rules) · [Other harnesses](#other-harnesses) · [More](#more)
 
@@ -94,6 +96,7 @@ flowchart TD
 | Build a frontend or backend feature end to end | [`frontend-feature-builder`](skills/frontend-feature-builder/SKILL.md) · [`backend-feature-builder`](skills/backend-feature-builder/SKILL.md) |
 | Work through my assigned bugs one by one | [`bugfix-loop`](skills/bugfix-loop/SKILL.md) |
 | Redesign a screen or make it responsive | [`module-loop`](skills/module-loop/SKILL.md) |
+| Catch alignment, spacing and fit problems before the user does | [`ui-self-audit`](skills/ui-self-audit/SKILL.md) |
 | Keep docs true after a code change | [`doc-sync`](skills/doc-sync/SKILL.md) |
 | Review, run CI and merge my PRs safely | [`ship-pr`](skills/ship-pr/SKILL.md) (type `/ship-pr` or say "merge") |
 | Check a deploy really works in a browser before calling it live | [`verify-deploy`](skills/verify-deploy/SKILL.md) |
@@ -148,6 +151,7 @@ flowchart LR
 | [`ship-pr`](skills/ship-pr/SKILL.md) | You type `/ship-pr` or say "merge" or "raise the PR" (it merges only on your word) | Fresh-eyes review, local CI on the exact commit, then PRs opened and merged bottom-up, each merge confirmed with git |
 | [`verify-deploy`](skills/verify-deploy/SKILL.md) | A deploy just finished, or "is it working on staging?" | Opens the deployed site in a headless browser, loads your key pages plus the changed ones, fails on errors, failed requests, blank pages or a bounce to sign-in, then exercises the change itself |
 | [`module-loop`](skills/module-loop/SKILL.md) | Redesigning one area of a web app, or making it responsive | Builds clickable variants inside the running app for you to pick from, then plans and ships the chosen one |
+| [`ui-self-audit`](skills/ui-self-audit/SKILL.md) | Before handing back any visual change, or when you report a layout problem | Lists every section and state, measures edges, centring, fit and tap targets at six screen sizes plus yours, writes the full list, then fixes it in one pass |
 
 <details>
 <summary><b>Real examples</b></summary>
