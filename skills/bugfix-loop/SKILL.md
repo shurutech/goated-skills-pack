@@ -70,8 +70,9 @@ A green typecheck or build is necessary, not sufficient.
 
 - Static checks; on the backend scoped to the files you touched (a whole-repo run buries real problems in old backlog).
 - Reproduce the bug first for a real before/after.
+- Every fix leaves a permanent test built from the report: the reporter's own steps and expected result, named after the ticket, red before the fix and green after. Use the lowest layer that still shows what the reporter saw: a unit test when one function was wrong, a browser spec when the symptom needs the page (several components, refresh or navigation, cached data, timezone, viewport). A bug that has come back before always gets a browser spec. Your one-off browser run is evidence for the PR, not this test: it stops nothing from coming back.
 - UI: dev server plus backend, then exercise the fix with browser automation, including the regression modes the bug implies (deep-link, refresh and back for URL state; longer-than-usual data for layout; render and auto-dismiss for toasts). Show the owner something they can click (a before/after switch, see `module-loop/references/live-artifact.md`), not just screenshots.
-- API: module tests then the full suite, with a test that fails without the fix. Then a real authenticated request against the running server, reading the body; confirm a new or changed route is registered in the live schema. For side effects query the database and confirm the rows. For a leak or permissions bug, verify with a second tenant's or another role's credentials.
+- API: module tests then the full suite, including the permanent test above. Then a real authenticated request against the running server, reading the body; confirm a new or changed route is registered in the live schema. For side effects query the database and confirm the rows. For a leak or permissions bug, verify with a second tenant's or another role's credentials.
 - Revert any test data you created in a shared environment.
 - If the owner reports it still looks wrong, reproduce their exact report before explaining.
 
