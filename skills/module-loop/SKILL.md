@@ -42,6 +42,7 @@ Before any variant exists, run `references/research-routine.md` part A: web-sear
 - Ask in pictures and plain words, not identifiers.
 - Mock data comes from the real serializer / response shapes, read in the backend, never invented fields. Copy is a claim too: no provenance line ("scored on…") the backend does not support.
 - Before each round goes out, check it against `references/what-the-owner-looks-for.md`. Fix any miss first.
+- Before each round goes out, run `ui-self-audit` on every variant: whole page, every state, the owner's screen size, measured edges and centre.
 - Verify colours and sizes by computed style, not by eye. Park the cursor somewhere neutral before a screenshot (a hovered button can read as disabled).
 
 ## Preview rules

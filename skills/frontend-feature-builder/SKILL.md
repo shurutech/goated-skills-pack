@@ -106,7 +106,8 @@ lines with a sibling test; delete what you replace. Pinned-stack gotchas:
 can click (a preview deploy, a static export with mocked data, or a hosted
 artifact with variants behind a switch), not only screenshots. Rebase onto a
 fresh `origin/<default branch>` before building the preview. Screenshots are
-only your own check.
+only your own check. Before any visual change goes back, run `ui-self-audit`
+(whole page, every state, the user's real screen size, measured, then one fix pass).
 
 **Hands-on check (pipeline step 4).** Dev server, then click through the golden
 path and the edge states (empty, error, role boundaries, responsive widths). Use

@@ -1,0 +1,76 @@
+// Usage: node audit.mjs <url> <out-dir> [dir-with-node_modules-holding-playwright]
+// Per viewport: console errors, sideways scroll, text cut by the fold, sections
+// off the shared content edges, small tap targets, and a full-page screenshot with edge and centre guides.
+import { createRequire } from "module";
+import { mkdirSync } from "fs";
+const [url, out = "audit-out", pw = process.cwd()] = process.argv.slice(2);
+if (!url) { console.error("usage: node audit.mjs <url> <out-dir> [playwright-dir]"); process.exit(2); }
+const { chromium } = createRequire(pw + "/")("playwright");
+mkdirSync(out, { recursive: true });
+const VIEWPORTS = [[1920, 1080], [1440, 900], [1146, 675], [1280, 720], [768, 1024], [390, 844]];
+const browser = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
+for (const [w, h] of VIEWPORTS) {
+  const page = await browser.newPage({ viewport: { width: w, height: h } });
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+  await page.goto(url, { waitUntil: "networkidle" });
+  // scroll through once so scroll-triggered content renders
+  for (let y = 0; y < (await page.evaluate(() => document.body.scrollHeight)); y += h / 2) {
+    await page.evaluate((y) => scrollTo(0, y), y); await page.waitForTimeout(120);
+  }
+  await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(400);
+  const r = await page.evaluate(() => {
+    const vis = (el) => { const s = getComputedStyle(el), b = el.getBoundingClientRect();
+      return s.visibility !== "hidden" && s.display !== "none" && +s.opacity > 0 && b.width > 0 && b.height > 0; };
+    // a section's columns: walk down single-child wrappers, then take the in-flow children
+    const columns = (el) => { let c = el;
+      while ([...c.children].filter(vis).length === 1) c = [...c.children].find(vis);
+      return [...c.children].filter((k) => vis(k) && !["absolute", "fixed"].includes(getComputedStyle(k).position)); };
+    const sections = [...document.querySelectorAll("header, section, footer")]
+      .filter((s) => vis(s) && !s.parentElement.closest("header, section, footer")).map((s) => {
+      let l = Infinity, r = -Infinity;
+      for (const k of columns(s)) { const b = k.getBoundingClientRect(); l = Math.min(l, b.left); r = Math.max(r, b.right); }
+      const b = s.getBoundingClientRect();
+      return { id: s.id || s.className.split(" ")[0] || s.tagName, top: Math.round(b.top + scrollY), left: Math.round(l), right: Math.round(r) };
+    });
+    const cut = [...document.querySelectorAll("h1,h2,h3,p,a,button,pre,label")].filter(vis)
+      .filter((el) => { const b = el.getBoundingClientRect(); return b.top < innerHeight && b.bottom > innerHeight; })
+      .map((el) => el.textContent.trim().slice(0, 30));
+    const small = [...document.querySelectorAll("a,button,input,select,[role=button]")].filter(vis)
+      .map((el) => [el.textContent.trim().slice(0, 24) || el.getAttribute("aria-label") || el.tagName, el.getBoundingClientRect()])
+      .filter(([, b]) => b.height < 44 || b.width < 44).map(([t, b]) => `${t} ${Math.round(b.width)}x${Math.round(b.height)}`);
+    scrollTo(99999, 0); const sideways = scrollX > 0; scrollTo(0, 0);
+    return { sideways, sections, cut, small };
+  });
+  const edges = r.sections.filter((s) => isFinite(s.left));
+  const mode = (xs) => xs.sort((a, b) => xs.filter((v) => v === b).length - xs.filter((v) => v === a).length)[0];
+  const L = mode(edges.map((s) => s.left)), R = mode(edges.map((s) => s.right));
+  console.log(`\n== ${w}x${h}  errors:${errors.length}  sideways-scroll:${r.sideways}  page edges ${L}..${R}, centre ${w / 2}`);
+  if (r.cut.length) console.log("  text cut by the fold:", r.cut.join(" | "));
+  for (const s of edges) {
+    const off = (s.left + s.right) / 2 - w / 2; // a narrower block is fine when it is centred
+    if ((s.left !== L || s.right !== R) && Math.abs(off) > 2)
+      console.log(`  off the shared edges and not centred: ${String(s.id).padEnd(14)} ${s.left}..${s.right} (centre off by ${off.toFixed(0)}px)`);
+  }
+  if (w < 600 && r.small.length) console.log("  tap targets under 44px:", r.small.slice(0, 12).join(" | "));
+  errors.slice(0, 5).forEach((e) => console.log("  error:", e));
+  await page.evaluate(([L, R]) => { const d = document.createElement("div");
+    d.style.cssText = "position:absolute;inset:0;pointer-events:none;z-index:2147483647";
+    for (const [x, c] of [[L, "red"], [R, "red"], [innerWidth / 2, "#39f"]]) {
+      const g = document.createElement("div"); g.style.cssText = `position:absolute;top:0;bottom:0;left:${x}px;width:1px;background:${c}`; d.appendChild(g); }
+    document.body.style.position = "relative"; document.body.appendChild(d); }, [L, R]);
+  try { await page.screenshot({ path: `${out}/${w}x${h}-full.png`, fullPage: true }); }
+  catch { // very tall pages fail on software GL: fall back to one shot per screen
+    const total = await page.evaluate(() => document.body.scrollHeight);
+    for (let i = 0, y = 0; y < total; i++, y += h) {
+      await page.evaluate((y) => scrollTo(0, y), y); await page.waitForTimeout(250);
+      await page.screenshot({ path: `${out}/${w}x${h}-screen${String(i).padStart(2, "0")}.png` });
+    }
+    await page.evaluate(() => scrollTo(0, 0));
+  }
+  await page.screenshot({ path: `${out}/${w}x${h}-fold.png` });
+  await page.close();
+}
+await browser.close();
+console.log(`\nScreenshots in ${out}. Open every one; the numbers do not replace looking.`);
