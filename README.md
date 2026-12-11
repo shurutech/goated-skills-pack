@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="goated-skills-pack: skills, hooks and rules that make AI coding agents check before they claim and plan before they build" width="100%">
+  <a href="https://shurutech.github.io/goated-skills-pack/"><img src="assets/banner.gif" alt="goated-skills-pack: Your agent says the tests pass. Make it show you. 16 skills, 7 hooks and always-on rules for Claude Code, Codex, Cursor and Gemini CLI." width="100%"></a>
 </p>
 
 <p align="center">
