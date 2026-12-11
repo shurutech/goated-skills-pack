@@ -225,8 +225,7 @@ section{padding-top:80px}
 }
 .tl{display:grid;grid-template-columns:1.6em minmax(0,1fr);padding-left:0;text-indent:0}
 .tl b{width:auto}
-.acts{display:flex;align-items:center;gap:16px}.view{font-size:13.5px;color:var(--soft);text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--soft) 40%,transparent);white-space:nowrap}.view:hover{color:var(--ink);text-decoration-color:currentColor}
-@media(max-width:640px){.acts{gap:20px}.view{display:inline-flex;align-items:center;min-height:44px;min-width:44px}}
+.acts{display:flex;align-items:center;gap:8px}.view{text-decoration:none}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
 </head>
@@ -324,7 +323,7 @@ const SHELL=`git clone ${REPO} ~/.goated-skills-pack
 cd ~/.goated-skills-pack && ./install.sh`;
 const one=(n,k)=>k==="hook"?`Install only the ${n} hook from goated-skills-pack. Read ${RAW} and follow it for the agent you are running in. If you are not Claude Code, add its intent as a rule instead. Ask before changing my settings, then tell me what you did.`:k==="rules"?`Add the always-on rules from goated-skills-pack (rules/CLAUDE.md) to my agent's rules file. Read ${RAW} first and follow its steps for the agent you are running in. Show me the change before saving it.`:`Install only the ${n} skill from goated-skills-pack. Read ${RAW} and follow it for the agent you are running in (include skills/_shared if the skill links to it). Don't overwrite anything I already have without asking, fill its "Configure for your project" table from this repo, then tell me what you did.`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const IC=`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg>`,OK=`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>`;
+const IC=`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg>`,DOC=`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.75h5.25l2.75 2.75v9.75H4z"/><path d="M9.25 1.75v2.75H12M6.25 8.25h3.5M6.25 11h3.5"/></svg>`,OK=`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>`;
 async function copyText(t,btn,label){if(!btn.style.minWidth)btn.style.minWidth=btn.offsetWidth+"px";try{await navigator.clipboard.writeText(t);btn.innerHTML=OK+"<span>Copied</span>";$("live").textContent="Copied to clipboard"}catch{btn.innerHTML="<span>Select the text to copy</span>"}clearTimeout(btn._t);btn._t=setTimeout(()=>btn.innerHTML=label,2000)}
 {const host=document.querySelector("[data-box=top]");let tab="prompt";
  host.innerHTML=`<div class="box"><header><div class="tabs" role="tablist"><button role="tab" data-t="prompt" aria-selected="true">Agent prompt</button><button role="tab" data-t="shell" aria-selected="false">Shell (Claude Code)</button></div><button class="copy" data-c></button></header><pre></pre><button class="more" type="button">Show the full prompt</button></div><p class="hint"></p><div class="under"><details class="what"><summary>See what this installs</summary><div class="whatlist">${ALL.map(([n,k])=>`<div><b>${n}</b><span>${k}</span></div>`).join("")}</div></details><a href="${REPO}/blob/main/AGENTS.md">Read the setup guide</a><a href="${REPO}">View on GitHub</a></div>`;
@@ -335,8 +334,8 @@ async function copyText(t,btn,label){if(!btn.style.minWidth)btn.style.minWidth=b
  host.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b){tab=b.dataset.t;draw()}});
  cp.addEventListener("click",()=>copyText(pre.textContent,cp,label()));draw()}
 {const fb=$("final"),fl=IC+"<span>Copy install prompt</span>";fb.innerHTML=fl;fb.onclick=()=>copyText(PROMPT,fb,fl)}
-$("groups").innerHTML=GROUPS.map(g=>`<div class="group" id="g-${g.id}"><div><h3>${g.n}</h3><p class="g">${g.g}</p></div><div class="items">${g.items.map(([n,k,d])=>`<div class="item" data-n="${n}"><div><b>${n}</b><span class="k ${k}">${k}</span><span class="d">${esc(d)}</span></div><div class="acts"><a class="view" href="${REPO}/blob/main/${k==="skill"?`skills/${n}/SKILL.md`:k==="hook"?`hooks/${n}.js`:"rules/CLAUDE.md"}" aria-label="Read ${n} on GitHub">Read it</a><button class="mini" data-one="${n}" data-k="${k}" aria-label="Copy a prompt that installs only ${n}">Copy prompt</button></div></div>`).join("")}</div></div>`).join("");
-$("groups").addEventListener("click",e=>{const b=e.target.closest("[data-one]");if(b)copyText(one(b.dataset.one,b.dataset.k),b,"Copy prompt")});
+$("groups").innerHTML=GROUPS.map(g=>`<div class="group" id="g-${g.id}"><div><h3>${g.n}</h3><p class="g">${g.g}</p></div><div class="items">${g.items.map(([n,k,d])=>`<div class="item" data-n="${n}"><div><b>${n}</b><span class="k ${k}">${k}</span><span class="d">${esc(d)}</span></div><div class="acts"><a class="mini view" href="${REPO}/blob/main/${k==="skill"?`skills/${n}/SKILL.md`:k==="hook"?`hooks/${n}.js`:"rules/CLAUDE.md"}" aria-label="Read ${n} on GitHub">${DOC}<span>Read it</span></a><button class="mini" data-one="${n}" data-k="${k}" aria-label="Copy a prompt that installs only ${n}">${IC}<span>Copy prompt</span></button></div></div>`).join("")}</div></div>`).join("");
+$("groups").addEventListener("click",e=>{const b=e.target.closest("[data-one]");if(b)copyText(one(b.dataset.one,b.dataset.k),b,IC+"<span>Copy prompt</span>")});
 
 /* ---------- 3D hero ---------- */
 const stage=$("stage"),canvas=$("hc");let R;try{R=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true})}catch(e){}
@@ -366,7 +365,7 @@ let update=()=>{};
  addEventListener("pointermove",e=>{const h=(!ui(e)&&inC(e))?pick(e):null;hovC=typeof h==="number"?h:-1;hovCheck=h==="check";if((h!==null)!==!!window.__cur.hero)setCur("hero",h!==null)},{passive:true});
  const pin=$("pin"),tip=$("tip");const close=()=>{sel=-1;pin.hidden=true};$("px").onclick=close;
 addEventListener("click",e=>{if(ui(e)||!inC(e))return;const h=pick(e);if(h===null&&!stage.contains(e.target))return;tip.style.opacity=0;if(h==="check"){kick=now;return}if(h===null){close();return}
-  sel=h;const [n,k,d]=ALL[h];$("pn").textContent=n;const pk=$("pk");pk.textContent=k;pk.className="k "+k;$("pd").textContent=d;pin.hidden=false;const b=$("pc");b.innerHTML="Copy prompt for this part";b.onclick=()=>copyText(one(n,k),b,"Copy prompt for this part")});
+  sel=h;const [n,k,d]=ALL[h];$("pn").textContent=n;const pk=$("pk");pk.textContent=k;pk.className="k "+k;$("pd").textContent=d;pin.hidden=false;const b=$("pc");b.innerHTML=IC+"<span>Copy prompt for this part</span>";b.onclick=()=>copyText(one(n,k),b,IC+"<span>Copy prompt for this part</span>")});
  update=(t)=>{now=t;const cyc=(t%6)/6;let open=still?0:cyc<.45?1:cyc<.58?1-(cyc-.45)/.13:cyc>.93?(cyc-.93)/.07:0;
   const kk=t-kick,inK=kk<1.2;if(inK){open=kk<.35?1:kk<.6?1-(kk-.35)/.25:0}if(hovCheck&&!inK)open*=.6;const e=open*open*(3-2*open);
   pa.position.set(-.16*e,-.12*e,0);pa.rotation.z=-.14*e;pb.position.set(.12*e,.1*e,0);
