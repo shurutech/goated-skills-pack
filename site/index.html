@@ -225,6 +225,8 @@ section{padding-top:80px}
 }
 .tl{display:grid;grid-template-columns:1.6em minmax(0,1fr);padding-left:0;text-indent:0}
 .tl b{width:auto}
+.acts{display:flex;align-items:center;gap:16px}.view{font-size:13.5px;color:var(--soft);text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--soft) 40%,transparent);white-space:nowrap}.view:hover{color:var(--ink);text-decoration-color:currentColor}
+@media(max-width:640px){.acts{gap:20px}.view{display:inline-flex;align-items:center;min-height:44px;min-width:44px}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
 </head>
@@ -333,7 +335,7 @@ async function copyText(t,btn,label){if(!btn.style.minWidth)btn.style.minWidth=b
  host.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b){tab=b.dataset.t;draw()}});
  cp.addEventListener("click",()=>copyText(pre.textContent,cp,label()));draw()}
 {const fb=$("final"),fl=IC+"<span>Copy install prompt</span>";fb.innerHTML=fl;fb.onclick=()=>copyText(PROMPT,fb,fl)}
-$("groups").innerHTML=GROUPS.map(g=>`<div class="group" id="g-${g.id}"><div><h3>${g.n}</h3><p class="g">${g.g}</p></div><div class="items">${g.items.map(([n,k,d])=>`<div class="item" data-n="${n}"><div><b>${n}</b><span class="k ${k}">${k}</span><span class="d">${esc(d)}</span></div><button class="mini" data-one="${n}" data-k="${k}" aria-label="Copy a prompt that installs only ${n}">Copy prompt</button></div>`).join("")}</div></div>`).join("");
+$("groups").innerHTML=GROUPS.map(g=>`<div class="group" id="g-${g.id}"><div><h3>${g.n}</h3><p class="g">${g.g}</p></div><div class="items">${g.items.map(([n,k,d])=>`<div class="item" data-n="${n}"><div><b>${n}</b><span class="k ${k}">${k}</span><span class="d">${esc(d)}</span></div><div class="acts"><a class="view" href="${REPO}/blob/main/${k==="skill"?`skills/${n}/SKILL.md`:k==="hook"?`hooks/${n}.js`:"rules/CLAUDE.md"}" aria-label="Read ${n} on GitHub">Read it</a><button class="mini" data-one="${n}" data-k="${k}" aria-label="Copy a prompt that installs only ${n}">Copy prompt</button></div></div>`).join("")}</div></div>`).join("");
 $("groups").addEventListener("click",e=>{const b=e.target.closest("[data-one]");if(b)copyText(one(b.dataset.one,b.dataset.k),b,"Copy prompt")});
 
 /* ---------- 3D hero ---------- */
