@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-v="a">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -56,7 +56,6 @@ nav .r a.l{padding:8px 12px;border-radius:7px;text-decoration:none}nav .r a.l:ho
 h1{font-family:var(--hf);font-weight:var(--hw);font-stretch:118%;letter-spacing:var(--hls);font-size:clamp(34px,3.7vw,52px);line-height:1.05;margin:0;max-width:15ch;text-wrap:balance}
 .sub{color:var(--soft);font-size:17px;line-height:1.55;max-width:440px;margin:18px 0 26px}
 @media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.stage{height:320px;min-height:0;order:1}}
-/* variant b: centered, stage behind */
 
 /* install box */
 .box{max-width:520px;text-align:left;border-radius:10px;border:1px solid var(--boxline);background:var(--boxbg);box-shadow:0 30px 80px -30px rgba(0,0,0,.55);overflow:hidden;backdrop-filter:blur(14px)}
@@ -300,7 +299,7 @@ section{padding-top:80px}
 import * as THREE from "three";
 import {RoomEnvironment} from "three/addons/environments/RoomEnvironment.js";
 import {RoundedBoxGeometry} from "three/addons/geometries/RoundedBoxGeometry.js";
-const V=document.documentElement.dataset.v;
+
 const $=id=>document.getElementById(id);
 /* ---------- content ---------- */
 const REPO="https://github.com/shurutech/goated-skills-pack",RAW="https://raw.githubusercontent.com/shurutech/goated-skills-pack/main/AGENTS.md";
@@ -351,7 +350,7 @@ const checkParts=(m,b=.06)=>{const A=new THREE.Shape();A.moveTo(-.85,.05);A.line
 const arrowWall=(m,m2=m)=>{const s=new THREE.Shape();s.moveTo(-.8,-.16);s.lineTo(0,-.16);s.lineTo(0,-.42);s.lineTo(.55,0);s.lineTo(0,.42);s.lineTo(0,.16);s.lineTo(-.8,.16);s.closePath();const a=new THREE.Mesh(ext(s,.26,.08),m);a.position.x=-.2;const w=new THREE.Mesh(new RoundedBoxGeometry(.18,1.4,.8,5,.07),m2);w.position.x=.72;const g=new THREE.Group();g.add(a,w);return g};
 const gear=m=>{const s=new THREE.Shape();const T=9;for(let i=0;i<T*2;i++){const a0=i/(T*2)*Math.PI*2,a1=(i+1)/(T*2)*Math.PI*2,r=i%2?.6:.8;i?s.lineTo(Math.cos(a0)*r,Math.sin(a0)*r):s.moveTo(Math.cos(a0)*r,Math.sin(a0)*r);s.lineTo(Math.cos(a1)*r,Math.sin(a1)*r)}const h=new THREE.Path();h.absarc(0,0,.26,0,Math.PI*2,true);s.holes.push(h);return new THREE.Mesh(ext(s,.26,.09),m)};
 let update=()=>{};
-if(V==="a"){ // Obsidian: chrome check that mends, 24 parts orbiting
+{ // Obsidian: chrome check that mends, 24 parts orbiting
  scene.environmentIntensity=1;
  const chrome=new THREE.MeshPhysicalMaterial({color:0xe6e6ee,metalness:1,roughness:.16,clearcoat:1,clearcoatRoughness:.05});
  const root=new THREE.Group();scene.add(root);const ck=new THREE.Group();const [pa,pb]=checkParts(chrome,.07);ck.add(pa,pb);ck.scale.setScalar(1.55);root.add(ck);
@@ -372,7 +371,7 @@ addEventListener("click",e=>{if(ui(e)||!inC(e))return;const h=pick(e);if(h===nul
   let flash=inK?(kk>.55&&kk<.85?1-Math.abs(kk-.7)/.15:0):(cyc>.56&&cyc<.66?1-Math.abs(cyc-.61)/.05:0);key.intensity=40+flash*110;const burst=inK&&kk<.9?Math.sin(kk/.9*Math.PI):0;
   const dt=Math.min(.05,t-lt);lt=t;if(!(still||sel>=0||hovC>=0))ang+=dt*.18;cubes.forEach((c,i)=>{const aa=c.userData.a+ang;const r=c.userData.r+burst*.9+(i===sel?.35:0);c.position.set(Math.cos(aa)*r,Math.sin(aa)*r,Math.sin(aa*3+t)*.12+(i===sel?.6:0));c.rotation.set(t*.6+i,t*.4+i,0);const tg=(1+flash*.35)*(i===sel?2.1:i===hovC?1.6:1);c.scale.setScalar(c.scale.x+(tg-c.scale.x)*.2)});
   root.rotation.y=mouse.x*.3;root.rotation.x=-mouse.y*.15;root.position.y=still?0:Math.sin(t*.8)*.06}}
-function resize(){const r=canvas.getBoundingClientRect(),sr=stage.getBoundingClientRect();if(!r.width||!r.height)return;R.setSize(r.width,r.height,false);if(cam.isPerspectiveCamera){cam.aspect=r.width/r.height;cam.fov=2*THREE.MathUtils.radToDeg(Math.atan(Math.tan(THREE.MathUtils.degToRad(15))*r.height/sr.height));cam.position.z=sr.width/sr.height<1?13:10;if(V==="a"||V==="c")cam.position.z=r.width/r.height<1?13:10}else{const a=r.width/r.height,f=5.2;Object.assign(cam,{left:-f*a,right:f*a,top:f,bottom:-f});if(a<1.1){cam.zoom=a/1.25}}cam.updateProjectionMatrix()}
+function resize(){const r=canvas.getBoundingClientRect(),sr=stage.getBoundingClientRect();if(!r.width||!r.height)return;R.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.fov=2*THREE.MathUtils.radToDeg(Math.atan(Math.tan(THREE.MathUtils.degToRad(15))*r.height/sr.height));cam.position.z=r.width/r.height<1?13:10;cam.updateProjectionMatrix()}
 new ResizeObserver(resize).observe(stage);resize();
 const timer=new THREE.Timer();timer.connect(document);let vis=true;new IntersectionObserver(([e])=>vis=e.isIntersecting).observe(stage.parentElement);
 R.setAnimationLoop(()=>{if(!vis)return;timer.update();mouse.lerp(still?mouse.set(0,0):mt,.06);update(timer.getElapsed());R.render(scene,cam)});
