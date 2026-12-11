@@ -54,6 +54,7 @@ codebase before adding a new one.
 | New UI or a visual direction to choose | `frontend-design` |
 | Checking finished UI code against interface guidelines (a11y, focus, forms, motion) | `web-design-guidelines` |
 | Module redesign or responsive round | `module-loop` (this pack; it owns the flow, the rows above compose inside it) |
+| Any visual change about to go back to the user; a reported alignment, spacing or fit problem | `ui-self-audit` (this pack) |
 
 Your project's own design rules win over any generic guidance these skills give.
 

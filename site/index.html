@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>goated-skills-pack: make your coding agent prove its work</title>
+<link rel="canonical" href="https://shurutech.github.io/goated-skills-pack/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='7' fill='%2317171a' stroke='%232f2f35'/%3E%3Cpath d='M8.5 16.5l5 5 10-11' fill='none' stroke='%23e8e8ee' stroke-width='3.4' stroke-linecap='square'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0b0b0d">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="goated-skills-pack">
+<meta property="og:url" content="https://shurutech.github.io/goated-skills-pack/">
+<meta property="og:title" content="goated-skills-pack: make your coding agent prove its work">
+<meta property="og:description" content="16 skills, 7 hooks and always-on rules for Claude Code, Codex, Cursor and Gemini CLI. Paste one prompt into your agent and it installs them, fitted to your project.">
+<meta property="og:image" content="https://shurutech.github.io/goated-skills-pack/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A chrome check mark circled by small cubes, next to the line: Your agent says the tests pass. Make it show you.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="goated-skills-pack: make your coding agent prove its work">
+<meta name="twitter:description" content="16 skills, 7 hooks and always-on rules for Claude Code, Codex, Cursor and Gemini CLI. Paste one prompt into your agent and it installs them, fitted to your project.">
+<meta name="twitter:image" content="https://shurutech.github.io/goated-skills-pack/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"goated-skills-pack","description":"16 skills, 7 hooks and always-on rules for Claude Code, Codex, Cursor and Gemini CLI. Paste one prompt into your agent and it installs them, fitted to your project.","url":"https://shurutech.github.io/goated-skills-pack/","codeRepository":"https://github.com/shurutech/goated-skills-pack","license":"https://opensource.org/licenses/MIT","programmingLanguage":"JavaScript","author":{"@type":"Organization","name":"Shuru Technologies","url":"https://github.com/shurutech"}}</script>
+<meta name="description" content="Skills, hooks and rules that make coding agents prove their work. Install with one prompt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0d;--ink:#f4f4f2;--mut:#9a9a9f;--soft:#d6d6d8;--card:#151518;--line:#26262b;--boxbg:#09090b;--boxline:#2f2f35;--btn:#fff;--btnink:#000;--tab:#3a3a3e;--acc:#fff;--hook:#e3a27f;--rules:#8fd1a8;--hf:Archivo,"IBM Plex Sans",sans-serif;--hw:700;--hls:-.025em}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,summary{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+pre,code{font-family:"IBM Plex Mono",ui-monospace,monospace}
+nav{position:relative;z-index:20;max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px clamp(16px,4vw,40px)}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:700 17px Archivo;font-stretch:115%;letter-spacing:-.01em}
+.brand svg{width:26px;height:26px}
+nav .r{display:flex;align-items:center;gap:6px;font-size:14.5px;color:var(--soft)}
+nav .r a.l{padding:8px 12px;border-radius:7px;text-decoration:none}nav .r a.l:hover{color:var(--ink);background:#17171a}
+.gh{display:inline-flex;align-items:center;gap:8px;margin-left:6px;min-height:36px;padding:0 12px;border-radius:7px;border:1px solid #2f2f35;text-decoration:none;color:var(--ink);font-weight:500;transition:border-color .15s,background .15s}
+.gh:hover{border-color:#55555c;background:#141417}.gh svg{width:18px;height:18px}
+@media(max-width:640px){nav{padding-top:16px;padding-bottom:16px}.gh span{display:none}.gh{padding:0 9px}}
+@media(max-width:640px){nav .r a.hide{display:none}}
+/* hero */
+.hero{position:relative;max-width:1280px;margin:0 auto;padding:clamp(40px,7vh,80px) clamp(16px,4vw,40px) 40px;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:16px;align-items:center;min-height:min(760px,calc(100svh - 60px))}
+.stage{position:relative;height:min(700px,78vh);min-height:400px}
+.stage canvas{position:absolute;top:-30%;bottom:-30%;left:-25%;right:-25%;width:150%;height:160%;display:block;pointer-events:none}
+.stage .pin,.stage .tip{z-index:2}
+.tip{position:absolute;left:0;right:0;bottom:2%;margin:0;text-align:center;color:var(--mut);font-size:13.5px;pointer-events:none;transition:opacity .3s}
+.pin{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);width:min(420px,92%);padding:14px 16px;border-radius:10px;border:1px solid var(--boxline);background:rgba(9,9,11,.92);box-shadow:0 20px 50px -20px #000}
+.pin div{display:flex;align-items:center;gap:8px}.pin b{font:500 15px "IBM Plex Mono"}
+.pin .k{font-size:12px;border-radius:6px;padding:1px 7px;background:#2a2a2e;color:var(--soft)}.pin .k.hook{color:var(--hook);background:rgba(227,162,127,.15)}.pin .k.rules{color:var(--rules);background:rgba(143,209,168,.15)}
+.pin p{margin:6px 0 10px;color:var(--soft);font-size:14.5px}
+.pin .x{margin-left:auto;border:0;background:none;color:var(--mut);font-size:20px;line-height:1;padding:2px 6px;border-radius:6px}.pin .x:hover{color:var(--ink)}
+h1{font-family:var(--hf);font-weight:var(--hw);font-stretch:118%;letter-spacing:var(--hls);font-size:clamp(34px,3.7vw,52px);line-height:1.05;margin:0;max-width:15ch;text-wrap:balance}
+.sub{color:var(--soft);font-size:17px;line-height:1.55;max-width:440px;margin:18px 0 26px}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.stage{height:320px;min-height:0;order:1}}
+
+/* install box */
+.box{max-width:520px;text-align:left;border-radius:10px;border:1px solid var(--boxline);background:var(--boxbg);box-shadow:0 30px 80px -30px rgba(0,0,0,.55);overflow:hidden;backdrop-filter:blur(14px)}
+.box header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px;border-bottom:1px solid var(--boxline)}
+.tabs{display:flex;gap:2px;padding:2px;border-radius:7px;background:color-mix(in srgb,var(--tab) 45%,transparent)}
+.tabs button{min-height:32px;padding:0 11px;border-radius:5px;border:0;background:transparent;color:var(--soft);font-size:14px}
+.tabs button[aria-selected=true]{background:var(--tab);color:var(--ink)}
+.copy{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:0 16px;border-radius:7px;border:0;background:var(--btn);color:var(--btnink);font-weight:600;font-size:15px;transition:transform .15s,filter .15s}
+.copy:hover{filter:brightness(1.08)}.copy:active{transform:scale(.97)}
+.copy svg{width:16px;height:16px}
+.box pre{margin:0;padding:16px 18px 20px;font-size:13.5px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--soft);max-height:112px;overflow:hidden;--f:55%;-webkit-mask-image:linear-gradient(#000 var(--f),transparent);mask-image:linear-gradient(#000 var(--f),transparent);transition:max-height .5s cubic-bezier(.2,.75,.2,1),--f .4s ease}
+@property --f{syntax:'<percentage>';inherits:false;initial-value:55%}
+.box.open pre{--f:100%}
+@media(prefers-reduced-motion:reduce){.box pre{transition:none}}
+.more{display:block;margin:6px 18px 16px;padding:0;border:0;background:none;color:var(--soft);font-size:13.5px;text-decoration:underline;text-underline-offset:3px}
+.hint{margin:12px 0 0;color:var(--mut);font-size:14px;max-width:520px}
+@media(max-width:640px){.box header{flex-direction:column;align-items:stretch}.tabs button{flex:1}}
+.under{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px;font-size:14.5px;color:var(--soft)}
+.under a,.under summary{text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--soft) 40%,transparent)}
+details.what summary{list-style:none}details.what summary::-webkit-details-marker{display:none}
+.whatlist{margin-top:12px;border-radius:8px;border:1px solid var(--line);background:var(--card);padding:12px 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 20px;font-size:13.5px;text-align:left;max-width:620px}
+.whatlist b{font:500 13.5px "IBM Plex Mono"}.whatlist span{color:var(--mut);margin-left:6px}
+.works{color:var(--mut);font-size:14px;margin-top:14px}
+/* content */
+section{max-width:1280px;margin:0 auto;padding:72px clamp(16px,4vw,40px) 16px}
+h2{font-family:var(--hf);font-weight:var(--hw);font-stretch:118%;font-size:clamp(32px,4vw,50px);line-height:1.05;letter-spacing:var(--hls);margin:0 0 18px}
+.lead{color:var(--soft);max-width:60ch;margin:0 0 32px}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:10px}
+@media(max-width:760px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cats a{border-radius:16px;border:1px solid var(--line);background:var(--card);padding:16px;text-decoration:none;transition:border-color .2s,transform .2s}
+.cats a:hover{border-color:var(--acc);transform:translateY(-2px)}
+.cats b{display:block;font-weight:600}.cats span{color:var(--mut);font-size:14px}
+.group{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:28px;padding:30px 0;border-top:1px solid var(--line)}
+@media(max-width:760px){.group{grid-template-columns:minmax(0,1fr);gap:10px}}
+.group h3{margin:0;font-family:var(--hf);font-weight:var(--hw);font-stretch:112%;font-size:28px;letter-spacing:var(--hls)}
+.group p.g{margin:10px 0 12px;color:var(--mut);font-size:15px;line-height:1.5}
+.items{display:grid}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}.item:first-child{padding-top:0}.item:last-child{border-bottom:0}
+.item b{font:500 15px "IBM Plex Mono"}
+.item .k{font-size:12px;border-radius:6px;padding:1px 7px;margin-left:8px;vertical-align:2px;background:color-mix(in srgb,var(--soft) 14%,transparent);color:var(--soft)}
+.item .k.hook{background:color-mix(in srgb,var(--hook) 16%,transparent);color:var(--hook)}.item .k.rules{background:color-mix(in srgb,var(--rules) 16%,transparent);color:var(--rules)}
+.item span.d{display:block;color:var(--soft);font-size:15px;margin-top:2px}
+.mini{min-height:34px;padding:0 12px;border-radius:7px;border:1px solid var(--line);background:transparent;font-size:14px;color:var(--soft);white-space:nowrap}
+.mini:hover{border-color:var(--acc);color:var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.st{border-radius:16px;border:1px solid var(--line);background:var(--card);padding:18px}
+.st i{font:500 13px "IBM Plex Mono";color:var(--acc);font-style:normal}
+.st h4{margin:6px 0 4px;font-size:18px;font-weight:600}.st p{margin:0;color:var(--soft);font-size:15px}
+.log{margin-top:12px;border-radius:10px;border:1px solid var(--boxline);background:var(--boxbg);padding:16px 20px;font:13.5px/1.7 "IBM Plex Mono";color:var(--soft);white-space:pre-wrap}
+.log .y{color:var(--ink)}.log .ok{color:var(--rules)}.log .ask{color:var(--hook)}
+.qa{border-top:1px solid var(--line);padding:18px 0;display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:8px 32px}@media(max-width:760px){.qa{grid-template-columns:minmax(0,1fr)}}.qa h3{margin:0;font-size:17px;font-weight:600}
+.faq .qa p{color:var(--soft);margin:0;max-width:64ch}
+.final{padding-bottom:100px}
+.final .copy{min-height:48px;padding:0 24px;font-size:16px}
+/* switcher */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+#bg{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+nav,.hero,main,.brk{position:relative;z-index:1}
+.brk{height:220px}
+.cine{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(48px,7vw,110px);align-items:start}
+.istage{position:sticky;top:5vh;height:90vh;display:flex;flex-direction:column;justify-content:center;margin-left:calc(-1 * min(96px, max(0px, (100vw - 1280px) / 2 + 16px)))}
+.iview{position:relative;flex:none;height:min(56vh,540px);margin-bottom:36px}#ic{position:absolute;top:-22%;left:-30%;width:160%;height:144%;display:block;pointer-events:none}
+.icap{text-align:center;padding:0 12px}.icap b{display:block;font:700 22px Archivo;font-stretch:115%;letter-spacing:-.02em;line-height:1.2}.icap span{display:block;color:var(--mut);font-size:14.5px;line-height:1.55;margin-top:10px}
+.ticks{display:flex;justify-content:center;gap:10px;margin-top:22px}.ticks button:focus-visible{outline-offset:2px}.ticks button{min-height:32px;padding:0 12px;border-radius:7px;border:1px solid var(--line);background:transparent;color:var(--soft);font-size:13.5px}.ticks button:hover{border-color:#55555c;color:var(--ink)}.ticks button[aria-current=true]{background:#f4f4f2;color:#000;border-color:#f4f4f2}
+.cine .group{grid-template-columns:minmax(0,1fr);gap:12px;padding:40px 0 56px}.cine .group:first-child{border-top:0;padding-top:12vh}.cine .group:last-child{padding-bottom:30vh}
+.item{transition:background .3s}.item:hover{background:rgba(255,255,255,.025)}.item.hl{animation:hl 1.6s ease-out}@keyframes hl{0%,30%{background:rgba(255,255,255,.08)}100%{background:transparent}}
+@media(max-width:900px){.cine{grid-template-columns:minmax(0,1fr);gap:0}.istage{margin:0 calc(-1 * clamp(16px,4vw,40px));padding:16px clamp(16px,4vw,40px) 12px;top:0;height:auto;z-index:3;background:var(--bg);border-bottom:1px solid var(--line);overflow:hidden;box-shadow:0 18px 24px -12px var(--bg)}.iview{height:min(34vh,300px)}#ic{left:-8%;width:116%;top:0;height:100%}.icap b{display:none}.icap span{min-height:0;font-size:14px;line-height:1.5;margin-top:4px;color:var(--soft)}.cine .group{scroll-margin-top:calc(min(34vh,300px) + 150px)}.item{scroll-margin-top:calc(min(34vh,300px) + 170px)}.ticks{margin-top:14px}.cine .group:first-child{padding-top:24px}.cine .group:last-child{padding-bottom:20vh}.brk{height:150px}}
+
+/* polish pass: one control height (40 desktop, 44 phone), 8pt rhythm, clear type scale */
+h1{font-size:clamp(38px,4.3vw,62px)}
+h2{font-size:clamp(30px,3vw,42px)}
+.group h3{line-height:1.15}
+code{font-size:.88em}
+.sub,.box,.hint{max-width:520px}
+.hero .copy{min-height:40px}
+.tabs button{min-height:36px}
+.gh{min-height:40px}
+nav .r a.l{padding:9px 12px}
+.mini{min-height:36px}
+.ticks button{min-height:36px;padding:0 14px}
+.tabs button:hover{color:var(--ink)}
+.under a:hover,.under summary:hover,.more:hover{text-decoration-color:currentColor;color:var(--ink)}
+.under{font-size:14px;gap:8px 24px}
+.icap span{text-wrap:balance}
+.item{padding:16px 0}
+.item:hover{background:none}.item:hover b{color:#fff}
+.item:last-child{border-bottom:0}
+.log{max-width:760px}
+.qa{grid-template-columns:minmax(0,260px) minmax(0,1fr)}
+.qa p{max-width:62ch}
+section{padding-top:80px}
+.brk{height:176px}
+.cine .group:last-child{padding-bottom:16vh}
+@media(max-width:1240px) and (min-width:901px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:1240px){.box header{flex-wrap:nowrap}.tabs button{padding:0 9px}}
+@media(max-width:900px){.qa{grid-template-columns:minmax(0,1fr)}.iview{height:min(26vh,220px);margin-bottom:16px}.brk{height:112px}section{padding-top:56px}.cine .group:last-child{padding-bottom:12vh}}
+@media(max-width:640px){
+ .item{grid-template-columns:minmax(0,1fr);gap:10px}.mini{justify-self:start}
+ .ticks button,.mini,.gh,.copy,.tabs button,.hero .copy{min-height:44px}
+ .under a,.under summary,.more{display:inline-flex;align-items:center;min-height:44px;padding:0}
+ .gh{min-width:44px;justify-content:center}
+ nav .brand{min-height:44px}
+ .under{gap:0 20px;margin-top:6px}
+ .log{white-space:pre;overflow-x:auto}
+ .box header{flex-wrap:wrap}
+}
+
+/* hero fills exactly the first screen, content centred, sizes follow screen height */
+@media(min-width:901px){
+ .hero{min-height:calc(100svh - 84px);padding-top:clamp(16px,4vh,48px);padding-bottom:clamp(16px,4vh,48px)}
+ h1{font-size:clamp(34px,min(4.3vw,6.2vh),62px)}
+ .sub{margin:clamp(12px,2.2vh,20px) 0 clamp(16px,3vh,28px)}
+ .box pre{max-height:clamp(72px,11vh,112px)}
+ .hint{margin-top:clamp(8px,1.4vh,12px)}
+ .under{margin-top:clamp(8px,1.6vh,16px)}
+ .stage{height:calc(100svh - 84px - 2*clamp(16px,4vh,48px));max-height:760px;min-height:360px}
+}
+
+.mini{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.mini svg{width:14px;height:14px;flex:none}
+
+/* How it works: text left, terminal right */
+.how{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(40px,6vw,88px);align-items:center}
+.howtext .lead{margin-bottom:20px}
+.hl{list-style:none;margin:0;padding:0;display:grid;gap:12px;color:var(--soft)}
+.hl li{position:relative;padding-left:22px;line-height:1.55}
+.hl li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;border-radius:1px;background:var(--mut)}
+.term{border-radius:12px;border:1px solid var(--boxline);background:#0d0d10;box-shadow:0 40px 100px -40px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.05);overflow:hidden}
+.tbar{position:relative;display:flex;align-items:center;gap:8px;height:40px;padding:0 16px;background:#16161a;border-bottom:1px solid var(--boxline)}
+.tbar i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.tbar i:nth-child(2){background:#febc2e}.tbar i:nth-child(3){background:#28c840}
+.tbar span{position:absolute;left:0;right:0;text-align:center;font:12.5px "IBM Plex Mono",monospace;color:var(--mut);pointer-events:none}
+.tbody{padding:20px 22px 24px;font:13.5px/1.75 "IBM Plex Mono",monospace;color:var(--soft)}
+.tl{padding-left:1.6em;text-indent:-1.6em;opacity:0;transform:translateY(4px);transition:opacity .35s ease,transform .35s ease}
+.tl.on{opacity:1;transform:none}
+.tl b{display:inline-block;width:1.6em;text-indent:0;font-weight:500}
+.tl .ps{color:var(--rules)}.tl .ok{color:var(--rules)}.tl .ask{color:var(--hook)}
+.tl.dim{color:var(--mut)}.tl.y,.tl .y{color:var(--ink)}
+.tl:nth-last-child(2){margin-top:10px}
+.cur{display:inline-block;width:.6em;height:1.15em;vertical-align:-.22em;background:var(--ink);animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media(max-width:900px){.how{grid-template-columns:minmax(0,1fr);gap:32px}}
+@media(max-width:640px){.tbody{font-size:12.5px;padding:16px 16px 20px}.tbar span{font-size:11.5px}}
+@media(prefers-reduced-motion:reduce){.tl{opacity:1;transform:none;transition:none}.cur{animation:none}}
+
+/* Questions: heading left, answers right, same split as How it works */
+.faqgrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(40px,6vw,88px);align-items:start}
+.faqhead{position:sticky;top:96px}
+.faqhead .lead{margin-bottom:20px}
+.ghlink{text-decoration:none;color:var(--ink)}
+.faqlist .qa{display:block;padding:24px 0;border-top:1px solid var(--line)}
+.faqlist .qa:first-child{border-top:0;padding-top:4px}
+.faqlist .qa h3{margin:0 0 8px;font-size:17px;line-height:1.4}
+.faqlist .qa p{max-width:none}
+/* closing call to action centred */
+.final{text-align:center}
+.final .lead{margin-left:auto;margin-right:auto}
+@media(max-width:900px){.faqgrid{grid-template-columns:minmax(0,1fr);gap:24px}.faqhead{position:static}}
+
+/* one split for every two-column section: equal halves around the page centre */
+@media(min-width:901px){
+ .hero,.cine,.how,.faqgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(40px,5.6vw,80px)}
+ .istage{margin-left:0}
+ .tip{bottom:auto;top:76%}
+}
+.tl{display:grid;grid-template-columns:1.6em minmax(0,1fr);padding-left:0;text-indent:0}
+.tl b{width:auto}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<nav aria-label="Main"><a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#a9a9b2"/><stop offset="1" stop-color="#e8e8ee"/></linearGradient></defs><rect x="1" y="1" width="30" height="30" rx="7" fill="#17171a" stroke="#2f2f35"/><path d="M8.5 16.5l5 5 10-11" fill="none" stroke="url(#cg)" stroke-width="3.4" stroke-linecap="square"/></svg>goated-skills-pack</a><div class="r"><a class="l hide" href="#inside">What's inside</a><a class="l hide" href="#how">How it works</a><a class="l hide" href="#faq">Questions</a><a class="gh" href="https://github.com/shurutech/goated-skills-pack" aria-label="goated-skills-pack on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a></div></nav>
+<header class="hero" id="top">
+ <div class="hcopy">
+  <h1>Your agent says the tests pass. Make it show you.</h1>
+  <p class="sub">Skills, hooks and rules for Claude Code, Codex, Cursor and Gemini CLI. Paste one prompt into your agent and it installs them, fitted to your project.</p>
+  <div data-box="top"></div>
+ </div>
+ <div class="stage" id="stage"><canvas id="hc" aria-hidden="true"></canvas><p class="tip" id="tip">Click the check, or any cube to see what it is.</p><div class="pin" id="pin" hidden><div><b id="pn"></b><span class="k" id="pk"></span><button class="x" id="px" aria-label="Close">×</button></div><p id="pd"></p><button class="mini" id="pc">Copy prompt for this part</button></div></div>
+</header>
+<div class="brk" aria-hidden="true"></div>
+<main>
+<section id="inside">
+<h2>What's inside</h2>
+<p class="lead">The prompt above installs all of it. If you only want one part, copy the prompt next to it.</p>
+<div class="cine"><div class="istage" id="istage"><div class="iview" id="iview"><canvas id="ic"></canvas></div><div class="icap"><b id="ig">What's inside</b><span id="igs">Scroll to see each group.</span><div class="ticks" role="group" aria-label="Jump to a group"><button type="button">Plan</button><button type="button">Check</button><button type="button">Ship</button><button type="button">Tune</button></div></div></div><div id="groups"></div></div>
+</section>
+<div class="brk" aria-hidden="true"></div>
+<section id="how">
+<div class="how">
+<div class="howtext">
+<h2>How it works</h2>
+<p class="lead">Paste the prompt into your agent inside the repo you work in. It does the setup itself:</p>
+<ul class="hl">
+<li>Reads the setup guide and installs the skills for your tool.</li>
+<li>Fills in your real test and build commands.</li>
+<li>Asks before adding hooks or rules, or touching anything you already have.</li>
+<li>Ends with what it installed and what it skipped.</li>
+</ul>
+</div>
+<div class="term" role="img" aria-label="Example of an agent installing the pack in a terminal">
+<div class="tbar"><i></i><i></i><i></i><span>~/your-project · claude</span></div>
+<div class="tbody" id="tbody">
+<div class="tl"><b class="ps">&gt;</b><span><span class="y" data-type="Install goated-skills-pack for me."></span></span></div>
+<div class="tl dim"><b></b><span>Reading AGENTS.md, running in Claude Code</span></div>
+<div class="tl"><b class="ok">✓</b><span>Installed 16 skills into ~/.claude/skills</span></div>
+<div class="tl"><b class="ok">✓</b><span>Set your commands: test = npm test, CI = npm run ci</span></div>
+<div class="tl"><b class="ask">?</b><span>You have your own ship-pr. Keep it, replace it, or merge?</span></div>
+<div class="tl"><b class="ask">?</b><span>Add the 7 hooks and the always-on rules too?</span></div>
+<div class="tl y"><b></b><span>Done. 16 skills installed, hooks wait for your answer.</span></div>
+<div class="tl"><b class="ps">&gt;</b><span><i class="cur"></i></span></div>
+</div>
+</div>
+</div>
+</section>
+<div class="brk" aria-hidden="true"></div>
+<section id="faq" class="faq">
+<div class="faqgrid">
+<div class="faqhead"><h2>Questions</h2><p class="lead">Anything else? The setup guide on GitHub covers every step the agent takes.</p><a class="mini ghlink" href="https://github.com/shurutech/goated-skills-pack/blob/main/AGENTS.md" target="_blank" rel="noopener">Read the setup guide</a></div>
+<div class="faqlist">
+<div class="qa"><h3>What do the hooks change?</h3><p>Hooks are small scripts Claude Code runs before or after an action. These block a few bad moves: saying tests pass with nothing run, pushing before local CI is green, merging while main is red, AI co-author lines. The agent asks before adding them.</p></div>
+<div class="qa"><h3>I don't use Claude Code. Does it still work?</h3><p>Yes. The skills use the open SKILL.md format that Codex, Cursor and Gemini CLI read. Hooks only run in Claude Code, so elsewhere the agent offers their intent as rules instead.</p></div>
+<div class="qa"><h3>Will it overwrite my own skills?</h3><p>No. If a skill with the same name exists, the agent shows you the difference and asks. The install script skips anything it did not install itself.</p></div>
+<div class="qa"><h3>How do I update or uninstall?</h3><p>Update: paste the prompt again, or run <code>cd ~/.goated-skills-pack &amp;&amp; git pull &amp;&amp; ./install.sh</code>. Uninstall: ask your agent to remove everything goated-skills-pack installed and show you the list first.</p></div>
+<div class="qa"><h3>Is it safe to run?</h3><p>Everything is plain markdown and short JavaScript you can read on GitHub first. No telemetry: the only network use is fetching the pack from GitHub at install time.</p></div>
+</div>
+</div>
+</section>
+<div class="brk" aria-hidden="true"></div>
+<section class="final">
+<h2>Ready when you are</h2>
+<p class="lead">Copy the prompt, paste it into your agent inside your project, answer its questions.</p>
+<button class="copy" id="final"></button>
+</section>
+</main>
+<div class="sr" aria-live="polite" id="live"></div>
+<script type="module">
+import * as THREE from "three";
+import {RoomEnvironment} from "three/addons/environments/RoomEnvironment.js";
+import {RoundedBoxGeometry} from "three/addons/geometries/RoundedBoxGeometry.js";
+
+const $=id=>document.getElementById(id);
+/* ---------- content ---------- */
+const REPO="https://github.com/shurutech/goated-skills-pack",RAW="https://raw.githubusercontent.com/shurutech/goated-skills-pack/main/AGENTS.md";
+const GROUPS=[
+{id:"plan",n:"Plans before it builds",g:"Questions asked up front, plans attacked before code.",items:[["issue-intake","skill","Asks every open question once, sizes the work and checks for duplicates before any code."],["plan-contract","skill","Plans medium and large changes with task cards and edge cases; fresh agents attack the plan first."],["research-and-attack","skill","Researches a business question, then fresh agents attack the answer."],["module-loop","skill","Redesigns one area of your app from variants you pick, then one reviewable PR."],["frontend-feature-builder","skill","Builds frontend features end to end and proves them in a real browser."],["backend-feature-builder","skill","Builds API features end to end and proves them with a real request."]]},
+{id:"check",n:"Checks before it claims",g:"Every claim carries its evidence.",items:[["verify-claim","skill","Re-checks a claim from the source instead of re-reading its own answer."],["anti-sycophancy","skill","Changes its answer only on a new fact, never because you pushed back."],["commit-review","skill","Explains any commit in plain words and judges whether it was needed."],["ui-self-audit","skill","Measures the whole page in every state at your screen size, then fixes layout in one pass."],["claim-guard","hook","Blocks \"tests pass\" when no test ran this turn."],["pr-claim-review","hook","After a PR opens, a fresh agent checks its description against the diff."],["rules","rules","Always-on habits: every claim tagged checked or inferred, questions asked up front."]]},
+{id:"ship",n:"Proves what it ships",g:"CI on the exact commit, fresh review, and a look at the live site.",items:[["ship-pr","skill","Fresh review, local CI on the exact commit, then PRs; merges only on your word."],["verify-deploy","skill","Opens the deployed site, checks key pages and tries the change before calling it live."],["bugfix-loop","skill","Works your bugs one at a time; every fix leaves a permanent test."],["doc-sync","skill","Finds every doc a change made stale, fixes it, and has a second agent check."],["ci-push-guard","hook","Blocks a push or PR until local CI is green on that exact commit."],["main-ci-gate","hook","Blocks a merge while main's CI is red."],["pr-needs-images","hook","Blocks merging a visible change with no before and after images."],["no-ai-attribution","hook","Blocks AI co-author lines in commits, PRs and releases."]]},
+{id:"tune",n:"Keeps your setup sharp",g:"Less repetition, no machine meltdowns.",items:[["workflow-tune","skill","Finds what you keep repeating and tidies memory, skills and rules."],["standup-summary","skill","A verified summary of what you did today, from GitHub and your tracker."],["heavy-job-lock","hook","Stops agents running heavy builds and tests in parallel."]]}];
+const ALL=GROUPS.flatMap(g=>g.items);
+const PROMPT=`Install goated-skills-pack for me.
+
+Read ${RAW} in full and follow it for the agent you are running in.
+- Install every skill.
+- Ask me before adding the hooks or the always-on rules.
+- If I already have a skill with the same name, show me the difference and ask. Never overwrite it silently.
+- Hooks only run in Claude Code. In other tools, offer their intent as rules instead.
+- Fill the "Configure for your project" tables from this repo's real commands (package.json, Makefile, CI config). Ask me once for anything you can't find.
+- Finish with what you installed, adapted and skipped.`;
+const SHELL=`git clone ${REPO} ~/.goated-skills-pack
+cd ~/.goated-skills-pack && ./install.sh`;
+const one=(n,k)=>k==="hook"?`Install only the ${n} hook from goated-skills-pack. Read ${RAW} and follow it for the agent you are running in. If you are not Claude Code, add its intent as a rule instead. Ask before changing my settings, then tell me what you did.`:k==="rules"?`Add the always-on rules from goated-skills-pack (rules/CLAUDE.md) to my agent's rules file. Read ${RAW} first and follow its steps for the agent you are running in. Show me the change before saving it.`:`Install only the ${n} skill from goated-skills-pack. Read ${RAW} and follow it for the agent you are running in (include skills/_shared if the skill links to it). Don't overwrite anything I already have without asking, fill its "Configure for your project" table from this repo, then tell me what you did.`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const IC=`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg>`,OK=`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>`;
+async function copyText(t,btn,label){if(!btn.style.minWidth)btn.style.minWidth=btn.offsetWidth+"px";try{await navigator.clipboard.writeText(t);btn.innerHTML=OK+"<span>Copied</span>";$("live").textContent="Copied to clipboard"}catch{btn.innerHTML="<span>Select the text to copy</span>"}clearTimeout(btn._t);btn._t=setTimeout(()=>btn.innerHTML=label,2000)}
+{const host=document.querySelector("[data-box=top]");let tab="prompt";
+ host.innerHTML=`<div class="box"><header><div class="tabs" role="tablist"><button role="tab" data-t="prompt" aria-selected="true">Agent prompt</button><button role="tab" data-t="shell" aria-selected="false">Shell (Claude Code)</button></div><button class="copy" data-c></button></header><pre></pre><button class="more" type="button">Show the full prompt</button></div><p class="hint"></p><div class="under"><details class="what"><summary>See what this installs</summary><div class="whatlist">${ALL.map(([n,k])=>`<div><b>${n}</b><span>${k}</span></div>`).join("")}</div></details><a href="${REPO}/blob/main/AGENTS.md">Read the setup guide</a><a href="${REPO}">View on GitHub</a></div>`;
+ const more=host.querySelector(".more");more.onclick=()=>{const o=host.querySelector(".box").classList.toggle("open");pre.style.maxHeight=o?pre.scrollHeight+"px":"";more.textContent=o?"Show less":"Show the full prompt"};
+ const pre=host.querySelector("pre"),hint=host.querySelector(".hint"),cp=host.querySelector("[data-c]");
+ const label=()=>IC+`<span>${tab==="prompt"?"Copy install prompt":"Copy command"}</span>`;
+ const draw=()=>{pre.textContent=tab==="prompt"?PROMPT:SHELL;more.hidden=tab!=="prompt";if(tab!=="prompt"){host.querySelector(".box").classList.remove("open");pre.style.maxHeight="";more.textContent="Show the full prompt"}hint.textContent=tab==="prompt"?"Paste it into your agent inside your project. It asks before adding hooks or rules, or touching anything you already have.":"Installs all 16 skills into ~/.claude/skills and skips any you already have. Add --hooks --rules for the guards.";cp.innerHTML=label();for(const b of host.querySelectorAll("[role=tab]"))b.setAttribute("aria-selected",b.dataset.t===tab)};
+ host.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b){tab=b.dataset.t;draw()}});
+ cp.addEventListener("click",()=>copyText(pre.textContent,cp,label()));draw()}
+{const fb=$("final"),fl=IC+"<span>Copy install prompt</span>";fb.innerHTML=fl;fb.onclick=()=>copyText(PROMPT,fb,fl)}
+$("groups").innerHTML=GROUPS.map(g=>`<div class="group" id="g-${g.id}"><div><h3>${g.n}</h3><p class="g">${g.g}</p></div><div class="items">${g.items.map(([n,k,d])=>`<div class="item" data-n="${n}"><div><b>${n}</b><span class="k ${k}">${k}</span><span class="d">${esc(d)}</span></div><button class="mini" data-one="${n}" data-k="${k}" aria-label="Copy a prompt that installs only ${n}">Copy prompt</button></div>`).join("")}</div></div>`).join("");
+$("groups").addEventListener("click",e=>{const b=e.target.closest("[data-one]");if(b)copyText(one(b.dataset.one,b.dataset.k),b,"Copy prompt")});
+
+/* ---------- 3D hero ---------- */
+const stage=$("stage"),canvas=$("hc");let R;try{R=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true})}catch(e){}
+if(R){
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.toneMapping=THREE.AgXToneMapping;R.setClearColor(0,0);
+const scene=new THREE.Scene();const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
+let cam=new THREE.PerspectiveCamera(30,1,.1,100);cam.position.set(0,0,10);
+const mouse=new THREE.Vector2(),mt=new THREE.Vector2();
+addEventListener("pointermove",e=>{mt.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight*2-1))});
+const ext=(s,d=.3,b=.07)=>{const g=new THREE.ExtrudeGeometry(s,{depth:d,bevelEnabled:true,bevelThickness:b,bevelSize:b*.8,bevelSegments:8,curveSegments:24});g.center();return g};
+const checkParts=(m,b=.06)=>{const A=new THREE.Shape();A.moveTo(-.85,.05);A.lineTo(-.55,.35);A.lineTo(-.22,.02);A.lineTo(-.22,-.58);A.closePath();const B=new THREE.Shape();B.moveTo(-.22,.02);B.lineTo(.55,.8);B.lineTo(.85,.5);B.lineTo(-.22,-.58);B.closePath();const o={depth:.32,bevelEnabled:true,bevelThickness:b,bevelSize:b*.8,bevelSegments:8};const ga=new THREE.ExtrudeGeometry(A,o),gb=new THREE.ExtrudeGeometry(B,o);ga.translate(0,-.1,-.16);gb.translate(0,-.1,-.16);return[new THREE.Mesh(ga,m),new THREE.Mesh(gb,m)]};
+const arrowWall=(m,m2=m)=>{const s=new THREE.Shape();s.moveTo(-.8,-.16);s.lineTo(0,-.16);s.lineTo(0,-.42);s.lineTo(.55,0);s.lineTo(0,.42);s.lineTo(0,.16);s.lineTo(-.8,.16);s.closePath();const a=new THREE.Mesh(ext(s,.26,.08),m);a.position.x=-.2;const w=new THREE.Mesh(new RoundedBoxGeometry(.18,1.4,.8,5,.07),m2);w.position.x=.72;const g=new THREE.Group();g.add(a,w);return g};
+const gear=m=>{const s=new THREE.Shape();const T=9;for(let i=0;i<T*2;i++){const a0=i/(T*2)*Math.PI*2,a1=(i+1)/(T*2)*Math.PI*2,r=i%2?.6:.8;i?s.lineTo(Math.cos(a0)*r,Math.sin(a0)*r):s.moveTo(Math.cos(a0)*r,Math.sin(a0)*r);s.lineTo(Math.cos(a1)*r,Math.sin(a1)*r)}const h=new THREE.Path();h.absarc(0,0,.26,0,Math.PI*2,true);s.holes.push(h);return new THREE.Mesh(ext(s,.26,.09),m)};
+let update=()=>{};
+{ // Obsidian: chrome check that mends, 24 parts orbiting
+ scene.environmentIntensity=1;
+ const chrome=new THREE.MeshPhysicalMaterial({color:0xe6e6ee,metalness:1,roughness:.16,clearcoat:1,clearcoatRoughness:.05});
+ const root=new THREE.Group();scene.add(root);const ck=new THREE.Group();const [pa,pb]=checkParts(chrome,.07);ck.add(pa,pb);ck.scale.setScalar(1.55);root.add(ck);
+ const kinds=ALL.map(x=>x[1]);const cm={skill:new THREE.MeshPhysicalMaterial({color:0xc9c9d2,metalness:1,roughness:.22,clearcoat:1}),hook:new THREE.MeshPhysicalMaterial({color:0xd08a62,metalness:1,roughness:.25,clearcoat:1}),rules:new THREE.MeshPhysicalMaterial({color:0x6fcf97,metalness:.9,roughness:.25,clearcoat:1})};
+ const ring=new THREE.Group();ring.rotation.x=1.18;ring.rotation.z=.15;root.add(ring);const cubes=kinds.map((k,i)=>{const c=new THREE.Mesh(new RoundedBoxGeometry(.2,.2,.2,4,.05),cm[k]);const a=i/kinds.length*Math.PI*2;c.userData={a,r:2.35+(i%3)*.12};ring.add(c);return c});
+ const key=new THREE.SpotLight(0xffffff,40,30,.5,.6);key.position.set(2,5,6);scene.add(key);
+ const hitM=new THREE.MeshBasicMaterial({visible:false});cubes.forEach((c,i)=>{const h=new THREE.Mesh(new THREE.SphereGeometry(.26,8,6),hitM);h.userData.i=i;c.add(h);c.userData.hit=h});
+ const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();let now=0,kick=-9,sel=-1,hovC=-1,hovCheck=false,ang=0,lt=0;
+ const pick=e=>{const r=canvas.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1));ray.setFromCamera(ndc,cam);const h=ray.intersectObjects([...cubes.map(c=>c.userData.hit),pa,pb],false)[0];return h?(h.object===pa||h.object===pb?"check":h.object.userData.i):null};
+ const ui=e=>e.target.closest("a,button,pre,input,summary,.pin,.box,nav");const inC=e=>{const r=canvas.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom};window.__cur=window.__cur||{};const setCur=(k,v)=>{window.__cur[k]=v;document.documentElement.style.cursor=Object.values(window.__cur).some(Boolean)?"pointer":""};
+ addEventListener("pointermove",e=>{const h=(!ui(e)&&inC(e))?pick(e):null;hovC=typeof h==="number"?h:-1;hovCheck=h==="check";if((h!==null)!==!!window.__cur.hero)setCur("hero",h!==null)},{passive:true});
+ const pin=$("pin"),tip=$("tip");const close=()=>{sel=-1;pin.hidden=true};$("px").onclick=close;
+addEventListener("click",e=>{if(ui(e)||!inC(e))return;const h=pick(e);if(h===null&&!stage.contains(e.target))return;tip.style.opacity=0;if(h==="check"){kick=now;return}if(h===null){close();return}
+  sel=h;const [n,k,d]=ALL[h];$("pn").textContent=n;const pk=$("pk");pk.textContent=k;pk.className="k "+k;$("pd").textContent=d;pin.hidden=false;const b=$("pc");b.innerHTML="Copy prompt for this part";b.onclick=()=>copyText(one(n,k),b,"Copy prompt for this part")});
+ update=(t)=>{now=t;const cyc=(t%6)/6;let open=still?0:cyc<.45?1:cyc<.58?1-(cyc-.45)/.13:cyc>.93?(cyc-.93)/.07:0;
+  const kk=t-kick,inK=kk<1.2;if(inK){open=kk<.35?1:kk<.6?1-(kk-.35)/.25:0}if(hovCheck&&!inK)open*=.6;const e=open*open*(3-2*open);
+  pa.position.set(-.16*e,-.12*e,0);pa.rotation.z=-.14*e;pb.position.set(.12*e,.1*e,0);
+  let flash=inK?(kk>.55&&kk<.85?1-Math.abs(kk-.7)/.15:0):(cyc>.56&&cyc<.66?1-Math.abs(cyc-.61)/.05:0);key.intensity=40+flash*110;const burst=inK&&kk<.9?Math.sin(kk/.9*Math.PI):0;
+  const dt=Math.min(.05,t-lt);lt=t;if(!(still||sel>=0||hovC>=0))ang+=dt*.18;cubes.forEach((c,i)=>{const aa=c.userData.a+ang;const r=c.userData.r+burst*.9+(i===sel?.35:0);c.position.set(Math.cos(aa)*r,Math.sin(aa)*r,Math.sin(aa*3+t)*.12+(i===sel?.6:0));c.rotation.set(t*.6+i,t*.4+i,0);const tg=(1+flash*.35)*(i===sel?2.1:i===hovC?1.6:1);c.scale.setScalar(c.scale.x+(tg-c.scale.x)*.2)});
+  root.rotation.y=mouse.x*.3;root.rotation.x=-mouse.y*.15;root.position.y=still?0:Math.sin(t*.8)*.06}}
+function resize(){const r=canvas.getBoundingClientRect(),sr=stage.getBoundingClientRect();if(!r.width||!r.height)return;R.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.fov=2*THREE.MathUtils.radToDeg(Math.atan(Math.tan(THREE.MathUtils.degToRad(15))*r.height/sr.height));cam.position.z=r.width/r.height<1?13:10;cam.updateProjectionMatrix()}
+new ResizeObserver(resize).observe(stage);resize();
+const timer=new THREE.Timer();timer.connect(document);let vis=true;new IntersectionObserver(([e])=>vis=e.isIntersecting).observe(stage.parentElement);
+R.setAnimationLoop(()=>{if(!vis)return;timer.update();mouse.lerp(still?mouse.set(0,0):mt,.06);update(timer.getElapsed());R.render(scene,cam)});
+}
+/* ---------- living background + section breaks ---------- */
+{const bgc=$("bg");let RB;try{RB=new THREE.WebGLRenderer({canvas:bgc,antialias:true,alpha:true})}catch(e){}
+if(RB){const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+RB.setPixelRatio(Math.min(devicePixelRatio,2));RB.setClearColor(0,0);RB.toneMapping=THREE.AgXToneMapping;
+const sc=new THREE.Scene();sc.environment=new THREE.PMREMGenerator(RB).fromScene(new RoomEnvironment(),.04).texture;
+const cm=new THREE.OrthographicCamera(-1,1,1,-1,-2000,2000);cm.position.z=1000;
+const dl=new THREE.DirectionalLight(0xffffff,2);dl.position.set(.3,1,1);sc.add(dl);
+// dust: three depth layers
+const layers=[[260,1.1,.12,.25],[150,1.6,.2,.5],[50,2.2,.32,.8]].map(([n,size,op,par])=>{const g=new THREE.BufferGeometry();const p=new Float32Array(n*3),seed=new Float32Array(n*2);for(let i=0;i<n;i++){seed[i*2]=Math.random();seed[i*2+1]=Math.random()}g.setAttribute("position",new THREE.BufferAttribute(p,3));const m=new THREE.PointsMaterial({color:0xffffff,size:size*Math.min(devicePixelRatio,2),sizeAttenuation:false,transparent:true,opacity:op,depthWrite:false});const pts=new THREE.Points(g,m);sc.add(pts);return{g,p,seed,n,par,m,op}});
+// section breaks: a ribbon of chrome cubes per .brk
+const brks=[...document.querySelectorAll(".brk")].map(el=>{const N=44;const im=new THREE.InstancedMesh(new RoundedBoxGeometry(1,1,1,3,.18),new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:1,roughness:.22,clearcoat:1}),N);const cols=[0xc9c9d2,0xd08a62,0x6fcf97];for(let i=0;i<N;i++)im.setColorAt(i,new THREE.Color(cols[i%7===3?1:i%11===5?2:0]));sc.add(im);return{el,im,N}});
+const o=new THREE.Object3D();let W=innerWidth,H=innerHeight,lastY=scrollY,vel=0;
+const size=()=>{W=innerWidth;H=innerHeight;RB.setSize(W,H,false);Object.assign(cm,{left:-W/2,right:W/2,top:H/2,bottom:-H/2});cm.updateProjectionMatrix()};addEventListener("resize",size);size();
+const tm=new THREE.Timer();tm.connect(document);
+RB.setAnimationLoop(()=>{tm.update();const t=tm.getElapsed();vel+=((scrollY-lastY)-vel)*.15;lastY=scrollY;
+ for(const L of layers){for(let i=0;i<L.n;i++){const sx=L.seed[i*2],sy=L.seed[i*2+1];const x=((sx*W+(still?0:t*6*L.par))%(W+40))-W/2-20;const span=H+60;let y=((sy*span*3-scrollY*L.par)%span+span)%span-30;L.p[i*3]=x;L.p[i*3+1]=H/2-y;L.p[i*3+2]=-500}L.g.attributes.position.needsUpdate=true;L.m.opacity=L.op*(.75+.25*Math.sin(t*1.3+L.par*9))}
+ for(const b of brks){const r=b.el.getBoundingClientRect();const vis=r.bottom>-100&&r.top<H+100;b.im.visible=vis;if(!vis)continue;const cy=r.top+r.height/2;const p=(cy-H/2)/(H/2);const near=Math.max(0,1-Math.abs(p));const span=Math.min(W-2*Math.min(40,Math.max(16,W*.04)),1200),s=Math.max(5,span/b.N*.55);
+  for(let i=0;i<b.N;i++){const u=i/(b.N-1)-.5;const side=Math.sign(u)||1;const gap=0;const wave=still?0:Math.sin(i*.42+t*1.6+p*5)*s*1.6*near+Math.sin(i*.17-t)*s*.4;
+   o.position.set(u*span+side*gap,H/2-cy+wave+vel*Math.sin(i*.5)*.6,0);o.rotation.set(p*Math.PI*.9+i*.12*near,t*.4*(still?0:1)+i*.2,near*side*.5);o.scale.setScalar(s*(.7+.6*near*(.5+.5*Math.sin(i*.9+t*2))));o.updateMatrix();b.im.setMatrixAt(i,o.matrix)}b.im.instanceMatrix.needsUpdate=true}
+ RB.render(sc,cm)});}}
+
+/* ---------- What's inside: scroll film ---------- */
+{const ic=$("ic"),ist=$("istage");let RI;try{RI=new THREE.WebGLRenderer({canvas:ic,antialias:true,alpha:true})}catch(e){}
+if(RI){const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+RI.setPixelRatio(Math.min(devicePixelRatio,2));RI.setClearColor(0,0);RI.toneMapping=THREE.AgXToneMapping;
+const sc=new THREE.Scene();sc.environment=new THREE.PMREMGenerator(RI).fromScene(new RoomEnvironment(),.04).texture;sc.environmentIntensity=1;
+const cam=new THREE.PerspectiveCamera(32,1,.1,100);cam.position.set(0,0,9.5);
+const key=new THREE.SpotLight(0xffffff,50,30,.6,.6);key.position.set(2,5,6);sc.add(key);
+const root=new THREE.Group();sc.add(root);
+// symbol outlines -> evenly sampled points
+const P=(...a)=>a.map(([x,y])=>new THREE.Vector2(x,y));
+const circ=(r,n=40,rx=r,ry=r)=>Array.from({length:n+1},(_,i)=>new THREE.Vector2(Math.cos(i/n*Math.PI*2)*rx,Math.sin(i/n*Math.PI*2)*ry));
+const gearL=()=>{const a=[];const T=9;for(let i=0;i<=T*4;i++){const k=i%4,ang=i/(T*4)*Math.PI*2;const r=k<2?.85:.62;a.push(new THREE.Vector2(Math.cos(ang)*r,Math.sin(ang)*r))}return a};
+const rect=(x0,y0,x1,y1)=>P([x0,y0],[x1,y0],[x1,y1],[x0,y1],[x0,y0]);const dot=(x,y,r)=>circ(r,14).map(v=>v.add(new THREE.Vector2(x,y)));
+const curve=(a,b,c,d,n=16)=>Array.from({length:n+1},(_,i)=>{const t=i/n,u=1-t;return new THREE.Vector2(u*u*u*a[0]+3*u*u*t*b[0]+3*u*t*t*c[0]+t*t*t*d[0],u*u*u*a[1]+3*u*u*t*b[1]+3*u*t*t*c[1]+t*t*t*d[1])});
+const SYM={
+ plan:[rect(-1.25,-1.05,1.25,1.05),...[.55,0,-.55].flatMap((y,i)=>[rect(-.95,y-.15,-.65,y+.15),P([-.4,y],[.95-i*.3,y])]),],
+ check:[rect(-1.3,-1,1.3,1),...[[.6,1.0],[.2,.75],[-.2,.9],[-.6,.6]].map(([y,l])=>P([-1.05,y],[-1.05+l*1.6,y]))],
+ ship:[P([-1.45,-.45],[1.45,-.45]),curve([-.75,-.45],[-.55,-.45],[-.55,.4],[-.3,.4]),P([-.3,.4],[.35,.4]),curve([.35,.4],[.6,.4],[.6,-.45],[.8,-.45])],
+ tune:[rect(-1.35,-.95,1.35,.95),P([-1.35,.62],[1.35,.62]),P([-1.05,.25],[-.75,.02],[-1.05,-.21])]};
+const N=190;const sample=lines=>{const segs=[];let tot=0;for(const l of lines)for(let i=1;i<l.length;i++){const d=l[i].distanceTo(l[i-1]);segs.push([l[i-1],l[i],d]);tot+=d}const out=[];for(let k=0;k<N;k++){let s=(k+.5)/N*tot;for(const [a,b,d] of segs){if(s<=d){const v=a.clone().lerp(b,s/d);out.push(new THREE.Vector3(v.x*SS,v.y*SS,0));break}s-=d}}while(out.length<N)out.push(out[out.length-1].clone());const bx=new THREE.Box3().setFromPoints(out),c=bx.getCenter(new THREE.Vector3());const h=bx.max.y-bx.min.y,T=(h+GAP+ARC*(1-.482)+.3)/2,dy=bx.max.y-T;out.forEach(v=>{v.x-=c.x;v.y-=dy});out.off=[c.x,dy];out.arcY=T-h-GAP-.15+.482*ARC;return out};
+const SS=1.4,GAP=.7,ARC=1.5;const TG={};for(const k in SYM)TG[k]=sample(SYM[k]);
+const scatter=Array.from({length:N},()=>new THREE.Vector3().randomDirection().multiplyScalar(1.8+Math.random()*1.4));
+const tiny=new THREE.InstancedMesh(new RoundedBoxGeometry(.1,.1,.1,2,.025),new THREE.MeshPhysicalMaterial({color:0xe2e2ea,metalness:1,roughness:.2,clearcoat:1}),N);root.add(tiny);
+const cur=scatter.map(v=>v.clone()),from=scatter.map(v=>v.clone());let to=scatter,tStart=-9;
+// part cubes
+const GID=GROUPS.map(g=>g.id);const mats={skill:0xc9c9d2,hook:0xd08a62,rules:0x6fcf97};
+const parts=[];GROUPS.forEach((g,gi)=>g.items.forEach(([n,k],j)=>{const m=new THREE.MeshPhysicalMaterial({color:mats[k],metalness:1,roughness:.24,clearcoat:1,emissive:0xffffff,emissiveIntensity:0});const c=new THREE.Mesh(new RoundedBoxGeometry(.3,.3,.3,4,.07),m);c.userData={n,gi,j,cnt:g.items.length,pos:new THREE.Vector3(0,-6,0),s:.5,h:0};root.add(c);parts.push(c)}));
+const byName=new Map(parts.map(c=>[c.userData.n,c]));
+// actors: the moving story inside each symbol
+const XY=(k,x,y)=>new THREE.Vector3(x*SS-TG[k].off[0],y*SS-TG[k].off[1],.05);
+const cm2=c=>new THREE.MeshPhysicalMaterial({color:c,metalness:1,roughness:.22,clearcoat:1});
+const GREEN=cm2(0x6fcf97),COPPER=cm2(0xd08a62),SILVER=cm2(0xe2e2ea);
+const tick=m=>{const sh=new THREE.Shape();sh.moveTo(-.5,.05);sh.lineTo(-.3,.25);sh.lineTo(-.08,.02);sh.lineTo(.35,.48);sh.lineTo(.55,.28);sh.lineTo(-.08,-.42);sh.closePath();const g=new THREE.ExtrudeGeometry(sh,{depth:.18,bevelEnabled:true,bevelThickness:.04,bevelSize:.03,bevelSegments:3});g.center();return new THREE.Mesh(g,m)};
+const ACT={};for(const k of GID){const g=new THREE.Group();g.scale.setScalar(0);root.add(g);ACT[k]=g}
+const A={plan:[.55,0,-.55].map(y=>{const m=tick(GREEN);m.scale.setScalar(.0001);m.position.copy(XY("plan",-.8,y));ACT.plan.add(m);return m})};
+{const lens=new THREE.Group();lens.add(new THREE.Mesh(new THREE.TorusGeometry(.42,.06,16,64),SILVER));const h=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,.55,16),SILVER);h.position.set(.42,-.42,0);h.rotation.z=Math.PI/4;lens.add(h);ACT.check.add(lens);
+ const marks=[.6,.2,-.2,-.6].map((y,i)=>{const m=new THREE.Mesh(new RoundedBoxGeometry(.2,.2,.2,3,.05),i===2?COPPER:GREEN);m.position.copy(XY("check",1.05,y));m.scale.setScalar(.0001);ACT.check.add(m);return m});A.check={lens,marks}}
+{const pts=[[-1.45,-.45],[-.75,-.45],...curve([-.75,-.45],[-.55,-.45],[-.55,.4],[-.3,.4]),[.35,.4],...curve([.35,.4],[.6,.4],[.6,-.45],[.8,-.45]),[1.45,-.45]].map(p=>Array.isArray(p)?new THREE.Vector2(p[0],p[1]):p);
+ const cum=[0];for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+pts[i].distanceTo(pts[i-1]));const at=d=>{for(let i=1;i<pts.length;i++)if(d<=cum[i]){const t=(d-cum[i-1])/(cum[i]-cum[i-1]);return pts[i-1].clone().lerp(pts[i],t)}return pts[pts.length-1].clone()};
+ const mat=new THREE.MeshPhysicalMaterial({color:0xe2e2ea,metalness:1,roughness:.22,clearcoat:1});const c=new THREE.Mesh(new RoundedBoxGeometry(.3,.3,.3,4,.07),mat);ACT.ship.add(c);
+ const gate=new THREE.Mesh(new THREE.TorusGeometry(.26,.045,12,48),SILVER);gate.position.copy(XY("ship",.02,.4));gate.rotation.y=Math.PI/2;ACT.ship.add(gate);
+ let gateD=0;{let best=9;for(let d=0;d<cum[cum.length-1];d+=.01){const v=at(d);const e=Math.abs(v.x-.02)+Math.abs(v.y-.4);if(e<best){best=e;gateD=d}}}
+ for(const [x,y] of [[-1.15,-.45],[-.75,-.45],[.8,-.45],[1.2,-.45],[-.3,.4],[.35,.4]]){const d=new THREE.Mesh(new THREE.SphereGeometry(.1,24,16),SILVER);d.position.copy(XY("ship",x,y));ACT.ship.add(d)}
+ A.ship={c,mat,at,len:cum[cum.length-1],gateD,gate}}
+{const bars=[[-.55,.02,1.5],[-1.05,-.5,1.1]].map(([x,y,w])=>{const m=new THREE.Mesh(new RoundedBoxGeometry(1,.13,.13,2,.04),SILVER);m.userData={x,y,w};ACT.tune.add(m);return m});const cur=new THREE.Mesh(new RoundedBoxGeometry(.12,.2,.09,2,.03),GREEN);ACT.tune.add(cur);[-1.15,-.98,-.81].forEach(x=>{const d=new THREE.Mesh(new THREE.SphereGeometry(.06,20,14),SILVER);d.position.copy(XY("tune",x,.79));ACT.tune.add(d)});A.tune={bars,cur}}
+const STORY={plan:"Every task gets a card and a check before any code is written.",check:"Each claim is checked against the source. One with no proof is blocked.",ship:"A change merges only after CI passes on its exact commit.",tune:"It finds what you keep repeating and tidies your setup."};
+const runActors=(t,now)=>{const settled=now-tStart>1.5;for(const k of GID){const g=ACT[k];const want=(active>=0&&GID[active]===k&&settled)?1:0;g.scale.setScalar(1);g.visible=!!want}
+ if(active<0)return;const k=GID[active];const T=still?3.9:t;
+ if(k==="plan"){const ph=T%5;A.plan.forEach((m,i)=>{const on=ph>.5+i*1.1?Math.min(1,(ph-.5-i*1.1)*4):0;const pop=on<1?on*1.25:1;m.scale.setScalar(Math.max(.0001,.42*pop));m.rotation.y=(1-on)*1.2})}
+ if(k==="check"){const ph=T%6;const line=Math.min(3.999,ph/1.2);const li=Math.floor(line),f=line-li;const ys=[.6,.2,-.2,-.6];const x=-1.0+f*2.0;const y=ys[li];A.check.lens.position.copy(XY("check",x,y+.05));A.check.marks.forEach((m,i)=>{const done=i<li||(i===li&&f>.92);const tgt=done?1:.0001;m.scale.setScalar(done?m.scale.x+(tgt-m.scale.x)*.2:.0001);if(i===2){m.position.x=XY("check",1.05,0).x+(done?Math.min(.9,(ph-1.2*3)*.8>0?(ph-3.6)*.6:0):0)}})}
+ if(k==="ship"){const s=A.ship;const P=5.5;const ph=T%P;let d;const pre=s.gateD,stop=1.1;const speed=(s.len)/(P-stop-.6);if(ph<pre/speed)d=ph*speed;else if(ph<pre/speed+stop)d=pre;else d=Math.min(s.len,pre+(ph-pre/speed-stop)*speed);const v=s.at(d);s.c.position.copy(XY("ship",v.x,v.y)).add(new THREE.Vector3(0,0,.1));const passed=ph>=pre/speed+stop*.6;s.mat.color.setHex(passed?0x6fcf97:0xe2e2ea);s.gate.material=passed?GREEN:SILVER;s.c.rotation.set(.35,t*1.2,0)}
+ if(k==="tune"){const ph=T%5;let endX=-.55,endY=.02;A.tune.bars.forEach((b,i)=>{const u=b.userData;const p=Math.max(0,Math.min(1,(ph-.4-i*1.6)/1.3));const w=Math.max(.001,u.w*p);b.visible=p>0;b.scale.set(w*SS,1,1);const p0=XY("tune",u.x,u.y);b.position.set(p0.x+w*SS/2,p0.y,p0.z);if(p>0){endX=u.x+w;endY=u.y}});const cp=XY("tune",endX+.12,endY);A.tune.cur.position.copy(cp);A.tune.cur.visible=still||Math.sin(t*7)>-.2}};
+
+let active=-1;const cap=$("ig"),caps=$("igs"),ticks=[...document.querySelectorAll(".ticks button")];
+const setActive=i=>{if(i===active)return;active=i;for(let k=0;k<N;k++)from[k].copy(cur[k]);to=TG[GID[i]];tStart=performance.now()/1000;const g=GROUPS[i];cap.textContent=g.n;caps.textContent=STORY[g.id];ticks.forEach((b,k)=>b.setAttribute("aria-current",k===i))};
+ticks.forEach((b,k)=>b.onclick=()=>document.getElementById("g-"+GID[k]).scrollIntoView({behavior:still?"auto":"smooth",block:"start"}));
+const groupsEls=GID.map(id=>document.getElementById("g-"+id));
+let started=false;new IntersectionObserver(([e])=>{if(e.isIntersecting&&!started){started=true;setActive(0)}}).observe(ist);
+addEventListener("scroll",()=>{if(!started)return;let a=0;const line=innerWidth<=900?ist.getBoundingClientRect().bottom+innerHeight*.15:innerHeight*.5;groupsEls.forEach((el,i)=>{if(el.getBoundingClientRect().top<line)a=i});setActive(a)},{passive:true});
+// hover + click: list rows <-> cubes
+let hov=null;const flashRow=n=>{const row=document.querySelector(`.item[data-n="${n}"]`);if(!row)return;row.scrollIntoView({behavior:still?"auto":"smooth",block:"center"});row.classList.remove("hl");void row.offsetWidth;row.classList.add("hl")};
+document.getElementById("groups").addEventListener("pointerover",e=>{const r=e.target.closest(".item");hov=r?byName.get(r.dataset.n):null});
+document.getElementById("groups").addEventListener("pointerleave",()=>hov=null);
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();let hovS=null;const mt=new THREE.Vector2(),mouse=new THREE.Vector2();
+const pickPart=e=>{const r=ic.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1));ray.setFromCamera(ndc,cam);const h=ray.intersectObjects(parts.filter(c=>c.userData.gi===active),false)[0];return h?h.object:null};
+const iv=$("iview");const inIV=e=>{const r=ic.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom&&!e.target.closest("a,button,.item,nav,.box,.pin")};
+ addEventListener("pointermove",e=>{if(!vis)return;if(!inIV(e)){if(hovS){hovS=null;setCur2(false)}return}hovS=pickPart(e);setCur2(!!hovS);const r=ic.getBoundingClientRect();mt.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1));if(hovS){cap.textContent=hovS.userData.n;caps.textContent=ALL.find(x=>x[0]===hovS.userData.n)[2]}else if(active>=0){cap.textContent=GROUPS[active].n;caps.textContent=STORY[GID[active]]}});
+const setCur2=v=>{window.__cur=window.__cur||{};if(!!window.__cur.film===v)return;window.__cur.film=v;document.documentElement.style.cursor=Object.values(window.__cur).some(Boolean)?"pointer":""};
+ist.addEventListener("pointerleave",()=>{hovS=null;setCur2(false);mt.set(0,0);if(active>=0){cap.textContent=GROUPS[active].n;caps.textContent=STORY[GID[active]]}});
+addEventListener("click",e=>{if(!vis||!inIV(e))return;const p=pickPart(e);if(p)flashRow(p.userData.n)});
+const o=new THREE.Object3D();let vis=false;new IntersectionObserver(([e])=>vis=e.isIntersecting).observe(ist);
+const size=()=>{const r=ic.getBoundingClientRect(),sr=$("iview").getBoundingClientRect();if(!r.width||!sr.height)return;RI.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.fov=2*THREE.MathUtils.radToDeg(Math.atan(Math.tan(THREE.MathUtils.degToRad(16))*r.height/sr.height));cam.position.z=sr.width/sr.height<1?12.5:(innerWidth<=900?8.6:9.8);cam.updateProjectionMatrix()};new ResizeObserver(size).observe($("iview"));size();
+const tm=new THREE.Timer();tm.connect(document);
+RI.setAnimationLoop(()=>{if(!vis)return;tm.update();const t=tm.getElapsed(),now=performance.now()/1000;mouse.lerp(mt,.06);
+ const D=still?0:1.3;for(let k=0;k<N;k++){const d=Math.min(1,Math.max(0,(now-tStart-(still?0:k/N*.45))/(D||1e-3)));const e=d<.5?4*d*d*d:1-Math.pow(-2*d+2,3)/2;cur[k].copy(from[k]).lerp(to[k],e);if(!still){const bump=Math.sin(e*Math.PI);cur[k].addScaledVector(scatter[k],bump*.18);}o.position.copy(cur[k]);o.rotation.set(.35,(still?0:t*.6)+.6,0);o.scale.setScalar(1);o.updateMatrix();tiny.setMatrixAt(k,o.matrix)}tiny.instanceMatrix.needsUpdate=true;
+ for(const c of parts){const u=c.userData;const on=u.gi===active;let tgt;if(on){const a=Math.PI*(1.16+(u.cnt===1?.34:u.j/(u.cnt-1)*.68));tgt=new THREE.Vector3(Math.cos(a)*2.5,Math.sin(a)*ARC+TG[GID[active]].arcY,.4)}else{const a=(u.gi*6+u.j)/23*Math.PI*2+(still?0:t*.05);tgt=new THREE.Vector3(Math.cos(a)*2.2,Math.sin(a)*1.9+.2,-1)}const lit=(c===hov||c===hovS)?1:0;u.h+=(lit-u.h)*.15;c.position.lerp(tgt.add(new THREE.Vector3(0,0,u.h*.8)),.07);const s=(on?1:0)*(1+u.h*.6);c.scale.setScalar(c.scale.x+(s-c.scale.x)*.12);c.material.emissiveIntensity=u.h*.25;c.rotation.set(.35,(still?0:t*.6)+.6,0)}
+ runActors(t,now);root.rotation.y=mouse.x*.22;root.rotation.x=-mouse.y*.12;
+ RI.render(sc,cam)});}}
+
+// terminal plays its run once when it scrolls into view
+{const tb=document.getElementById("tbody"),lines=[...tb.querySelectorAll(".tl")],ty=tb.querySelector("[data-type]"),full=ty.dataset.type;
+ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if(reduce){ty.textContent=full;lines.forEach(l=>l.classList.add("on"))}
+ else{let played=false;new IntersectionObserver(([e])=>{if(!e.isIntersecting||played)return;played=true;lines[0].classList.add("on");let c=0;
+  const typeIt=()=>{ty.textContent=full.slice(0,++c);if(c<full.length)setTimeout(typeIt,28);else{let n=1;const next=()=>{lines[n].classList.add("on");if(++n<lines.length)setTimeout(next,n===2?500:420)};setTimeout(next,350)}};setTimeout(typeIt,300)},{threshold:.45}).observe(tb)}}
+</script>
+</body>
+</html>

@@ -25,7 +25,8 @@ Use this table to pick skills. The `description` field in each `SKILL.md` is the
 | [`frontend-feature-builder`](skills/frontend-feature-builder/SKILL.md) | You are building or fixing frontend features (reference stack: Next.js, React, TanStack Query) | `plan-contract`, `doc-sync`, `_shared/` |
 | [`backend-feature-builder`](skills/backend-feature-builder/SKILL.md) | You are building or fixing API features (reference stack: FastAPI, SQLModel, Alembic) | `plan-contract`, `doc-sync`, `_shared/` |
 | [`bugfix-loop`](skills/bugfix-loop/SKILL.md) | "Fix my assigned bugs" or "next ticket" (Linear, Jira, GitHub Issues) | a builder skill; tracker access |
-| [`module-loop`](skills/module-loop/SKILL.md) | Redesigning one area of a web app, or making it responsive | a browser tool, `plan-contract` |
+| [`module-loop`](skills/module-loop/SKILL.md) | Redesigning one area of a web app, or making it responsive | a browser tool, `plan-contract`, `ui-self-audit` |
+| [`ui-self-audit`](skills/ui-self-audit/SKILL.md) | Before handing back, publishing or opening a PR for any visual change; the user reports a spacing, alignment or fit problem | Playwright for the measuring script |
 | [`doc-sync`](skills/doc-sync/SKILL.md) | A change altered behaviour, routes or file names, and the docs may now be stale | none |
 | [`research-and-attack`](skills/research-and-attack/SKILL.md) | A business question needs a researched, tested plan: go-to-market, converting leads, pricing, positioning, competitors, customer feedback; or "attack this plan" | subagents and web search; optional: `customer-research` and other marketing skills (see THIRD_PARTY.md) |
 | [`commit-review`](skills/commit-review/SKILL.md) | "Explain this commit" or "was this change necessary?" | git |
