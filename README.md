@@ -279,5 +279,5 @@ Install with `./install.sh --rules`, or paste the file into your `AGENTS.md` / `
 ## More
 
 - **Pairs well with:** superpowers, marketing, three.js, motion design and other skills, all linked in [`THIRD_PARTY.md`](THIRD_PARTY.md).
-- **Contributing:** PRs welcome. A new skill should come from a failure you actually saw and include one real example. No project-specific names. Also add it to the list in `site/index.html` and update the counts; `node scripts/check-site.mjs` (run on every PR) fails until the site and README match the repo.
+- **Contributing:** PRs welcome. A new skill should come from a failure you actually saw and include one real example. No project-specific names. Also add it to the list in `site/index.html` and update the counts; `node scripts/check-site.mjs` (run on every PR) fails until the site list and the README badge counts match the repo. It does not check the README tables, so add the skill there too.
 - **License:** MIT. `anti-sycophancy` is adapted from [mskadu/opencode-agent-skills](https://github.com/mskadu/opencode-agent-skills) (MIT).
