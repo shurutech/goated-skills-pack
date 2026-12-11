@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://shurutech.github.io/goated-skills-pack/"><img src="assets/banner.png" alt="goated-skills-pack: Your agent says the tests pass. Make it show you. 16 skills, 7 hooks and always-on rules for Claude Code, Codex, Cursor and Gemini CLI." width="100%"></a>
+  <a href="https://shurutech.github.io/goated-skills-pack/"><img src="assets/banner.gif" alt="goated-skills-pack: Your agent says the tests pass. Make it show you. 16 skills, 7 hooks and always-on rules for Claude Code, Codex, Cursor and Gemini CLI." width="100%"></a>
 </p>
 
 <p align="center">
