@@ -67,17 +67,18 @@ for (const v of VIEWPORTS) {
     for (const [x, c] of [[L, "red"], [R, "red"], [innerWidth / 2, "#39f"]]) {
       const g = document.createElement("div"); g.style.cssText = `position:absolute;top:0;bottom:0;left:${x}px;width:1px;background:${c}`; d.appendChild(g); }
     document.body.style.position = "relative"; document.body.appendChild(d); }, [L, R]);
-  try { await page.screenshot({ path: `${out}/${w}x${h}-full.png`, fullPage: true }); }
-  catch { // very tall pages fail on software GL: fall back to one shot per screen
-    await page.setViewportSize({ width: w, height: h }); // a failed full-page shot can leave the page resized
-    await page.reload({ waitUntil: "networkidle" }); await page.waitForTimeout(1500);
+  // Phones (and any page whose full-page shot fails) get one shot per screen: a full-page
+  // capture of a tall mobile page can crash the tab on software GL.
+  const perScreen = async () => {
     const total = await page.evaluate(() => document.body.scrollHeight);
     for (let i = 0, y = 0; y < total; i++, y += h) {
       await page.evaluate((y) => scrollTo(0, y), y); await page.waitForTimeout(250);
       await page.screenshot({ path: `${out}/${w}x${h}-screen${String(i).padStart(2, "0")}.png` });
     }
     await page.evaluate(() => scrollTo(0, 0));
-  }
+  };
+  if (typeof v === "string") await perScreen();
+  else try { await page.screenshot({ path: `${out}/${w}x${h}-full.png`, fullPage: true }); } catch { await perScreen(); }
   await page.screenshot({ path: `${out}/${w}x${h}-fold.png` });
   await browser.close();
 }
