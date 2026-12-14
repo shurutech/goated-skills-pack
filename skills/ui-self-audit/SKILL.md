@@ -89,3 +89,4 @@ widths, in the default state, by eye.
 | "The default state is right" | The bug lives in the copied, expanded and hover states. |
 | "It's roughly centred" | Measure it. 20px off-centre is visible. |
 | "I'll fix what they reported" | Then they report the next one. Run the full pass. |
+| "scrollTo shows the sticky part is fine" | `scrollTo` moves the page, not what the phone shows. Scroll with real touch gestures (CDP `Input.synthesizeScrollGesture`, `gestureSourceType: "touch"`) and compare against `visualViewport.offsetTop`. |
