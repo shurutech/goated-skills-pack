@@ -5,12 +5,18 @@ import { createRequire } from "module";
 import { mkdirSync } from "fs";
 const [url, out = "audit-out", pw = process.cwd()] = process.argv.slice(2);
 if (!url) { console.error("usage: node audit.mjs <url> <out-dir> [playwright-dir]"); process.exit(2); }
-const { chromium } = createRequire(pw + "/")("playwright");
+const { chromium, devices } = createRequire(pw + "/")("playwright");
 mkdirSync(out, { recursive: true });
-const VIEWPORTS = [[1920, 1080], [1440, 900], [1146, 675], [1280, 720], [768, 1024], [390, 844]];
-const browser = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
-for (const [w, h] of VIEWPORTS) {
-  const page = await browser.newPage({ viewport: { width: w, height: h } });
+// Phones use real mobile emulation (mobile viewport, touch, zoom-to-fit). A plain narrow
+// desktop window hides overflow that makes a phone zoom the whole page out.
+const VIEWPORTS = [[1920, 1080], [1440, 900], [1146, 675], [1280, 720], [768, 1024], "Pixel 7", "iPhone 13"];
+const launch = () => chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
+for (const v of VIEWPORTS) {
+  const opts = typeof v === "string" ? devices[v] : { viewport: { width: v[0], height: v[1] } };
+  const { width: w, height: h } = opts.viewport;
+  const browser = await launch(); // fresh per size: many WebGL pages in one browser get blocked
+  const context = await browser.newContext(opts);
+  const page = await context.newPage();
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
@@ -40,13 +46,14 @@ for (const [w, h] of VIEWPORTS) {
     const small = [...document.querySelectorAll("a,button,input,select,[role=button]")].filter(vis)
       .map((el) => [el.textContent.trim().slice(0, 24) || el.getAttribute("aria-label") || el.tagName, el.getBoundingClientRect()])
       .filter(([, b]) => b.height < 44 || b.width < 44).map(([t, b]) => `${t} ${Math.round(b.width)}x${Math.round(b.height)}`);
-    scrollTo(99999, 0); const sideways = scrollX > 0; scrollTo(0, 0);
-    return { sideways, sections, cut, small };
+    scrollTo(99999, 0); const sideways = scrollX > 0 || innerWidth > screen.width; scrollTo(0, 0);
+    const layoutWidth = innerWidth;
+    return { sideways, layoutWidth, sections, cut, small };
   });
   const edges = r.sections.filter((s) => isFinite(s.left));
   const mode = (xs) => xs.sort((a, b) => xs.filter((v) => v === b).length - xs.filter((v) => v === a).length)[0];
   const L = mode(edges.map((s) => s.left)), R = mode(edges.map((s) => s.right));
-  console.log(`\n== ${w}x${h}  errors:${errors.length}  sideways-scroll:${r.sideways}  page edges ${L}..${R}, centre ${w / 2}`);
+  console.log(`\n== ${typeof v === "string" ? v + " " : ""}${w}x${h}  errors:${errors.length}  sideways-scroll:${r.sideways}${r.layoutWidth > w ? ` (page lays out ${r.layoutWidth}px wide, phone zooms out)` : ""}  page edges ${L}..${R}, centre ${w / 2}`);
   if (r.cut.length) console.log("  text cut by the fold:", r.cut.join(" | "));
   for (const s of edges) {
     const off = (s.left + s.right) / 2 - w / 2; // a narrower block is fine when it is centred
@@ -60,17 +67,19 @@ for (const [w, h] of VIEWPORTS) {
     for (const [x, c] of [[L, "red"], [R, "red"], [innerWidth / 2, "#39f"]]) {
       const g = document.createElement("div"); g.style.cssText = `position:absolute;top:0;bottom:0;left:${x}px;width:1px;background:${c}`; d.appendChild(g); }
     document.body.style.position = "relative"; document.body.appendChild(d); }, [L, R]);
-  try { await page.screenshot({ path: `${out}/${w}x${h}-full.png`, fullPage: true }); }
-  catch { // very tall pages fail on software GL: fall back to one shot per screen
+  // Phones (and any page whose full-page shot fails) get one shot per screen: a full-page
+  // capture of a tall mobile page came back blank on software GL.
+  const perScreen = async () => {
     const total = await page.evaluate(() => document.body.scrollHeight);
     for (let i = 0, y = 0; y < total; i++, y += h) {
       await page.evaluate((y) => scrollTo(0, y), y); await page.waitForTimeout(250);
       await page.screenshot({ path: `${out}/${w}x${h}-screen${String(i).padStart(2, "0")}.png` });
     }
     await page.evaluate(() => scrollTo(0, 0));
-  }
+  };
+  if (typeof v === "string") await perScreen();
+  else try { await page.screenshot({ path: `${out}/${w}x${h}-full.png`, fullPage: true }); } catch { await perScreen(); }
   await page.screenshot({ path: `${out}/${w}x${h}-fold.png` });
-  await page.close();
+  await browser.close();
 }
-await browser.close();
 console.log(`\nScreenshots in ${out}. Open every one; the numbers do not replace looking.`);
