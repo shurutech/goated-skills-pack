@@ -68,7 +68,7 @@ for (const v of VIEWPORTS) {
       const g = document.createElement("div"); g.style.cssText = `position:absolute;top:0;bottom:0;left:${x}px;width:1px;background:${c}`; d.appendChild(g); }
     document.body.style.position = "relative"; document.body.appendChild(d); }, [L, R]);
   // Phones (and any page whose full-page shot fails) get one shot per screen: a full-page
-  // capture of a tall mobile page can crash the tab on software GL.
+  // capture of a tall mobile page came back blank on software GL.
   const perScreen = async () => {
     const total = await page.evaluate(() => document.body.scrollHeight);
     for (let i = 0, y = 0; y < total; i++, y += h) {
