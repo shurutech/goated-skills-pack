@@ -226,6 +226,8 @@ section{padding-top:80px}
 .tl{display:grid;grid-template-columns:1.6em minmax(0,1fr);padding-left:0;text-indent:0}
 .tl b{width:auto}
 .acts{display:flex;align-items:center;gap:8px}.view{text-decoration:none}
+/* the hero canvas bleeds past its box; on screens where the hero is full width, clip it there so phones never lay the page out wider than the screen */
+@media(max-width:1280px){.hero,.cine{overflow-x:clip}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
 </head>

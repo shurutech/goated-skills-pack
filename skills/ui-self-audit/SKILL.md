@@ -26,8 +26,11 @@ widths, in the default state, by eye.
    state each one has: hover, focus, active tab, copied, expanded, open, empty,
    loading, error, longest real text. Write it down; this list is the audit scope.
 2. **Viewport matrix.** 1920×1080, 1440×900, 1280×720, a short laptop (1146×675
-   or 1366×768), 768×1024, 390×844. If the user sent a screenshot, add its exact
-   size: that is the screen that matters most.
+   or 1366×768), 768×1024, and phones under real mobile emulation (Pixel 7,
+   iPhone 13). A narrow desktop window is not a phone: it hides overflow that
+   makes a real phone lay the page out wider and zoom it out, which also breaks
+   sticky elements. If the user sent a screenshot or named a device, add it:
+   that is the screen that matters most.
 3. **Measure.** Run the script (needs Playwright; serve the page locally first):
 
    ```bash
@@ -60,7 +63,7 @@ widths, in the default state, by eye.
 | Spacing | Gaps come from one scale (8px steps); equal siblings have equal gaps; section gaps are equal; a heading sits closer to its own text than to the block above |
 | First screen | The hero fits the first screen on a short laptop, with equal space above and below; nothing important is cut by the fold |
 | Controls | Buttons in a row share one height; icons have an explicit size in every state; labels never wrap or overflow |
-| Phone | No sideways scroll; tap targets at least 44px (Apple HIG; WCAG 2.5.8 minimum is 24px); nothing slides under a sticky or pinned element |
+| Phone | Page lays out exactly as wide as the screen under mobile emulation (no element, even a decorative canvas, overflows unclipped); no sideways scroll; tap targets at least 44px (Apple HIG; WCAG 2.5.8 minimum is 24px); nothing slides under a sticky or pinned element |
 | States | Every state from the inventory looks as finished as the default one |
 | Motion | Expanding or collapsing content animates instead of snapping; reduced-motion users get a still version |
 | Meaning | Every illustration or 3D scene shows what the product does, not a generic shape |
