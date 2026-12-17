@@ -7,7 +7,7 @@ description: Research a business question deeply, draft an answer, then have fre
 
 A plan that was never attacked carries the author's blind spots. In the session this skill came from, a first draft set a target that needed 3 times the normal conversion rate, offered a refund the Terms forbid, and claimed two product gaps that the code showed did not exist. Each was caught only by a fresh agent that saw the draft and the source, not the reasoning. The loop below is how that work gets done on purpose.
 
-The shape: **ground, ask once, research in parallel, check, draft, attack, verify the attack, revise, publish, attack what you publish.**
+The shape: **ground, ask once, research in parallel, check, draft, attack, verify the attack, revise, attack the pages, publish.**
 
 ## 1. Ground in what exists
 
@@ -44,6 +44,10 @@ Briefs are in `references/agent-briefs.md`. Each brief gives the objective, scop
 Treat every subagent claim as inferred until you have looked yourself. Spot-check the claims the plan will rest on: prices, payment status, what the product can and cannot do, and dates. Use grep or a file read, then tag each one `[V]` with its receipt.
 
 **Absence claims fail most often.** "There is no X" and "X is copy only" were wrong twice in the source session. Product docs phrased things loosely ("typed in by hand" meant "paste a transcript"). Before saying a capability is missing, open the UI component or route that would hold it, not just the doc.
+
+For a company whose code you can't read, the same rule needs the running product or its own help pages. A plan list, a feature-flag file or marketing copy that doesn't mention a feature is not evidence that it is missing. "Only X does this" needs every rival's own documentation opened; until then write "X does; N others not confirmed".
+
+When a browser is available, look for yourself instead of asking the owner to check or asking leave to look. Viewing public pages needs no permission. Signing up, sending a form or contacting anyone does.
 
 Counts that live only in the database (users, trials, leads) stay unverified unless the owner confirmed them. Say so.
 
@@ -82,19 +86,25 @@ When an attacker's fix would change a public promise (price, deadline, refund, l
 
 Revise the draft. Keep a table of what the attack found and what changed, because the owner wants to see the plan was tested.
 
-## 8. Publish
+## 8. Attack the pages before they go live
 
-- **The plan, for people to edit and comment on:** a shared document if the harness has one (in Claude, a Claude Doc filled one section per call while they watch), otherwise a markdown file in the repo or scratchpad. Include an as-of date and a sources list, an Attack section (angle, finding, severity, change made), and open decisions with a recommended default each.
-- **For a team that has to act on it:** a separate visual page. Include the one-line message, do and don't rules with evidence tags, a calendar, a checklist with owners, copy-ready scripts, objections, a competitor cheat sheet and a weekly scoreboard. Where the page can keep shared state (in Claude, an artifact with the `db` and `user` capabilities), let the team tick tasks and fill the scoreboard. Do one functional check after publishing: write a probe, read it back, delete it.
-- Pin facts to the product's own words: real prices, real promises, the brand palette.
-
-## 9. Attack what you publish
-
-Any new section that makes claims (rules, objections, scripts) gets its own two-agent round before you call it done:
+Writing the page adds claims the draft never had. Any new section that makes claims gets its own two-agent round on the finished file, before it is published:
 - a **cold fact-check** of every claim against code and sources, verdicts CONFIRMED, PARTLY or REFUTED
 - a **domain-expert attack** for wrong rankings, contradictions between rules, missing levers, and rules too vague to act on Monday morning
 
 Apply the fixes. Correct the same claim everywhere it appears: page, doc and checklist. Leave a dated correction note in the doc.
+
+## 9. Publish
+
+- **The plan, for people to edit and comment on:** a shared document if the harness has one (in Claude, a Claude Doc, filled from the checked file once the gate below passes), otherwise a markdown file in the repo or scratchpad. Include an as-of date and a sources list, an Attack section (angle, finding, severity, change made), and open decisions with a recommended default each.
+- **For a team that has to act on it:** a separate visual page. Include the one-line message, do and don't rules with evidence tags, a calendar, a checklist with owners, copy-ready scripts, objections, a competitor cheat sheet and a weekly scoreboard. Where the page can keep shared state (in Claude, an artifact with the `db` and `user` capabilities), let the team tick tasks and fill the scoreboard. Do one functional check after publishing: write a probe, read it back, delete it.
+- Pin facts to the product's own words: real prices, real promises, the brand palette.
+
+**Gate, in the turn you publish.** Write these four lines with their answers; publish when all four are filled:
+1. Readers: who can open this, outside guests included.
+2. Private: searched the file for call notes, client figures and names, and security findings. Result.
+3. Claims: the fact-check of this exact text is back and its fixes are in. If the owner needs it before the step 8 agents are back, publish only the lines you checked yourself, say which are held back, and finish the round and its fixes after.
+4. Copies: every output that repeats a changed fact (page, document, PDF, film, captions), each fixed or named to the owner as out of date.
 
 ## 10. Close
 

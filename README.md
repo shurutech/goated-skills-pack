@@ -1,10 +1,10 @@
 <p align="center">
-  <a href="https://shurutech.github.io/goated-skills-pack/"><img src="assets/banner.gif" alt="goated-skills-pack: Your agent says the tests pass. Make it show you. 16 skills, 7 hooks and always-on rules for Claude Code, Codex, Cursor and Gemini CLI." width="100%"></a>
+  <a href="https://shurutech.github.io/goated-skills-pack/"><img src="assets/banner.gif" alt="goated-skills-pack: Your agent says the tests pass. Make it show you. 17 skills, 7 hooks and always-on rules for Claude Code, Codex, Cursor and Gemini CLI." width="100%"></a>
 </p>
 
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-5fae8c"></a>
-  <img alt="16 skills" src="https://img.shields.io/badge/skills-16-7d93c9">
+  <img alt="17 skills" src="https://img.shields.io/badge/skills-17-7d93c9">
   <img alt="7 hooks" src="https://img.shields.io/badge/hooks-7-e0784f">
   <img alt="Works with Claude Code, Codex, Cursor, Gemini CLI" src="https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Cursor%20%C2%B7%20Gemini%20CLI-555">
 </p>
@@ -28,6 +28,7 @@ AI agents keep failing in the same few ways. Each piece of this pack exists beca
 | **pushes a PR** that then needs four follow-up fixes | [`plan-contract`](skills/plan-contract/SKILL.md), [`ship-pr`](skills/ship-pr/SKILL.md), [`ci-push-guard`](hooks/ci-push-guard.js) |
 | lets the **docs drift** away from the code | [`doc-sync`](skills/doc-sync/SKILL.md) |
 | hands you a **plan nobody tested** | [`research-and-attack`](skills/research-and-attack/SKILL.md) |
+| explains things as a **wall of text** | [`clear-explainer`](skills/clear-explainer/SKILL.md) |
 
 ## Quick start
 
@@ -71,6 +72,7 @@ flowchart TD
 
     BIZ(["You: 'how do we get customers?'"]) --> RES[research-and-attack]
     RES --> SAVE[("research/ folder<br/>sources, findings, attack")]
+    SAVE -- "'explain it to me'" --> EXP[clear-explainer]
 
     TUNE(["You: 'what do I keep repeating?'"]) --> WT[workflow-tune]
     WT --> FIX["memory, skills and rules<br/>tidied, backup first"]
@@ -101,6 +103,7 @@ flowchart TD
 | Review, run CI and merge my PRs safely | [`ship-pr`](skills/ship-pr/SKILL.md) (type `/ship-pr` or say "merge") |
 | Check a deploy really works in a browser before calling it live | [`verify-deploy`](skills/verify-deploy/SKILL.md) |
 | Research a business question and get a plan that survived an attack | [`research-and-attack`](skills/research-and-attack/SKILL.md) |
+| Turn research into a page, guide or film I can learn from | [`clear-explainer`](skills/clear-explainer/SKILL.md) |
 | Understand what a commit did and whether it was needed | [`commit-review`](skills/commit-review/SKILL.md) |
 | Get a verified summary of what I shipped today | [`standup-summary`](skills/standup-summary/SKILL.md) |
 | Block "tests pass" with nothing run | [`claim-guard`](hooks/claim-guard.js) hook |
@@ -176,14 +179,15 @@ flowchart TB
     end
     subgraph S2["2. Attack and publish"]
         direction LR
-        A["4 fresh agents attack:<br/>buyer, CFO,<br/>code and legal, pre-mortem"] --> V["Verify the attack,<br/>revise"] --> P[Publish] --> A2["2 more agents attack<br/>what was published"]
+        A["4 fresh agents attack:<br/>buyer, CFO,<br/>code and legal, pre-mortem"] --> V["Verify the attack,<br/>revise"] --> A2["2 more agents attack<br/>the finished page"] --> P["Check readers, private<br/>notes, copies; publish"]
     end
     S1 --> S2
 ```
 
 | Skill | Use it when | What it does |
 |---|---|---|
-| [`research-and-attack`](skills/research-and-attack/SKILL.md) | Go-to-market, converting leads, pricing, positioning, competitors, customer feedback, or "attack this plan" | Grounds itself in what the product already does and promises, researches in parallel, drafts a plan, has four fresh agents attack it, and fact-checks anything it publishes |
+| [`research-and-attack`](skills/research-and-attack/SKILL.md) | Go-to-market, converting leads, pricing, positioning, competitors, customer feedback, or "attack this plan" | Grounds itself in what the product already does and promises, researches in parallel, drafts a plan, has four fresh agents attack it, and fact-checks the finished page before it goes live |
+| [`clear-explainer`](skills/clear-explainer/SKILL.md) | "Explain this to me", "too text heavy", "add a quiz", or you want an explainer page, film or plain PDF | Builds chapters in three layers (idea, picture, detail), with something to try and questions that explain their answers, then has a fresh reader say where it lost them. For films: samples first, script attacked before recording, every line checked against its frame |
 
 <details>
 <summary><b>Real example</b></summary>

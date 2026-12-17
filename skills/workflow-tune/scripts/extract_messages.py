@@ -25,7 +25,7 @@ for f in glob.glob(P+'/*.jsonl'):
                 parts=[x.get('text','') for x in c if isinstance(x,dict) and x.get('type')=='text']
                 if parts and not any(isinstance(x,dict) and x.get('type')=='tool_result' for x in c):txt='\n'.join(parts)
             if txt:
-                txt=re.sub(r'<system-reminder>.*?</system-reminder>','',txt,flags=re.S).strip()
+                txt=re.sub(r'<(system-reminder|browser_instruction|ide_opened_file|bash-stdout|bash-stderr)>.*?</\1>','',txt,flags=re.S).strip()
                 if not txt or txt.startswith('<task-notification') or txt.startswith('<local-command') or txt.startswith('Caveat:') or '<command-name>' in txt and len(txt)<300 and 'command-args' not in txt:continue
                 n_user+=1
                 out.append((ts or '',sid,txt))
