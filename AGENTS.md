@@ -29,6 +29,7 @@ Use this table to pick skills. The `description` field in each `SKILL.md` is the
 | [`ui-self-audit`](skills/ui-self-audit/SKILL.md) | Before handing back, publishing or opening a PR for any visual change; the user reports a spacing, alignment or fit problem | Playwright for the measuring script |
 | [`doc-sync`](skills/doc-sync/SKILL.md) | A change altered behaviour, routes or file names, and the docs may now be stale | none |
 | [`research-and-attack`](skills/research-and-attack/SKILL.md) | A business question needs a researched, tested plan: go-to-market, converting leads, pricing, positioning, competitors, customer feedback; or "attack this plan" | subagents and web search; optional: `customer-research` and other marketing skills (see THIRD_PARTY.md) |
+| [`clear-explainer`](skills/clear-explainer/SKILL.md) | The user wants to learn from research, a document or a codebase ("explain this", "too text heavy", "add a quiz"), or asks for an explainer page, film or plain PDF | none for pages; films need a video tool (tested with HyperFrames), `uv` and `ffmpeg` |
 | [`commit-review`](skills/commit-review/SKILL.md) | "Explain this commit" or "was this change necessary?" | git |
 | [`ship-pr`](skills/ship-pr/SKILL.md) | The user types `/ship-pr` or says "merge" or "raise the PR": review, run local CI, open PRs; merge only on their typed word | `gh` |
 | [`verify-deploy`](skills/verify-deploy/SKILL.md) | A deploy to staging, a preview or production just finished, or "is it working there?" | a browser tool; Playwright for the page sweep script |

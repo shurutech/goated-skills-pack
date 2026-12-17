@@ -30,7 +30,7 @@ Common header: `You are attacking a plan. Read [draft path]. Default to the plan
 - **Execution, legal and code:** "Code at [paths], read-only, no DB, no network to users. Check every claim in the facts section against code (file:line). Check emailing this list (consent, unsubscribe, list age), call or data consent, sender domain, conflicts with the Terms and landing, and whether [team] can do the timeline. Up to 10 findings, under 600 words."
 - **Pre-mortem and strategy:** "It is [date + 3 months] and the plan produced [bad outcome]. Rank the likely reasons (max 6). Then attack the audience, the wedge, channel order, and missing high-leverage free channels. Verify any forcing event the plan relies on. Up to 6 strategy findings, under 650 words."
 
-## Second round on what you published
+## Second round on the finished pages, before publishing (step 8)
 
 - **Fact-check:** "Refute task. Read [extracted text of the section]. Check every factual claim cold against [code paths] and the web. Default to REFUTED when you can't confirm. Check hard: [the 4-6 claims everything rests on]. Output a table: rule, verdict (CONFIRMED, REFUTED or PARTLY), evidence, corrected wording. Under 600 words."
 - **Domain expert:** "Attack as a [role] who has done this [N] times. Which rules are wrong or mis-ranked, which contradict each other, what is missing that most moves the result at this stage (with a mechanism), and which are too vague to act on Monday? Up to 10 findings with exact replacement wording. Under 650 words."

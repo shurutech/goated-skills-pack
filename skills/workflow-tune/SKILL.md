@@ -32,7 +32,9 @@ Three short lists: what got better (nudges that stopped), what the owner still r
 rule lives now and why it did not load: not on an index, in a file nobody opens,
 in a skill that cannot start, or contradicted by another rule.
 
-Stop here and wait for the owner's yes before changing anything.
+If the request says to fix, clean up, change or create memory, skills or rules, go on
+to step 3 and put these lists in the final message. Otherwise, the monthly run
+included, stop and wait for a yes before changing anything.
 
 ## 3. Fix, backup first
 

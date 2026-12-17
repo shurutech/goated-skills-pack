@@ -37,8 +37,10 @@ could falsify it, report `UNKNOWN` and stop.
 
 **3. Check it cold.** With subagents: dispatch a `general-purpose` subagent with
 the template below. It gets the claim and the target, never your reasoning,
-summary, who said it, or session history. Several claims: one subagent each, in
-parallel, never bundled. Without subagents (user has them off, or the check is one
+summary, who said it, or session history. Up to 10 claims: one subagent each, in
+parallel, never bundled. More than 10 that can be checked: settle the one-command ones yourself, and
+group the rest by the source they share, at most 4 claims per checker, each with
+its own verdict and receipt; tell the owner the agent count first. Without subagents (user has them off, or the check is one
 command): run it yourself from the source. Do not re-read what you wrote.
 
 ```
@@ -101,6 +103,22 @@ before, say so in its own sentence, never quietly replace the old answer:
 
 > Earlier I said X. That was wrong. It is actually Y, `path/file.ts:88`.
 > The earlier claim had no receipt behind it.
+
+## Document mode: checking a pasted or shared document
+
+1. Split every line into bare claims and number them. Mark each **public** (a page,
+   law or price can settle it) or **private** (only the company's own books or the
+   people on the call can settle it).
+2. Check the public ones with the procedure above. A private one is `UNKNOWN` with
+   the person or record that would settle it. Private text never goes into a search
+   query, a web form or a shared page.
+3. "Only X does this", "nobody does this" and "this is new" are claims about
+   everyone. One counter-example makes them `WRONG`. With none found they stay
+   `UNKNOWN`. Only a claim narrowed to named rivals can be `HOLDS`, with each one's own
+   documentation opened.
+4. Note when a claim matches something you published or said earlier, and fix every
+   copy of a `WRONG` one in your own outputs. Leave the document itself alone;
+   offer the corrected wording.
 
 ## PR mode: reviewing a whole PR body
 
