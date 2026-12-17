@@ -17,7 +17,7 @@ def parse(text):
             scenes[cur] = []
         elif cur and (m := re.match(r'([A-Z][A-Z0-9]*): (.+)', ln)):
             scenes[cur].append((m.group(1), m.group(2).strip()))
-        elif cur and ln.strip() and not ln.startswith('>'):
+        elif ln.strip() and not ln.startswith('>') and (cur or re.match(r'[A-Z][A-Z0-9 ]*: ', ln)):
             sys.exit(f'script.md line {n} would not be spoken: {ln!r}')
     return scenes
 
