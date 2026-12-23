@@ -20,7 +20,7 @@ film may only promise what you saw it do. Fix what breaks instead of filming aro
 |---|---|
 | Story | Write 3, one line per beat, and let the user pick one. Build nothing yet |
 | Length | 30 to 50 seconds |
-| Sound | A voice that explains, music under it, a few effects. Captions as a track the viewer can turn on |
+| Sound | A voice that explains, music under it, a few effects. Captions on from the start, as a track the viewer can turn off |
 | Text on screen | Only what the product or the story itself says. Captions or a strip along an edge only when the user asks |
 | Where it goes | An MP4 on a page with a player, plus a GIF at the top of the README |
 
@@ -99,8 +99,10 @@ to simple animated diagrams:
   the title, author, link and licence, and credit it even when that is optional.
 - Turn the music down while the voice speaks, by about 10 dB, and back up between lines.
   Measure the voice at least 6 dB above the music, and the whole film near -15 LUFS.
-- Write captions as a `.vtt` file and add it with `<track kind="captions">`, without
-  `default`. Nothing is burned into the picture unless the user asks.
+- Write captions as a `.vtt` file and add it with `<track default kind="captions">`, so
+  they show from the start and the viewer can turn them off. Play the film with them on:
+  where one covers a button or words, move that cue with `position:` or `line:`. Nothing
+  is burned into the picture unless the user asks.
 
 ## 5. Editing a video that exists
 
