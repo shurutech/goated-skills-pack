@@ -87,7 +87,7 @@ and check the sound still lines up.
 2. View one text-heavy frame at 360 pixels wide. Unreadable means record it larger.
 3. Look for the user's name, home path and email in the frames. Searching the recording file
    is not enough: typed text is stored one letter at a time. `--mask` handles that, and
-   refuses to save if a masked text is still readable.
+   saves nothing if it still finds the text. Text drawn out of order can slip past it.
 4. Play it in a browser from the place it is published: it must start, last the right
    time and fit a phone.
 5. Say what nobody did: a machine measured the sound, no person listened to it.

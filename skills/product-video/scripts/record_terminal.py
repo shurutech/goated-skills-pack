@@ -10,7 +10,8 @@ steps.json: {"dismiss": [{"if": "regex", "key": "esc"}],
 possibly missing, so write \\s* between words. A wait that times out stops the recording.
 "dismiss" is checked while waiting and before every typed character.
 "mark" notes the time under a name; use the printed marks to plan the clip.
---mask replaces private text everywhere and fails if any is left. Keys: enter esc up down left right
+--mask replaces private text and saves nothing if it still finds any, ignoring colours and spaces.
+Text drawn out of order can slip through, so look at the frames too. Keys: enter esc up down left right
 tab space ctrl-c. macOS and Linux only."""
 import argparse, codecs, fcntl, json, os, pty, re, select, shutil, signal, struct, sys, termios, time
 
@@ -31,8 +32,10 @@ def mask(cast, pairs):
                 pos = min(b, end)
             out.append([t, keep + joined[pos:end]]); at = end
         cast = out
-    plain = ANSI.sub("", "".join(s for _, s in cast))
-    return cast, [old for old, _ in pairs if old in plain or old in re.sub(r"[\r\n]", "", plain)]
+    # programs often move the cursor instead of printing a space, so compare without any spaces
+    squash = lambda s: re.sub(r"\s", "", s)
+    plain = squash(ANSI.sub("", "".join(s for _, s in cast)))
+    return cast, [old for old, _ in pairs if (squash(old) or old) in plain]
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
