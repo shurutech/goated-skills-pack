@@ -20,9 +20,13 @@ film may only promise what you saw it do. Fix what breaks instead of filming aro
 |---|---|
 | Story | Write 3, one line per beat, and let the user pick one. Build nothing yet |
 | Length | 30 to 50 seconds |
-| Sound | Effects on visible actions, no music |
+| Sound | A voice that explains, music under it, a few effects. Captions as a track the viewer can turn on |
 | Text on screen | Only what the product or the story itself says. Captions or a strip along an edge only when the user asks |
 | Where it goes | An MP4 on a page with a player, plus a GIF at the top of the README |
+
+A film for people who have never seen the product must be clear before it is clever. Test
+the story with one question: after one viewing, can a stranger say what it does and what
+they would do first? If not, simplify the picture and let the voice explain.
 
 A story has a person with a need, a low point, the product, and the same moment again,
 now different. One thing travels through all of it, such as a message, a file or a number.
@@ -74,6 +78,30 @@ with seconds, sizes and colours before the first scene.
 - Each sound has a visible cause and lands one frame after it. Check the licence and
   keep the credits.
 
+**Explain with moving pictures.** Recordings of a terminal or a dense page show that the
+product is real, but rarely explain it. Keep them to a few seconds each and give the idea
+to simple animated diagrams:
+
+- One idea per scene, 2 to 6 seconds. Each part appears when the voice names it.
+- A colour means one thing for the whole film, for example yellow for the problem and
+  green for solved.
+- Zoom the recording to the part being named. Label who is speaking and what a file is.
+- Finish with the same moment before and now, side by side.
+
+**Voice, music and captions**
+
+- Write the script first, about 2.5 words a second, one short line per picture. The voice
+  sets the timing. `clear-explainer/scripts/tts.py` records it with free local voices.
+- Music carries the pace, so avoid background-music mush. Look for a clear beat and a
+  quiet part that breaks into a loud one, put the problem under the quiet part, and land
+  the break on the product's name. Start scenes on the beat: 60 / tempo x 4 seconds a bar.
+- Read the licence on the track's own page. CC0 is safest for a public repository. Note
+  the title, author, link and licence, and credit it even when that is optional.
+- Turn the music down while the voice speaks, by about 10 dB, and back up between lines.
+  Measure the voice at least 6 dB above the music, and the whole film near -15 LUFS.
+- Write captions as a `.vtt` file and add it with `<track kind="captions">`, without
+  `default`. Nothing is burned into the picture unless the user asks.
+
 ## 5. Editing a video that exists
 
 Work on a copy. List the cuts with their times first, then change only what was asked.
@@ -90,10 +118,13 @@ and check the sound still lines up.
    saves nothing if it still finds the text. Text drawn out of order can slip past it.
 4. Play it in a browser from the place it is published: it must start, last the right
    time and fit a phone.
-5. Say what nobody did: a machine measured the sound, no person listened to it.
+5. Give a fresh agent only the frames and the captions, and have it retell the film and
+   list what confused it. Where the retelling is wrong, the film is wrong.
+6. Run the finished sound through a local transcriber and compare it with the script.
+7. Say what nobody did: a machine measured the sound, no person listened to it.
 
 Deliver an MP4 with a fast start, and a GIF for the README (800 wide, 12 frames a
-second, about 5 MB at most: speed it up or shorten it to fit) that links to the MP4. GitHub does not play a committed MP4 on its
+second, about 5 MB at most: speed it up or shorten it to fit) that links to the player page, with a "Watch with sound" label in a top corner, because a GIF is silent. GitHub does not play a committed MP4 on its
 file page: link to a page with a player, such as GitHub Pages.
 
 ## Seen in real use
@@ -102,3 +133,9 @@ The first cut of one demo used a drawn terminal, a caption strip and 27-pixel le
 The user rejected the strip and asked for the real thing. Recording the real run showed
 that the product could not save its report at all in an unattended session; the drawn
 version had hidden that.
+
+The second cut showed the real run, with effects only. The user liked the look but said
+it was not obvious what the product did. The third gave most of the time to diagrams,
+added a voice, music that opens on the name and optional captions, and was accepted. A
+fresh viewer still found two lines that promised more than the product does, and two
+scenes that needed a label.
