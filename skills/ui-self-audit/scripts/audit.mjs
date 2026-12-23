@@ -26,6 +26,8 @@ for (const v of VIEWPORTS) {
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
   await page.goto(url, { waitUntil: "networkidle" });
+  // smooth scrolling makes scrollTo() land late, so sideways scroll would read as none
+  await page.addStyleTag({ content: "*{scroll-behavior:auto!important}" });
   // scroll through once so scroll-triggered content renders
   for (let y = 0; y < (await page.evaluate(() => document.body.scrollHeight)); y += h / 2) {
     await page.evaluate((y) => scrollTo(0, y), y); await page.waitForTimeout(120);

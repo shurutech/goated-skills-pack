@@ -123,6 +123,6 @@ overflow, copy buttons) and looked at small tiles of a contact sheet.
 | "It's roughly centred" | Measure it. 20px off-centre is visible. |
 | "It passed the checks" | Checks answer the questions you thought of. Look at the picture and ask what is weak. |
 | "They asked for less, so I removed it" | Look at what the space became. |
-| "It overlaps, but you can tell them apart" | Two things of one colour need a dark edge or a clear step in shade. A badge in the colour of its card disappears. |
+| "It overlaps, but you can tell them apart" | Two things of one colour need a dark edge and a step in shade. A badge in the colour of its card disappears. |
 | "I'll fix what they reported" | Then they report the next one. Run the full pass. |
 | "scrollTo shows the sticky part is fine" | `scrollTo` moves the page, not what the phone shows. Scroll with real touch gestures (CDP `Input.synthesizeScrollGesture`, `gestureSourceType: "touch"`) and compare against `visualViewport.offsetTop`. |

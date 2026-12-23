@@ -25,7 +25,7 @@ What you could not check, such as where data goes, is a question for the user, n
 - **How to start sits in the first screen**, under the headline: the install command or
   sign-up, with a copy button. Never only at the bottom.
 - **Keep the words small:** a headline of 2 to 4 words, one sentence, the start command
-  or main button, and at most two quiet links. If the user says it is heavy, cut words before shrinking type.
+  or main button, and at most two quiet links (the top bar is separate). If the user says it is heavy, cut words before shrinking type.
 - **Top bar, by convention:** product name on the left; on the right two or three links,
   then the main action. For open source that is How it works, a sample or docs,
   Contribute, and a GitHub button with its icon.
@@ -106,7 +106,8 @@ Run `ui-self-audit`, with its "Be the critic first" section, on the moving part 
 
 1. Full-size frames at the busiest, emptiest and mid-change moments, plus the result, at a
    wide desktop, a laptop, a tablet and a phone.
-2. Measure what you can: overlap between solid objects, frames per second, sideways
+2. Measure what you can: overlap between solid objects (compare their boxes once they have
+   settled), frames per second (count animation frames over 3 seconds), sideways
    scroll down to 320 wide (the audit script covers it).
 3. After each fix look for the opposite fault. Shrinking the text can leave a hole; adding
    objects can bring the overlaps back.
