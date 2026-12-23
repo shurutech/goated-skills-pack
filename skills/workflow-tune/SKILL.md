@@ -1,6 +1,6 @@
 ---
 name: workflow-tune
-description: Audit how Claude sessions in this project are going and tidy the setup - reads the typed messages from saved sessions, counts the nudges the owner keeps repeating, checks which memories and skills are actually used, finds stale names and contradictions, then fixes memory, skills and global rules with a backup first. Use when the owner says "analyse the sessions", "what do I keep repeating", "fix the memories", "clean up skills", "the workflow feels slow or forgetful", "tune the workflow", or once a month.
+description: Audit how Claude sessions in this project are going and tidy the setup - reads the typed messages from saved sessions, counts the nudges the owner keeps repeating, checks which memories and skills are actually used, finds stale names and contradictions, then fixes memory, skills and global rules with a backup first. Use when the owner says "analyse the sessions", "what do I keep repeating", "fix the memories", "clean up skills", "the workflow feels slow or forgetful", "tune the workflow", "turn this session into skills", or once a month.
 ---
 
 # Workflow tune
@@ -14,6 +14,18 @@ with the project root as the working directory. The first four read the saved
 sessions for that folder; set `TRANSCRIPTS=<dir>` to point elsewhere.
 `skill_use.py` reads every project's sessions on purpose, so a skill used in
 another project is not counted as unused. `OUT` is a scratch folder.
+
+## One session only
+
+Use this when the owner asks to turn this session's lessons into skills. Skip the full audit, but back up first, as in the full run.
+
+1. List the mistakes and repeated corrections from this session, and how each should have been approached.
+2. Update the existing skill that covers each one. Create a new skill only when none does.
+3. Keep the wording general, with nothing specific to one project.
+4. If the owner keeps a shared skills repository, make the same change there on a branch,
+   with its lists and counts. Merging waits for their word.
+5. Check each update: linked files exist, no private names or paths, and a fresh agent
+   has tried to refute the new text.
 
 ## 1. Measure (no edits)
 

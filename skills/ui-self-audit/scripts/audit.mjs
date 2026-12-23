@@ -9,8 +9,13 @@ const { chromium, devices } = createRequire(pw + "/")("playwright");
 mkdirSync(out, { recursive: true });
 // Phones use real mobile emulation (mobile viewport, touch, zoom-to-fit). A plain narrow
 // desktop window hides overflow that makes a phone zoom the whole page out.
-const VIEWPORTS = [[1920, 1080], [1440, 900], [1146, 675], [1280, 720], [768, 1024], "Pixel 7", "iPhone 13"];
-const launch = () => chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
+const VIEWPORTS = [[1920, 1080], [1440, 900], [1146, 675], [1280, 720], [768, 1024], "Pixel 7", "iPhone 13", "iPhone SE"];
+const args = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"];
+// Playwright's own browser first, then the installed Chrome when that was never downloaded.
+const launch = () => chromium.launch({ args }).catch((e) => {
+  if (!/Executable doesn't exist/.test(e.message)) throw e;
+  return chromium.launch({ args, channel: "chrome" });
+});
 for (const v of VIEWPORTS) {
   const opts = typeof v === "string" ? devices[v] : { viewport: { width: v[0], height: v[1] } };
   const { width: w, height: h } = opts.viewport;
@@ -21,6 +26,8 @@ for (const v of VIEWPORTS) {
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
   await page.goto(url, { waitUntil: "networkidle" });
+  // smooth scrolling makes scrollTo() land late, so sideways scroll would read as none
+  await page.addStyleTag({ content: "*{scroll-behavior:auto!important}" });
   // scroll through once so scroll-triggered content renders
   for (let y = 0; y < (await page.evaluate(() => document.body.scrollHeight)); y += h / 2) {
     await page.evaluate((y) => scrollTo(0, y), y); await page.waitForTimeout(120);

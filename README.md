@@ -1,10 +1,10 @@
 <p align="center">
-  <a href="https://shurutech.github.io/goated-skills-pack/"><img src="assets/banner.gif" alt="goated-skills-pack: Your agent says the tests pass. Make it show you. 18 skills, 7 hooks and always-on rules for Claude Code, Codex, Cursor and Gemini CLI." width="100%"></a>
+  <a href="https://shurutech.github.io/goated-skills-pack/"><img src="assets/banner.gif" alt="goated-skills-pack: Your agent says the tests pass. Make it show you. 19 skills, 7 hooks and always-on rules for Claude Code, Codex, Cursor and Gemini CLI." width="100%"></a>
 </p>
 
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-5fae8c"></a>
-  <img alt="18 skills" src="https://img.shields.io/badge/skills-18-7d93c9">
+  <img alt="19 skills" src="https://img.shields.io/badge/skills-19-7d93c9">
   <img alt="7 hooks" src="https://img.shields.io/badge/hooks-7-e0784f">
   <img alt="Works with Claude Code, Codex, Cursor, Gemini CLI" src="https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Cursor%20%C2%B7%20Gemini%20CLI-555">
 </p>
@@ -74,6 +74,8 @@ flowchart TD
     RES --> SAVE[("research/ folder<br/>sources, findings, attack")]
     SAVE -- "'explain it to me'" --> EXP[clear-explainer]
     VID(["You: 'make a demo video'"]) --> PV[product-video]
+    WEB(["You: 'make a site for this'"]) --> PS[product-site]
+    PS -- "the film" --> PV
 
     TUNE(["You: 'what do I keep repeating?'"]) --> WT[workflow-tune]
     WT --> FIX["memory, skills and rules<br/>tidied, backup first"]
@@ -106,6 +108,7 @@ flowchart TD
 | Research a business question and get a plan that survived an attack | [`research-and-attack`](skills/research-and-attack/SKILL.md) |
 | Turn research into a page, guide or film I can learn from | [`clear-explainer`](skills/clear-explainer/SKILL.md) |
 | Make or edit a demo video, product film or README GIF | [`product-video`](skills/product-video/SKILL.md) |
+| Make a product website or landing page that shows what it does | [`product-site`](skills/product-site/SKILL.md) |
 | Understand what a commit did and whether it was needed | [`commit-review`](skills/commit-review/SKILL.md) |
 | Get a verified summary of what I shipped today | [`standup-summary`](skills/standup-summary/SKILL.md) |
 | Block "tests pass" with nothing run | [`claim-guard`](hooks/claim-guard.js) hook |
@@ -156,7 +159,7 @@ flowchart LR
 | [`ship-pr`](skills/ship-pr/SKILL.md) | You type `/ship-pr` or say "merge" or "raise the PR" (it merges only on your word) | Fresh-eyes review, local CI on the exact commit, then PRs opened and merged bottom-up, each merge confirmed with git |
 | [`verify-deploy`](skills/verify-deploy/SKILL.md) | A deploy just finished, or "is it working on staging?" | Opens the deployed site in a headless browser, loads your key pages plus the changed ones, fails on errors, failed requests, blank pages or a bounce to sign-in, then exercises the change itself |
 | [`module-loop`](skills/module-loop/SKILL.md) | Redesigning one area of a web app, or making it responsive | Builds clickable variants inside the running app for you to pick from, then plans and ships the chosen one |
-| [`ui-self-audit`](skills/ui-self-audit/SKILL.md) | Before handing back any visual change, or when you report a layout problem | Lists every section and state, measures edges, centring, fit and tap targets at six screen sizes plus yours, writes the full list, then fixes it in one pass |
+| [`ui-self-audit`](skills/ui-self-audit/SKILL.md) | Before handing back any visual change, or when you report a layout problem | Lists every section and state, measures edges, centring, fit and tap targets at eight screen sizes plus yours, writes the full list and fixes it in one pass. Then plays the critic: names the three complaints you would have and fixes those too |
 
 <details>
 <summary><b>Real examples</b></summary>
@@ -191,6 +194,7 @@ flowchart TB
 | [`research-and-attack`](skills/research-and-attack/SKILL.md) | Go-to-market, converting leads, pricing, positioning, competitors, customer feedback, or "attack this plan" | Grounds itself in what the product already does and promises, researches in parallel, drafts a plan, has four fresh agents attack it, and fact-checks the finished page before it goes live |
 | [`clear-explainer`](skills/clear-explainer/SKILL.md) | "Explain this to me", "too text heavy", "add a quiz", or you want an explainer page, film or plain PDF | Builds chapters in three layers (idea, picture, detail), with something to try and questions that explain their answers, then has a fresh reader say where it lost them. For films: samples first, script attacked before recording, every line checked against its frame |
 | [`product-video`](skills/product-video/SKILL.md) | "Make a demo video", "add sound", "cut this down", or you want a product film or README GIF | Offers 3 stories to pick from, runs the real product and records it, explains it with simple animation, a voice, music and optional captions, then reads the finished frames in order. Includes a terminal recorder and a clip maker |
+| [`product-site`](skills/product-site/SKILL.md) | "Make a site for this", "the page looks empty", "make it pop", or you want a landing page, share image or website film that loads fast | Shows openings to pick from, puts install and copy in the first screen, acts out what the product does around one focal point, then checks its emptiest and busiest moments at four screen sizes before you see it |
 
 <details>
 <summary><b>Real example</b></summary>

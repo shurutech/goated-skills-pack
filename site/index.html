@@ -12,16 +12,16 @@
 <meta property="og:site_name" content="goated-skills-pack">
 <meta property="og:url" content="https://shurutech.github.io/goated-skills-pack/">
 <meta property="og:title" content="goated-skills-pack: make your coding agent prove its work">
-<meta property="og:description" content="18 skills, 7 hooks and always-on rules for Claude Code, Codex, Cursor and Gemini CLI. Paste one prompt into your agent and it installs them, fitted to your project.">
+<meta property="og:description" content="19 skills, 7 hooks and always-on rules for Claude Code, Codex, Cursor and Gemini CLI. Paste one prompt into your agent and it installs them, fitted to your project.">
 <meta property="og:image" content="https://shurutech.github.io/goated-skills-pack/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A chrome check mark circled by small cubes, next to the line: Your agent says the tests pass. Make it show you.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="goated-skills-pack: make your coding agent prove its work">
-<meta name="twitter:description" content="18 skills, 7 hooks and always-on rules for Claude Code, Codex, Cursor and Gemini CLI. Paste one prompt into your agent and it installs them, fitted to your project.">
+<meta name="twitter:description" content="19 skills, 7 hooks and always-on rules for Claude Code, Codex, Cursor and Gemini CLI. Paste one prompt into your agent and it installs them, fitted to your project.">
 <meta name="twitter:image" content="https://shurutech.github.io/goated-skills-pack/og.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"goated-skills-pack","description":"18 skills, 7 hooks and always-on rules for Claude Code, Codex, Cursor and Gemini CLI. Paste one prompt into your agent and it installs them, fitted to your project.","url":"https://shurutech.github.io/goated-skills-pack/","codeRepository":"https://github.com/shurutech/goated-skills-pack","license":"https://opensource.org/licenses/MIT","programmingLanguage":"JavaScript","author":{"@type":"Organization","name":"Shuru Technologies","url":"https://github.com/shurutech"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"goated-skills-pack","description":"19 skills, 7 hooks and always-on rules for Claude Code, Codex, Cursor and Gemini CLI. Paste one prompt into your agent and it installs them, fitted to your project.","url":"https://shurutech.github.io/goated-skills-pack/","codeRepository":"https://github.com/shurutech/goated-skills-pack","license":"https://opensource.org/licenses/MIT","programmingLanguage":"JavaScript","author":{"@type":"Organization","name":"Shuru Technologies","url":"https://github.com/shurutech"}}</script>
 <meta name="description" content="Skills, hooks and rules that make coding agents prove their work. Install with one prompt.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -228,7 +228,7 @@ section{padding-top:80px}
 .acts{display:flex;align-items:center;gap:8px}.view{text-decoration:none}
 /* the hero canvas bleeds past its box; on screens where the hero is full width, clip it there so phones never lay the page out wider than the screen */
 @media(max-width:1280px){.hero{overflow-x:clip}}
-</style>
+html{overflow-x:clip}</style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
 </head>
 <body>
@@ -267,11 +267,11 @@ section{padding-top:80px}
 <div class="tbody" id="tbody">
 <div class="tl"><b class="ps">&gt;</b><span><span class="y" data-type="Install goated-skills-pack for me."></span></span></div>
 <div class="tl dim"><b></b><span>Reading AGENTS.md, running in Claude Code</span></div>
-<div class="tl"><b class="ok">✓</b><span>Installed 18 skills into ~/.claude/skills</span></div>
+<div class="tl"><b class="ok">✓</b><span>Installed 19 skills into ~/.claude/skills</span></div>
 <div class="tl"><b class="ok">✓</b><span>Set your commands: test = npm test, CI = npm run ci</span></div>
 <div class="tl"><b class="ask">?</b><span>You have your own ship-pr. Keep it, replace it, or merge?</span></div>
 <div class="tl"><b class="ask">?</b><span>Add the 7 hooks and the always-on rules too?</span></div>
-<div class="tl y"><b></b><span>Done. 18 skills installed, hooks wait for your answer.</span></div>
+<div class="tl y"><b></b><span>Done. 19 skills installed, hooks wait for your answer.</span></div>
 <div class="tl"><b class="ps">&gt;</b><span><i class="cur"></i></span></div>
 </div>
 </div>
@@ -307,8 +307,8 @@ const $=id=>document.getElementById(id);
 /* ---------- content ---------- */
 const REPO="https://github.com/shurutech/goated-skills-pack",RAW="https://raw.githubusercontent.com/shurutech/goated-skills-pack/main/AGENTS.md";
 const GROUPS=[
-{id:"plan",n:"Plans before it builds",g:"Questions asked up front, plans attacked before code.",items:[["issue-intake","skill","Asks every open question once, sizes the work and checks for duplicates before any code."],["plan-contract","skill","Plans medium and large changes with task cards and edge cases; fresh agents attack the plan first."],["research-and-attack","skill","Researches a business question, then fresh agents attack the answer."],["clear-explainer","skill","Turns research into a page or film you can learn from: short chapters, pictures, things to try."],["product-video","skill","Makes or edits a demo film: a short story with simple animation, a voice, music and a recording of the real product."],["module-loop","skill","Redesigns one area of your app from variants you pick, then one reviewable PR."],["frontend-feature-builder","skill","Builds frontend features end to end and proves them in a real browser."],["backend-feature-builder","skill","Builds API features end to end and proves them with a real request."]]},
-{id:"check",n:"Checks before it claims",g:"Every claim carries its evidence.",items:[["verify-claim","skill","Re-checks a claim from the source instead of re-reading its own answer."],["anti-sycophancy","skill","Changes its answer only on a new fact, never because you pushed back."],["commit-review","skill","Explains any commit in plain words and judges whether it was needed."],["ui-self-audit","skill","Measures the whole page in every state at your screen size, then fixes layout in one pass."],["claim-guard","hook","Blocks \"tests pass\" when no test ran this turn."],["pr-claim-review","hook","After a PR opens, a fresh agent checks its description against the diff."],["rules","rules","Always-on habits: every claim tagged checked or inferred, questions asked up front."]]},
+{id:"plan",n:"Plans before it builds",g:"Questions asked up front, plans attacked before code.",items:[["issue-intake","skill","Asks every open question once, sizes the work and checks for duplicates before any code."],["plan-contract","skill","Plans medium and large changes with task cards and edge cases; fresh agents attack the plan first."],["research-and-attack","skill","Researches a business question, then fresh agents attack the answer."],["clear-explainer","skill","Turns research into a page or film you can learn from: short chapters, pictures, things to try."],["product-video","skill","Makes or edits a demo film: a short story with simple animation, a voice, music and a recording of the real product."],["product-site","skill","Makes a product website: install in the first screen, one moving scene that shows what it does, checked from phone to wide desktop."],["module-loop","skill","Redesigns one area of your app from variants you pick, then one reviewable PR."],["frontend-feature-builder","skill","Builds frontend features end to end and proves them in a real browser."],["backend-feature-builder","skill","Builds API features end to end and proves them with a real request."]]},
+{id:"check",n:"Checks before it claims",g:"Every claim carries its evidence.",items:[["verify-claim","skill","Re-checks a claim from the source instead of re-reading its own answer."],["anti-sycophancy","skill","Changes its answer only on a new fact, never because you pushed back."],["commit-review","skill","Explains any commit in plain words and judges whether it was needed."],["ui-self-audit","skill","Measures the whole page in every state at your screen size, fixes what is off, then plays the critic."],["claim-guard","hook","Blocks \"tests pass\" when no test ran this turn."],["pr-claim-review","hook","After a PR opens, a fresh agent checks its description against the diff."],["rules","rules","Always-on habits: every claim tagged checked or inferred, questions asked up front."]]},
 {id:"ship",n:"Proves what it ships",g:"CI on the exact commit, fresh review, and a look at the live site.",items:[["ship-pr","skill","Fresh review, local CI on the exact commit, then PRs; merges only on your word."],["verify-deploy","skill","Opens the deployed site, checks key pages and tries the change before calling it live."],["bugfix-loop","skill","Works your bugs one at a time; every fix leaves a permanent test."],["doc-sync","skill","Finds every doc a change made stale, fixes it, and has a second agent check."],["ci-push-guard","hook","Blocks a push or PR until local CI is green on that exact commit."],["main-ci-gate","hook","Blocks a merge while main's CI is red."],["pr-needs-images","hook","Blocks merging a visible change with no before and after images."],["no-ai-attribution","hook","Blocks AI co-author lines in commits, PRs and releases."]]},
 {id:"tune",n:"Keeps your setup sharp",g:"Less repetition, no machine meltdowns.",items:[["workflow-tune","skill","Finds what you keep repeating and tidies memory, skills and rules."],["standup-summary","skill","A verified summary of what you did today, from GitHub and your tracker."],["heavy-job-lock","hook","Stops agents running heavy builds and tests in parallel."]]}];
 const ALL=GROUPS.flatMap(g=>g.items);
@@ -332,7 +332,7 @@ async function copyText(t,btn,label){if(!btn.style.minWidth)btn.style.minWidth=b
  const more=host.querySelector(".more");more.onclick=()=>{const o=host.querySelector(".box").classList.toggle("open");pre.style.maxHeight=o?pre.scrollHeight+"px":"";more.textContent=o?"Show less":"Show the full prompt"};
  const pre=host.querySelector("pre"),hint=host.querySelector(".hint"),cp=host.querySelector("[data-c]");
  const label=()=>IC+`<span>${tab==="prompt"?"Copy install prompt":"Copy command"}</span>`;
- const draw=()=>{pre.textContent=tab==="prompt"?PROMPT:SHELL;more.hidden=tab!=="prompt";if(tab!=="prompt"){host.querySelector(".box").classList.remove("open");pre.style.maxHeight="";more.textContent="Show the full prompt"}hint.textContent=tab==="prompt"?"Paste it into your agent inside your project. It asks before adding hooks or rules, or touching anything you already have.":"Installs all 18 skills into ~/.claude/skills and skips any you already have. Add --hooks --rules for the guards.";cp.innerHTML=label();for(const b of host.querySelectorAll("[role=tab]"))b.setAttribute("aria-selected",b.dataset.t===tab)};
+ const draw=()=>{pre.textContent=tab==="prompt"?PROMPT:SHELL;more.hidden=tab!=="prompt";if(tab!=="prompt"){host.querySelector(".box").classList.remove("open");pre.style.maxHeight="";more.textContent="Show the full prompt"}hint.textContent=tab==="prompt"?"Paste it into your agent inside your project. It asks before adding hooks or rules, or touching anything you already have.":"Installs all 19 skills into ~/.claude/skills and skips any you already have. Add --hooks --rules for the guards.";cp.innerHTML=label();for(const b of host.querySelectorAll("[role=tab]"))b.setAttribute("aria-selected",b.dataset.t===tab)};
  host.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b){tab=b.dataset.t;draw()}});
  cp.addEventListener("click",()=>copyText(pre.textContent,cp,label()));draw()}
 {const fb=$("final"),fl=IC+"<span>Copy install prompt</span>";fb.innerHTML=fl;fb.onclick=()=>copyText(PROMPT,fb,fl)}

@@ -79,6 +79,18 @@ claim was invented.
   (read the diff, exercise the change) and say per PR what was checked.
 - **Variants first:** for a visible design choice, show 2-4 variants and get the
   owner's pick before building.
+- **Be the critic first:** before handing back any work, look at the real result, not the
+  checklist. Name the three complaints the owner would most likely have and fix them.
+  When they report one fault, look for the same kind everywhere, and check the fix did
+  not cause the opposite one. Say what you caught and what still bothers you.
+- **Show more, write less:** keep what you make light on text and more visual. Use motion
+  where it helps. Slides, films and pages are dark by default unless the product has its
+  own look.
+- **Which plan:** if the owner has not said, ask whether they want the full plan or a
+  quick fix, in the same batched question as the other open points. Skip this for
+  small fixes.
+- **Free and local first:** suggest tools that run locally with no sign-up or key. If none
+  fits, say so before proposing a paid or hosted one.
 - **Save research:** multi-source research is saved under
   `research/<date>-<slug>/` in the project (sources, findings, draft, attack),
   never left only in chat.

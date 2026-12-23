@@ -27,7 +27,7 @@ widths, in the default state, by eye.
    loading, error, longest real text. Write it down; this list is the audit scope.
 2. **Viewport matrix.** 1920×1080, 1440×900, 1280×720, a short laptop (1146×675
    or 1366×768), 768×1024, and phones under real mobile emulation (Pixel 7,
-   iPhone 13). A narrow desktop window is not a phone: it hides overflow that
+   iPhone 13, and iPhone SE for 320 wide). A narrow desktop window is not a phone: it hides overflow that
    makes a real phone lay the page out wider and zoom it out, which also breaks
    sticky elements. If the user sent a screenshot or named a device, add it:
    that is the screen that matters most.
@@ -49,9 +49,42 @@ widths, in the default state, by eye.
    at which size, and the one rule that fixes it.
 6. **Fix at the source.** One shared grid, one spacing scale, one control-height
    set. Change the token or the shared rule, not one section at a time.
-7. **Re-run steps 3 and 4.** Hand back only when the list is empty, and say what
-   was checked and what was not (for example "animation not checked frame by
-   frame").
+7. **Re-run steps 3 and 4.** Then do "Be the critic first" below. Hand back when
+   the audit list is empty and the three complaints named there are fixed. One more
+   critic round after the fixes is enough; report what is left. Say what was checked
+   and what was not (for example "animation not checked frame by frame").
+
+## Be the critic first
+
+Steps 1 to 7 find what is broken. They miss what is weak: empty, ugly, crowded,
+confusing. A page can pass every measurement and still be one the user has to
+correct.
+
+Real failure: a 3D opening went back as "readable, nothing cut off". In that same
+screenshot, blocks cut through each other and hid half the words. The next version
+left most of the screen empty for several seconds, and that went back too. Both
+faults were in frames the agent had opened. It was checking its own list (errors,
+overflow, copy buttons) and looked at small tiles of a contact sheet.
+
+1. **Pick the worst moments, not the best.** For anything that moves: the busiest
+   frame, the emptiest frame, the middle of each change, and the last frame before
+   it repeats. Open each one at full size. A contact sheet shows order, not quality.
+2. **Describe before judging.** For each frame write what is literally there: what
+   touches or covers what, which words cannot be read, how much of the screen is
+   empty, where the eye goes first. Then judge it.
+3. **Name the user's next three complaints.** Write them as the user would say
+   them, worst first, and fix them. "None" means look again at full size.
+4. **Treat a complaint as a family.** When the user reports one fault, name its
+   kind (overlap, emptiness, too much text, dull colour) and look for that kind in
+   every state, section and size before replying. Check the fix for the opposite
+   fault: less text can leave a hole.
+5. **Get cold eyes on new or reworked visuals.** Give a fresh agent the full-size
+   frames and one sentence on what the thing is for. No history, no praise, no list
+   of what you checked. Ask what looks wrong, empty, crowded or confusing, worst
+   first. Fix what holds up. If agents are off, do steps 1 to 3 again from the
+   images alone.
+6. **Say what you caught.** In the handback, one line on what you found and fixed
+   yourself, and one on what still bothers you.
 
 ## Checklist
 
@@ -88,5 +121,8 @@ widths, in the default state, by eye.
 | "Looks fine at 1440" | The user's screen is rarely 1440. Test theirs. |
 | "The default state is right" | The bug lives in the copied, expanded and hover states. |
 | "It's roughly centred" | Measure it. 20px off-centre is visible. |
+| "It passed the checks" | Checks answer the questions you thought of. Look at the picture and ask what is weak. |
+| "They asked for less, so I removed it" | Look at what the space became. |
+| "It overlaps, but you can tell them apart" | Two things of one colour need a dark edge and a step in shade. A badge in the colour of its card disappears. |
 | "I'll fix what they reported" | Then they report the next one. Run the full pass. |
 | "scrollTo shows the sticky part is fine" | `scrollTo` moves the page, not what the phone shows. Scroll with real touch gestures (CDP `Input.synthesizeScrollGesture`, `gestureSourceType: "touch"`) and compare against `visualViewport.offsetTop`. |
