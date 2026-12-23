@@ -75,6 +75,7 @@ change and goes back through `issue-intake` sizing.
 |---|---|
 | A plan the business will act on: getting customers, converting leads, pricing, positioning | `research-and-attack` (this pack; it owns the flow, the rows below compose inside it) |
 | A page, guide, PDF or film the reader has to learn from | `clear-explainer` (this pack) |
+| A demo video, product film, README GIF, or an edit to one | `product-video` (this pack), with `hyperframes` for the build |
 | Real customer quotes, reviews, interviews, voice of customer | `customer-research` |
 | A full marketing or go-to-market plan document | `marketing-plan` |
 | Cold or warm outbound emails and follow-ups | `cold-email` |

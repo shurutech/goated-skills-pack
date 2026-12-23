@@ -1,10 +1,10 @@
 <p align="center">
-  <a href="https://shurutech.github.io/goated-skills-pack/"><img src="assets/banner.gif" alt="goated-skills-pack: Your agent says the tests pass. Make it show you. 17 skills, 7 hooks and always-on rules for Claude Code, Codex, Cursor and Gemini CLI." width="100%"></a>
+  <a href="https://shurutech.github.io/goated-skills-pack/"><img src="assets/banner.gif" alt="goated-skills-pack: Your agent says the tests pass. Make it show you. 18 skills, 7 hooks and always-on rules for Claude Code, Codex, Cursor and Gemini CLI." width="100%"></a>
 </p>
 
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-5fae8c"></a>
-  <img alt="17 skills" src="https://img.shields.io/badge/skills-17-7d93c9">
+  <img alt="18 skills" src="https://img.shields.io/badge/skills-18-7d93c9">
   <img alt="7 hooks" src="https://img.shields.io/badge/hooks-7-e0784f">
   <img alt="Works with Claude Code, Codex, Cursor, Gemini CLI" src="https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Cursor%20%C2%B7%20Gemini%20CLI-555">
 </p>
@@ -73,6 +73,7 @@ flowchart TD
     BIZ(["You: 'how do we get customers?'"]) --> RES[research-and-attack]
     RES --> SAVE[("research/ folder<br/>sources, findings, attack")]
     SAVE -- "'explain it to me'" --> EXP[clear-explainer]
+    VID(["You: 'make a demo video'"]) --> PV[product-video]
 
     TUNE(["You: 'what do I keep repeating?'"]) --> WT[workflow-tune]
     WT --> FIX["memory, skills and rules<br/>tidied, backup first"]
@@ -104,6 +105,7 @@ flowchart TD
 | Check a deploy really works in a browser before calling it live | [`verify-deploy`](skills/verify-deploy/SKILL.md) |
 | Research a business question and get a plan that survived an attack | [`research-and-attack`](skills/research-and-attack/SKILL.md) |
 | Turn research into a page, guide or film I can learn from | [`clear-explainer`](skills/clear-explainer/SKILL.md) |
+| Make or edit a demo video, product film or README GIF | [`product-video`](skills/product-video/SKILL.md) |
 | Understand what a commit did and whether it was needed | [`commit-review`](skills/commit-review/SKILL.md) |
 | Get a verified summary of what I shipped today | [`standup-summary`](skills/standup-summary/SKILL.md) |
 | Block "tests pass" with nothing run | [`claim-guard`](hooks/claim-guard.js) hook |
@@ -188,6 +190,7 @@ flowchart TB
 |---|---|---|
 | [`research-and-attack`](skills/research-and-attack/SKILL.md) | Go-to-market, converting leads, pricing, positioning, competitors, customer feedback, or "attack this plan" | Grounds itself in what the product already does and promises, researches in parallel, drafts a plan, has four fresh agents attack it, and fact-checks the finished page before it goes live |
 | [`clear-explainer`](skills/clear-explainer/SKILL.md) | "Explain this to me", "too text heavy", "add a quiz", or you want an explainer page, film or plain PDF | Builds chapters in three layers (idea, picture, detail), with something to try and questions that explain their answers, then has a fresh reader say where it lost them. For films: samples first, script attacked before recording, every line checked against its frame |
+| [`product-video`](skills/product-video/SKILL.md) | "Make a demo video", "add sound", "cut this down", or you want a product film or README GIF | Offers 3 stories to pick from, runs the real product and records it, builds the film around that, then reads the finished frames in order. Includes a terminal recorder and a clip maker |
 
 <details>
 <summary><b>Real example</b></summary>
