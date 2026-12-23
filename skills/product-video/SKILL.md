@@ -87,6 +87,11 @@ to simple animated diagrams:
   green for solved.
 - Zoom the recording to the part being named. Label who is speaking and what a file is.
 - Finish with the same moment before and now, side by side.
+- Where two things of one colour overlap, give the front one a dark edge and step the
+  others down in shade. A tick or badge never has the colour of the card it sits on.
+- Text keeps strong contrast in every state, including before it lights up. Crops and
+  zooms never cut a word or an arrow in half.
+- Labels that pop past their size must not touch a neighbour or cover their own bubble.
 
 **Voice, music and captions**
 
@@ -102,7 +107,8 @@ to simple animated diagrams:
 - Write captions as a `.vtt` file and add it with `<track default kind="captions">`, so
   they show from the start and the viewer can turn them off. Play the film with them on:
   where one covers a button or words, move that cue with `position:` or `line:`. Nothing
-  is burned into the picture unless the user asks.
+  is burned into the picture unless the user asks. Buttons usually sit bottom centre, where
+  captions land: check every scene that shows them.
 
 ## 5. Editing a video that exists
 
@@ -125,7 +131,11 @@ and check the sound still lines up.
 6. Run the finished sound through a local transcriber and compare it with the script.
 7. Say what nobody did: a machine measured the sound, no person listened to it.
 
-Deliver an MP4 with a fast start, and a GIF for the README (800 wide, 12 frames a
+When the user reports one fault, watch the whole film again for that kind of fault, not
+only the scene they named.
+
+Deliver an MP4 with a fast start (for a website, use the lighter settings in
+`product-site`), and a GIF for the README (800 wide, 12 frames a
 second, about 5 MB at most: speed it up or shorten it to fit) that links to the player page, with a "Watch with sound" label in a top corner, because a GIF is silent. GitHub does not play a committed MP4 on its
 file page: link to a page with a player, such as GitHub Pages.
 

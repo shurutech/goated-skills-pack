@@ -9,8 +9,13 @@ const { chromium, devices } = createRequire(pw + "/")("playwright");
 mkdirSync(out, { recursive: true });
 // Phones use real mobile emulation (mobile viewport, touch, zoom-to-fit). A plain narrow
 // desktop window hides overflow that makes a phone zoom the whole page out.
-const VIEWPORTS = [[1920, 1080], [1440, 900], [1146, 675], [1280, 720], [768, 1024], "Pixel 7", "iPhone 13"];
-const launch = () => chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
+const VIEWPORTS = [[1920, 1080], [1440, 900], [1146, 675], [1280, 720], [768, 1024], "Pixel 7", "iPhone 13", "iPhone SE"];
+const args = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"];
+// Playwright's own browser first, then the installed Chrome when that was never downloaded.
+const launch = () => chromium.launch({ args }).catch((e) => {
+  if (!/Executable doesn't exist/.test(e.message)) throw e;
+  return chromium.launch({ args, channel: "chrome" });
+});
 for (const v of VIEWPORTS) {
   const opts = typeof v === "string" ? devices[v] : { viewport: { width: v[0], height: v[1] } };
   const { width: w, height: h } = opts.viewport;
