@@ -190,7 +190,7 @@ flowchart TB
 |---|---|---|
 | [`research-and-attack`](skills/research-and-attack/SKILL.md) | Go-to-market, converting leads, pricing, positioning, competitors, customer feedback, or "attack this plan" | Grounds itself in what the product already does and promises, researches in parallel, drafts a plan, has four fresh agents attack it, and fact-checks the finished page before it goes live |
 | [`clear-explainer`](skills/clear-explainer/SKILL.md) | "Explain this to me", "too text heavy", "add a quiz", or you want an explainer page, film or plain PDF | Builds chapters in three layers (idea, picture, detail), with something to try and questions that explain their answers, then has a fresh reader say where it lost them. For films: samples first, script attacked before recording, every line checked against its frame |
-| [`product-video`](skills/product-video/SKILL.md) | "Make a demo video", "add sound", "cut this down", or you want a product film or README GIF | Offers 3 stories to pick from, runs the real product and records it, builds the film around that, then reads the finished frames in order. Includes a terminal recorder and a clip maker |
+| [`product-video`](skills/product-video/SKILL.md) | "Make a demo video", "add sound", "cut this down", or you want a product film or README GIF | Offers 3 stories to pick from, runs the real product and records it, explains it with simple animation, a voice, music and optional captions, then reads the finished frames in order. Includes a terminal recorder and a clip maker |
 
 <details>
 <summary><b>Real example</b></summary>
