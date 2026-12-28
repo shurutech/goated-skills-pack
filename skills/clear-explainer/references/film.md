@@ -7,7 +7,7 @@ the order of work and the checks.
 ## Order of work
 
 If the `video-styles` skill is installed, start there: it picks the style, plans and attacks
-the story, and holds a build recipe per style. Steps 1 to 4 are then done by it.
+the story, and holds a build recipe for most styles. Steps 1 to 4 are then done by it.
 
 1. **Samples before the film.** Make one 10 to 15 second scene in 3 looks, and the same
    two sentences in 4 to 6 voices. Put them where the user can play them side by side.

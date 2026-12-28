@@ -13,6 +13,8 @@ mkdir -p my-film && cd my-film        # script.md: "### key" starts a scene, "NA
 cp K/demo/voices.json ~/.claude/skills/clear-explainer/scripts/tts.py .
 uv run --no-project --with kokoro-onnx --with soundfile python -I tts.py
 ```
+Each worked style speaks its own story: `demo/script.md` fits all of them except `cutaway`, `nightlight` and `morph`, which have `demo/<style>.md`.
+
 The recorded voice is the clock. Moves are placed by the words being said, so a changed line moves its own pictures.
 `at('phrase')` stops with an error when the phrase is no longer in the script, so change it there too.
 

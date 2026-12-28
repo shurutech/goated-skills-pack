@@ -1,6 +1,6 @@
 ---
 name: video-styles
-description: Use whenever a video, explainer film, animation or narrated clip is asked for, or when someone asks which style, look, story or voice a video should have, wants new styles, or says a video looks generic or like AI. Offers the three best-fitting styles from a catalogue with playable samples, plans and attacks the story from the viewer's side, then builds it with a recipe per style (3D worlds in three.js, drawn SVG, Manim, chalk, comic). Hand the film mechanics to clear-explainer, product-video or hyperframes.
+description: Use whenever a video, explainer film, animation or narrated clip is asked for, or when someone asks which style, look, story or voice a video should have, wants new styles, or says a video looks generic or like AI. Offers the three best-fitting styles from a catalogue, plans and attacks the story from the viewer's side, then builds it with a recipe for most styles (3D worlds in three.js, drawn SVG, Manim, chalk, comic). Hand the film mechanics to clear-explainer, product-video or hyperframes.
 ---
 
 # Video styles
