@@ -17,7 +17,7 @@ Most install with the [skills CLI](https://github.com/vercel-labs/skills): `npx 
 | Motion | framer-motion-animator | [patricio0312rev/skills](https://github.com/patricio0312rev/skills) |
 | 3D | threejs-* (fundamentals, geometry, materials, lighting, shaders, performance, ...) | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) |
 | 3D | shader-glsl | [iart-ai/webgl-animation-skills](https://github.com/iart-ai/webgl-animation-skills) |
-| Video | hyperframes, hyperframes-cli, hyperframes-registry, media-use, reverse-any-video, style-sampling, slideshow, remotion-to-hyperframes (used by `product-video`) | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) |
+| Video | hyperframes, hyperframes-cli, hyperframes-registry, media-use, reverse-any-video, style-sampling, slideshow, remotion-to-hyperframes (used by `product-video` and `video-styles`) | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) |
 | Database | sqlalchemy-alembic-expert-best-practices-code-review | [wispbit-ai/skills](https://github.com/wispbit-ai/skills) |
 | Marketing and sales | marketing-plan, customer-research, cold-email, pricing, launch, referrals, onboarding, competitor-profiling | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) |
 | Discovery | find-skills | [vercel-labs/skills](https://github.com/vercel-labs/skills) |
@@ -25,3 +25,4 @@ Most install with the [skills CLI](https://github.com/vercel-labs/skills): `npx 
 ## Included with attribution
 
 - `skills/anti-sycophancy` is adapted from [mskadu/opencode-agent-skills](https://github.com/mskadu/opencode-agent-skills) under the MIT license. Its license file sits next to it.
+- `skills/video-styles` includes [three.js](https://github.com/mrdoob/three.js) (MIT) and eight open fonts, each with its licence file. See its [CREDITS.md](skills/video-styles/CREDITS.md).

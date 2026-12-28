@@ -1,10 +1,10 @@
 <p align="center">
-  <a href="https://shurutech.github.io/goated-skills-pack/"><img src="assets/banner.gif" alt="goated-skills-pack: Your agent says the tests pass. Make it show you. 19 skills, 7 hooks and always-on rules for Claude Code, Codex, Cursor and Gemini CLI." width="100%"></a>
+  <a href="https://shurutech.github.io/goated-skills-pack/"><img src="assets/banner.gif" alt="goated-skills-pack: Your agent says the tests pass. Make it show you. 20 skills, 7 hooks and always-on rules for Claude Code, Codex, Cursor and Gemini CLI." width="100%"></a>
 </p>
 
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-5fae8c"></a>
-  <img alt="19 skills" src="https://img.shields.io/badge/skills-19-7d93c9">
+  <img alt="20 skills" src="https://img.shields.io/badge/skills-20-7d93c9">
   <img alt="7 hooks" src="https://img.shields.io/badge/hooks-7-e0784f">
   <img alt="Works with Claude Code, Codex, Cursor, Gemini CLI" src="https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Cursor%20%C2%B7%20Gemini%20CLI-555">
 </p>
@@ -73,7 +73,9 @@ flowchart TD
     BIZ(["You: 'how do we get customers?'"]) --> RES[research-and-attack]
     RES --> SAVE[("research/ folder<br/>sources, findings, attack")]
     SAVE -- "'explain it to me'" --> EXP[clear-explainer]
-    VID(["You: 'make a demo video'"]) --> PV[product-video]
+    VID(["You: 'make a video about this'"]) --> VS[video-styles]
+    VS -- "of a product" --> PV[product-video]
+    VS -- "to learn from" --> EXP
     WEB(["You: 'make a site for this'"]) --> PS[product-site]
     PS -- "the film" --> PV
 
@@ -107,6 +109,7 @@ flowchart TD
 | Check a deploy really works in a browser before calling it live | [`verify-deploy`](skills/verify-deploy/SKILL.md) |
 | Research a business question and get a plan that survived an attack | [`research-and-attack`](skills/research-and-attack/SKILL.md) |
 | Turn research into a page, guide or film I can learn from | [`clear-explainer`](skills/clear-explainer/SKILL.md) |
+| Pick a video style, get a story that was attacked first, and build it | [`video-styles`](skills/video-styles/SKILL.md) |
 | Make or edit a demo video, product film or README GIF | [`product-video`](skills/product-video/SKILL.md) |
 | Make a product website or landing page that shows what it does | [`product-site`](skills/product-site/SKILL.md) |
 | Understand what a commit did and whether it was needed | [`commit-review`](skills/commit-review/SKILL.md) |
@@ -193,8 +196,11 @@ flowchart TB
 |---|---|---|
 | [`research-and-attack`](skills/research-and-attack/SKILL.md) | Go-to-market, converting leads, pricing, positioning, competitors, customer feedback, or "attack this plan" | Grounds itself in what the product already does and promises, researches in parallel, drafts a plan, has four fresh agents attack it, and fact-checks the finished page before it goes live |
 | [`clear-explainer`](skills/clear-explainer/SKILL.md) | "Explain this to me", "too text heavy", "add a quiz", or you want an explainer page, film or plain PDF | Builds chapters in three layers (idea, picture, detail), with something to try and questions that explain their answers, then has a fresh reader say where it lost them. For films: samples first, script attacked before recording, every line checked against its frame |
+| [`video-styles`](skills/video-styles/SKILL.md) | You want any video and have not picked a look, or a film looks generic or AI-made | Offers the three best of its 16 ready styles for the topic, plans the story from a list of what the viewer looks for, has fresh agents attack it, then builds it from a recipe: 3D worlds, drawn scenes, Manim, chalk or comic. Includes a style page you can play |
 | [`product-video`](skills/product-video/SKILL.md) | "Make a demo video", "add sound", "cut this down", or you want a product film or README GIF | Offers 3 stories to pick from, runs the real product and records it, explains it with simple animation, a voice, music and optional captions, then reads the finished frames in order. Includes a terminal recorder and a clip maker |
 | [`product-site`](skills/product-site/SKILL.md) | "Make a site for this", "the page looks empty", "make it pop", or you want a landing page, share image or website film that loads fast | Shows openings to pick from, puts install and copy in the first screen, acts out what the product does around one focal point, then checks its emptiest and busiest moments at four screen sizes before you see it |
+
+<p align="center"><img src="assets/video-styles.jpg" alt="Nine of the video styles: a lock cut open, a marble machine, stitching on denim, a kitchen table, a lit door at night, an overhead projector, simple shapes on black, a detective board and a pixel game." width="100%"></p>
 
 <details>
 <summary><b>Real example</b></summary>

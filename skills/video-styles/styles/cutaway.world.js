@@ -1,0 +1,41 @@
+// Cutaway: one real object, cut open like a museum model. Cut faces are painted, so you always know what is inside.
+// The mechanism is worked out, not posed: each pin rides on the shape of the key that is under it.
+import {THREE, studio, noise, bump, go, path, pic, clamp, ease, out} from './lens.js';
+export const look = {ground: '#0c0d0f', fonts: [['Overpass', 'Overpass.ttf']]};
+const plan = at => ({hang: at('little pins'), across: at('hang across'), cant: at('so the barrel'), bad: at('A wrong'), lift: at('lifts them'), stuck: at('Still stuck'), good: at('The right'), line: at('lifts every'), turn: at('and it turns'), file: at('A computer'), num: at('one very'), word: at('called a key')});
+export const fx = at => { const c = plan(at); return [[c.cant + .3, 'click-soft', .5, .6], [c.cant + .6, 'click-soft', .4, .55], ...[c.bad, c.good].flatMap(t => [0, 1, 2, 3, 4].map(i => [t + .25 + i * .13, 'click-soft', .28, .9 + i * .07])), [c.stuck + .1, 'click-soft', .6, .55], [c.stuck + .4, 'click-soft', .5, .5], [c.turn + .15, 'impact-bass-1', .22, 1.5], [c.file, 'whoosh', .16, .8], [c.word, 'ping', .2, 1]]; };
+export async function make(canvas, at) {
+  const S = studio(canvas, {ground: look.ground, fov: 26, key: {pos: [-13, 19, 21], color: '#ffe8cf', power: 3, size: 5}, fill: .4, reach: 24, lens: .22, vignette: .5, grain: .012}), c = plan(at), n = noise(5), M = o => new THREE.MeshStandardMaterial(o);
+  const rough = bump(512, 512, (x, y) => n(x / 5, y / 5, 3)), brush = bump(512, 512, (x, y) => n(x / 60, y / 1.4, 2)), paint = k => M({color: k, roughness: .62, bumpMap: rough, bumpScale: .5}), metal = (k, r = .3) => M({color: k, metalness: 1, roughness: r, envMapIntensity: 2.3, bumpMap: brush, bumpScale: .25});
+  const red = paint('#8f2f22'), cream = paint('#d8cbb0'), iron = metal('#6d7379', .42), brass = metal('#c8953c'), steel = metal('#c3cad2', .24), dark = M({color: '#16181b', roughness: .9});
+  const root = new THREE.Group(), barrel = new THREE.Group(); root.add(barrel); S.scene.add(root);
+  const put = (p, g, m, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(g, m); o.castShadow = o.receiveShadow = true; o.position.set(x, y, z); p.add(o); return o; }, box = (p, x0, x1, y0, y1, z0, z1, m) => put(p, new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0), m, (x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+  put(S.scene, new THREE.PlaneGeometry(160, 90), M({color: '#24272c', roughness: .95, bumpMap: rough, bumpScale: 1}), 0, 0, -3);
+  const X = [-3.6, -1.8, 0, 1.8, 3.6], E = 5.2, R = 1.7, w = .5, top = 7.1, G = .03, face = [iron, iron, iron, iron, red, iron], cut = [brass, brass, brass, brass, cream, brass];
+  // the body: solid behind, and a painted front layer with a slot for every pin
+  box(root, -E, E, -2.6, top + .7, -2.9, -1.75, iron); box(root, -E, E, R + G, top + .7, -1.75, -.5, dark); box(root, -E, E, top, top + .7, -.5, 0, face); [-E, ...X.map(x => x + w)].forEach((a, i) => box(root, a, i < 5 ? X[i] - w : E, R + G, top, -.5, 0, face)); box(root, -E, E, -2.6, -R - G, -1.75, 0, face);
+  // the barrel: a half round that can turn, with a slot along it for the key
+  const half = new THREE.Shape(); half.moveTo(-.5, -R + .08); half.absarc(0, 0, R, Math.PI * 1.5 - .3, Math.PI / 2 + .3, true); half.closePath(); const hg = new THREE.ExtrudeGeometry(half, {depth: E * 2, bevelEnabled: false, curveSegments: 48}); hg.rotateY(Math.PI / 2); hg.translate(-E, 0, 0); // shape x is depth, y is height
+  { const p = hg.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, -Math.abs(p.getZ(i))); hg.computeVertexNormals(); } put(barrel, hg, M({color: '#8c6728', metalness: 1, roughness: .4, envMapIntensity: 1.6, side: THREE.DoubleSide})); box(barrel, -E, E, -1.6, 1.6, -.52, -.48, dark);
+  [-E, ...X.map(x => x + w)].forEach((a, i) => box(barrel, a, i < 5 ? X[i] - w : E, .95, R - .02, -.5, 0, cut)); box(barrel, -E, E, -R + .02, -1.42, -.5, 0, cut);
+  // pins and springs
+  const L = [1.35, 2.1, 1.6, 2.35, 1.8], low = L.map((l, i) => { const g = new THREE.LatheGeometry([[0, 0], [.16, 0], [.4, .26], [.4, l - .05], [.35, l], [0, l]].map(p => new THREE.Vector2(...p)), 40); return put(barrel, g, brass, X[i]); }), up = X.map(x => put(root, new THREE.LatheGeometry([[0, 0], [.35, 0], [.4, .05], [.4, 2.15], [.35, 2.2], [0, 2.2]].map(p => new THREE.Vector2(...p)), 40), steel, x));
+  class Coil extends THREE.Curve { getPoint(u, v = new THREE.Vector3()) { const a = u * 6.2832 * 7; return v.set(Math.cos(a) * .3, u, Math.sin(a) * .3); } } const spring = X.map(x => put(root, new THREE.TubeGeometry(new Coil(), 260, .032, 8), steel, x));
+  const line = put(root, new THREE.BoxGeometry(E * 2 + 1.4, .06, .06), new THREE.MeshBasicMaterial({color: new THREE.Color('#bfe6ff').multiplyScalar(1.6), transparent: true}), 0, R + .01, .48); line.castShadow = false; // the line every pin must meet
+  // keys: the height of the edge at x, in the key's own space (tip at the right)
+  const edge = h => { const p = [[-5.5, .85]]; X.forEach((x, i) => p.push([x - .75, .8], [x - .28, h[i]], [x + .28, h[i]], [x + .75, .8])); p.push([4.6, .7], [5.1, -.75]); return p; }, height = (p, x) => { if (x > p.at(-1)[0]) return -9; if (x < p[0][0]) return p[0][1]; const i = p.findIndex(q => q[0] >= x), [a, b] = [p[Math.max(0, i - 1)], p[i]]; return b[0] === a[0] ? b[1] : a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]); };
+  const label = (g, txt, size, W, H, x, y, px, col) => put(g, new THREE.PlaneGeometry(W, H), new THREE.MeshStandardMaterial({map: pic(1024, Math.round(1024 * H / W), (q, a, b) => { q.clearRect(0, 0, a, b); q.fillStyle = col; q.font = `800 ${px}px Overpass`; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText(txt, a / 2, b / 2 + px * .07); }), transparent: true, roughness: .7}), x, y, .215);
+  const key = (h, m) => { const g = new THREE.Group(), e = edge(h), s = new THREE.Shape(); s.moveTo(-5.5, -1.3); s.lineTo(4.6, -1.3); s.lineTo(5.1, -.75); e.slice(0, -1).reverse().forEach(p => s.lineTo(...p)); s.lineTo(-6, 1.15); s.absarc(-8.5, -.2, 2.7, .53, Math.PI * 2 - .53, false); s.closePath(); const o = new THREE.Path(); o.absarc(-10.35, -.2, .42, 0, Math.PI * 2, true); s.holes.push(o);
+    const geo = new THREE.ExtrudeGeometry(s, {depth: .3, bevelEnabled: true, bevelSize: .05, bevelThickness: .05, bevelSegments: 3, curveSegments: 48}); geo.translate(0, 0, -.15); put(g, geo, m); barrel.add(g); return {g, e}; };
+  const right = X.map((_, i) => R - .01 - L[i]), bad = key([.55, .2, -.55, .1, .5], steel), good = key(right, brass), digits = '7306195284'.split('').map((d, i) => label(good.g, d, 1, .62, .62, -4.7 + i * .98, -.99, 1000, '#2a1a05')), name = label(good.g, 'key', 1, 3.3, 1.9, -8.15, -.2, 520, '#2a1a05');
+  await S.ready();
+  return t => {
+    const jig = (s, k = .07) => { const v = t - s; return v > 0 && v < .75 ? -k * Math.abs(Math.sin(v * 8.4)) : 0; }, away = -24;
+    const bx = path(t, [[0, [away]], [c.bad - .25, [0], .95], [c.good - .55, [away], .55]])[0], gx = path(t, [[0, [away]], [c.good - .1, [0], 1], [c.file + .5, [-16.5], 1.1]])[0]; bad.g.position.x = bx; good.g.position.x = gx; bad.g.visible = bx > away + .1; good.g.visible = gx > away + .1;
+    const turn = go(t, c.turn, .6, 0, -1.4) + go(t, c.turn + 1.25, .4, 0, 1.4); barrel.rotation.x = turn + jig(c.cant + .25) + jig(c.stuck);
+    X.forEach((x, i) => { const y = Math.max(-1.3, bad.g.visible ? height(bad.e, x - bx) : -9, good.g.visible ? height(good.e, x - gx) : -9); low[i].position.y = y; const u = Math.max(y + L[i], turn < -.02 ? R : -9) + .01; up[i].position.y = u; spring[i].position.y = u + 2.2; spring[i].scale.y = top - u - 2.2; });
+    { const k = clamp((t - c.across) / .4); line.scale.x = Math.max(.001, out(k)); line.position.x = -(E + .7) * (1 - out(k)); line.material.opacity = 1 - clamp((t - c.turn + .1) / .25); line.visible = k > 0 && t < c.turn + .2; }
+    digits.forEach((d, i) => { d.material.opacity = clamp((t - c.num - i * .09) / .12); }); name.material.opacity = clamp((t - c.word) / .2);
+    const v = path(t, [[0, [-4, 6.4, 25, 0, 2.4, 0]], [c.hang, [-2.2, 3.8, 18.5, .1, 2.1, 0], 1.5], [c.bad - .3, [-6, 5.2, 27, -1.8, 2.1, 0], 1], [c.line, [-2.6, 4.4, 19.5, 0, 1.9, 0], 1], [c.turn - .1, [-9.5, 9, 25, -2.6, 1.2, 0], .7], [c.file + .3, [-20.5, 2.6, 24, -18.4, -.1, 0], 1.3]]); S.shoot(v.slice(0, 3), v.slice(3), Math.round(t * 30));
+  };
+}
