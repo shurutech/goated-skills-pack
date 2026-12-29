@@ -36,7 +36,7 @@ Check the plan against this list, then the finished frames. Two or more hits in 
 ## Words
 - Not "it's not X, it's Y", not three things in a row by habit, not "here's the thing", "imagine", "let that sink in".
 - No closing moral, no recap. The voice never reads out what is written on screen.
-- Sentences of different lengths, with a person doing something in them.
+- Sentences of different lengths, with someone or something doing a thing in them.
 - If a line could open any film on any topic, delete it.
 
 ## The look everyone gets

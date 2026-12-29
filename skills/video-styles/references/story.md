@@ -22,9 +22,29 @@ Then write what each of these people looks for, and keep the ones that apply:
 | Must act on it | the next step, and what to say | it ends on a feeling |
 | Watching without sound, or not seeing well | captions, or words that say what is shown | "as you can see here" |
 
+## People, or a comparison
+
+Ask what the topic is about before choosing the example.
+
+| The topic is about | Show | For example |
+|---|---|---|
+| People: how they work, decide, wait, pay, agree or argue | Those people, doing that thing. No stand-in objects | Two teams who each think the other one approved it: show both teams |
+| Something else: software, a machine, a number, an idea | A metaphor or analogy from everyday life | A cache: a copy of the answer kept by the door |
+| Both: people using a system | Real people for their part, one comparison for the hidden part | A shopper taps "pay", then a door shuts behind the first tap |
+
+For a comparison:
+
+- Pick something this viewer already knows, that works the same way inside, not one that only looks alike.
+- Write down what each part stands for. A part that stands for nothing goes.
+- Use one per film. Two comparisons for one idea compete.
+- Go back to the real thing before the end, and say its real name.
+- Say where it stops being true if the viewer could act on the wrong part.
+- If the real thing is easy to see and understand, show that instead.
+
 ## Story shapes: match the problem
 
-Every film has one person who wants one thing, and something in the way. Join the beats with
+Every film has someone or something that wants one thing, and something in the way. It is a person when
+the topic is about people; otherwise it can be a marble, a ticket or a key. Join the beats with
 "but" and "so". Where only "and then" fits, a beat is missing or not needed.
 
 | The problem | Shape | Opens on |
@@ -35,14 +55,14 @@ Every film has one person who wants one thing, and something in the way. Join th
 | Too slow or too costly | The long way, then the short way, same trip twice | the wait |
 | Two options | Same day twice, one change | the moment where they split |
 | A long process | Follow one thing from start to end | that thing, stuck |
-| A new word | Need it before you name it | a person with the need |
+| A new word | Need it before you name it | the moment it is needed |
 | Many facts | One question per chapter, each answer raises the next | the biggest surprise |
 | A product | One person's bad hour, then the same hour with it | the bad hour |
 
 Rules that hold for all of them:
 
 - The question is clear within five seconds. No greeting, no "in this video".
-- One example from the first line to the last. A person, a place, a thing you can hold.
+- One example from the first line to the last. People for a people topic, a thing you can picture for the rest.
 - Show the wrong idea and why it fails. In a study of physics films, versions that did this
   taught more than a clear lecture, although viewers called them less clear.
 - The word comes after the need for it: "That waiting line is called a queue."
@@ -62,7 +82,7 @@ with only the script, the viewer's lines and one job. Never tell them what you i
 1. **The viewer.** Reads it aloud line by line as that person. Marks the first moment of
    boredom, the first moment of confusion, and writes the question they still have.
 2. **The doubter.** Finds every claim that is wrong, too strong, or true only sometimes, and the
-   case where the example breaks down.
+   case where the comparison breaks down. For a people topic, asks why the people are not on screen.
 3. **The editor.** Cuts a third. Names the beat that can go and the line that sounds machine-made.
 4. **The retelling.** Reads it once, then says the idea in two sentences without looking.
 

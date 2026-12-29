@@ -25,8 +25,10 @@ colours swapped, the style is doing nothing: pick another.
 Read `references/story.md`. The order is fixed:
 
 1. List what this viewer comes with and wants. That list is the test.
-2. Write three different story shapes in two lines each. The first is usually the obvious one.
-3. Write the script for the best one. Then have it attacked by fresh readers before any
+2. Choose the example: a topic about people shows people; anything else gets a metaphor or
+   analogy the viewer already knows.
+3. Write three different story shapes in two lines each. The first is usually the obvious one.
+4. Write the script for the best one. Then have it attacked by fresh readers before any
    picture is drawn. Fix, attack again if anything big changed, then freeze it.
 
 No scene is built on a script that has not been attacked.
