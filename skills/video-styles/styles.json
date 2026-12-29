@@ -1,0 +1,34 @@
+{
+ "topics": {
+  "flow": "How something moves through a system",
+  "inside": "What is inside a thing",
+  "cause": "Why something broke",
+  "idea": "An abstract idea or a formula",
+  "people": "People, roles and who does what",
+  "journey": "Steps from start to finish",
+  "compare": "Two ways, side by side",
+  "product": "Showing a product or an app",
+  "research": "A lot of facts or research"
+ },
+ "groups": {"world": "3D worlds", "drawn": "Drawn", "used": "Used in past films", "shown": "Shown before, not picked"},
+ "styles": [
+  {"id":"cutaway","cover":8,"tint":"#d9a441","name":"Cutaway","group":"world","build":"world","line":"One real object, cut open. You see why it works.","fits":["inside","cause","compare"],"avoid":"ideas with no object behind them","story":"Try it wrong, look inside, try it right."},
+  {"id":"marble","tint":"#5fa3a0","name":"Marble machine","group":"world","build":"world","line":"Real rolling marbles. Waiting and blocking happen on their own.","fits":["flow","cause","journey"],"avoid":"lots of names or numbers","story":"One marble gets stuck and everyone behind it pays."},
+  {"id":"stitched","tint":"#e07a5f","name":"Stitched","group":"world","build":"world","line":"One thread through dark denim. A knot is the problem.","fits":["journey","people","flow"],"avoid":"fast, technical detail","story":"Follow the thread until it knots, then untie it."},
+  {"id":"tabletop","tint":"#d98b4a","name":"Kitchen table","group":"world","build":"world","line":"Stop motion with peg dolls and paper tickets.","fits":["people","journey","compare"],"avoid":"exact charts","story":"A small shop on a table has one bad morning."},
+  {"id":"nightlight","cover":9.5,"tint":"#ff9d3c","name":"Night light","group":"world","build":"world","line":"Nearly black. Only what matters glows.","fits":["idea","flow","compare"],"avoid":"many labels at once","story":"A long walk in the dark, made short by one lamp."},
+  {"id":"projector","tint":"#e3b75c","name":"Overhead projector","group":"world","build":"world","line":"A teacher's marker, cut paper and coloured film on glass.","fits":["idea","compare","research"],"avoid":"glossy product work","story":"Lay the fixed version over the broken one."},
+  {"id":"morph","cover":15.5,"tint":"#5cd0b3","name":"Morph","group":"drawn","build":"manim","line":"Black board, few shapes. One thing becomes another.","fits":["idea","compare","cause"],"avoid":"topics where nothing really changes shape","story":"Ask one question and let the shape answer it."},
+  {"id":"detective","cover":15.5,"tint":"#d4584a","name":"Detective board","group":"drawn","build":"film","line":"Photos, pins and red string. Find who did it.","fits":["cause","research","people"],"avoid":"happy product tours","story":"Start with the damage, then rule out suspects."},
+  {"id":"pixel","tint":"#7ed07a","name":"Pixel quest","group":"drawn","build":"film","line":"An old game level. The bug is the boss.","fits":["journey","cause","people"],"avoid":"serious or sad subjects","story":"Lose a life first, then find the item that wins."},
+  {"id":"metro","tint":"#58b8e8","name":"Night metro","group":"drawn","build":"film","line":"Lines, stations and a train carrying the request.","fits":["flow","journey","research"],"avoid":"one single idea","story":"Ride one trip, then see the whole map."},
+  {"id":"blueprint","tint":"#8fb8e8","name":"Living blueprint","group":"drawn","build":"film","line":"A technical drawing that starts to run.","fits":["inside","flow","product"],"avoid":"feelings and people","story":"Build it part by part, then switch it on."},
+  {"id":"chalk","cover":1,"tint":"#f4c542","name":"Chalkboard lecture","group":"used","build":"chalk","line":"Chalk on a dark board, one voice, wobbling lines.","fits":["research","idea","compare"],"avoid":"very short films","story":"One question per board, wiped clean each time."},
+  {"id":"cast","cover":11,"tint":"#e8b7a0","name":"Chalkboard with a cast","group":"used","build":"chalk","line":"Chalk people with their own voices act it out.","fits":["people","research","compare"],"avoid":"films under a minute","story":"Two people want different things from the same system."},
+  {"id":"comic","cover":5,"tint":"#f48f68","name":"Comic","group":"used","build":"comic","line":"Bold panels, dots and characters who talk.","fits":["people","cause","product"],"avoid":"exact numbers","story":"A bad day at work, panel by panel."},
+  {"id":"product","cover":12.8,"tint":"#b7a2f0","name":"Product and diagrams","group":"used","build":"hyperframes","line":"The real screen, then a drawing of what happens behind it.","fits":["product","flow","inside"],"avoid":"topics without a product","story":"Show the click, then follow it backstage."},
+  {"id":"walkthrough","tint":"#8ec7b0","name":"App walkthrough","group":"used","build":"hyperframes","line":"The real app, one feature at a time.","fits":["product","journey"],"avoid":"explaining why","story":"What it is, what it does, then what goes wrong."},
+  {"id":"puppets","tint":"#e59aa8","name":"Paper puppets","group":"shown","build":"none","line":"Cut-paper people on sticks.","fits":["people"],"avoid":"technical detail","story":"A tiny theatre with one stubborn character."},
+  {"id":"town","cover":14.5,"tint":"#a9c86a","name":"Little town","group":"shown","build":"none","line":"A system drawn as a small town from above.","fits":["flow","people"],"avoid":"one single idea","story":"Follow one letter across town."}
+ ]
+}

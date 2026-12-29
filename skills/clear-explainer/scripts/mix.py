@@ -1,4 +1,6 @@
 # Lays every recorded line on one track from narration_cues.json, then evens the loudness.
+# Optional in the same file: "fx": [[seconds, "pop", gain, rate, longest]] played from assets/sfx/<name>.mp3,
+# and "music": {"file": "assets/music/x.mp3", "db": -20}, turned down 9 dB more under the voice.
 # Run: uv run --no-project --with soundfile python -I mix.py
 import json, os, re, subprocess
 import numpy as np, soundfile as sf
@@ -13,6 +15,27 @@ for q in c['cues']:
     i = int(q['start'] * SR)
     assert i + len(a) <= len(out), f'{q["file"]} runs past the end of the film'
     out[i:i + len(a)] += a
+def load(f, rate=1):
+    """Any audio file as mono at SR; ffmpeg resamples it properly, so nothing hisses or crackles."""
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f'{P}/{f}', '-af', f'aresample={SR},asetrate={int(SR * rate)},aresample={SR}',
+                          '-ac', '1', '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, 'float32')
+
+
+voice = out.copy()
+for t, name, gain, rate, *cut in c.get('fx', []):
+    a = load(f'assets/sfx/{name}.mp3', rate)
+    i = int(t * SR)
+    a = a[:max(0, min(len(out) - i, int(cut[0] * SR) if cut and cut[0] else len(a)))]
+    out[i:i + len(a)] += a * gain
+if c.get('music'):
+    m = np.resize(load(c['music']['file']), len(out)).copy()
+    talk = np.convolve(np.abs(voice) > .01, np.ones(SR // 2) / (SR // 2), 'same').clip(0, .4) / .4  # half-second glide
+    m *= 10 ** ((c['music'].get('db', -20) - 9 * talk) / 20)
+    n = min(SR, len(m) // 4)
+    m[:n] *= np.linspace(0, 1, n)
+    m[-n:] *= np.linspace(1, 0, n)
+    out += m
 out *= min(1, .89 / max(np.abs(out).max(), 1e-9))
 os.makedirs(f'{P}/assets/narration', exist_ok=True)
 f = f'{P}/assets/narration/film.wav'

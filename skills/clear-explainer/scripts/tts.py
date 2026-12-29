@@ -48,9 +48,15 @@ def main():
     from kokoro_onnx import Kokoro
     home = os.path.expanduser('~/.cache/hyperframes/tts')
     k = Kokoro(f'{home}/models/kokoro-v1.0.onnx', f'{home}/voices/voices-v1.0.bin')
+    def style(v):
+        """'af_heart' is one voice; 'af_heart:60+af_bella:40' mixes two or more by weight."""
+        if '+' not in v:
+            return v
+        mix = [(n, float(g)) for n, g in (p.split(':') for p in v.split('+'))]
+        return sum(k.get_voice_style(n) * (g / sum(g for _, g in mix)) for n, g in mix)
     for n, w, t in todo:
         v, speed = voices[w]
-        a, sr = k.create(t, voice=v, speed=speed, lang='en-gb' if v[0] == 'b' else 'en-us')
+        a, sr = k.create(t, voice=style(v), speed=speed, lang='en-gb' if v[0] == 'b' else 'en-us')
         ix = np.where(np.abs(a) > .01)[0]
         a = a[max(0, ix[0] - 700):ix[-1] + 1900]  # trim silence at both ends
         a = a * (.085 / np.sqrt(np.mean(a[np.abs(a) > .02] ** 2)))  # same loudness for every voice

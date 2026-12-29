@@ -19,6 +19,7 @@ film may only promise what you saw it do. Fix what breaks instead of filming aro
 | Decide | Default |
 |---|---|
 | Story | Write 3, one line per beat, and let the user pick one. Build nothing yet |
+| Look | If `video-styles` is installed, offer its three best fits for the parts that are not the real product |
 | Length | 30 to 50 seconds |
 | Sound | A voice that explains, music under it, a few effects. Captions on from the start, as a track the viewer can turn off |
 | Text on screen | Only what the product or the story itself says. Captions or a strip along an edge only when the user asks |

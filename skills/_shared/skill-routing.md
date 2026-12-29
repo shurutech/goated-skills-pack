@@ -74,6 +74,7 @@ change and goes back through `issue-intake` sizing.
 | The task touches | Skill |
 |---|---|
 | A plan the business will act on: getting customers, converting leads, pricing, positioning | `research-and-attack` (this pack; it owns the flow, the rows below compose inside it) |
+| Any video or film: which style, story and voice, and how to build it | `video-styles` (this pack) first, then the row below that fits |
 | A page, guide, PDF or film the reader has to learn from | `clear-explainer` (this pack) |
 | A demo video, product film, README GIF, or an edit to one | `product-video` (this pack), with `hyperframes` for the build |
 | A website or landing page for a product or open source project | `product-site` (this pack), then `ui-self-audit` |

@@ -6,6 +6,9 @@ the order of work and the checks.
 
 ## Order of work
 
+If the `video-styles` skill is installed, start there: it picks the style, plans and attacks
+the story, and holds a build recipe for most styles. Steps 1 to 4 are then done by it.
+
 1. **Samples before the film.** Make one 10 to 15 second scene in 3 looks, and the same
    two sentences in 4 to 6 voices. Put them where the user can play them side by side.
    Build the full film only in the picked look and voice, then delete the rest. If the
@@ -31,12 +34,15 @@ changed lines. `scripts/mix.py` lays the lines on one track and evens the loudne
 `voices.json`:
 
 ```json
-{"voices": {"NARR": ["af_heart", 0.95], "SAM": ["am_puck", 1.05]},
+{"voices": {"NARR": ["af_heart:60+af_bella:40", 0.95], "SAM": ["am_puck", 1.05]},
  "say": [["AI", "A.I."]]}
 ```
 
+A voice is one name, or a mix with weights as in `NARR` above.
+
 Your build step writes `narration_cues.json`:
-`{"film": 90.0, "cues": [{"file": "intro_0.wav", "start": 0.8, "end": 6.1}]}`.
+`{"film": 90.0, "cues": [{"file": "intro_0.wav", "start": 0.8, "end": 6.1}]}`. Optional: `"fx": [[2.0, "pop", 0.3, 1]]`
+plays `assets/sfx/pop.mp3`, and `"music": {"file": "assets/music/x.mp3", "db": -20}` goes under the voice.
 Run any `npx hyperframes tts "test"` once first; it downloads the voice model.
 
 ## Checks on the built film

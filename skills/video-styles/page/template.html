@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pick a video style</title>
+<meta name="claude:search" content="Video style picker: playable samples of every explainer video style, with the topics each one fits, a story idea for each, and narrator voices to compare.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face{font-family:Road;src:url(data:font/woff2;base64,__FONT__) format("woff2");font-weight:100 900;font-display:block}
+:root,:root[data-theme]{color-scheme:dark;--g:#1b191e;--up:#28252c;--up2:#37333c;--ink:#ebe6e8;--dim:#aca5ae;--t:#c8953c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--g);color:var(--ink);font:500 17px/1.5 Road,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:var(--up);min-height:44px;border-radius:8px;padding:9px 16px}
+button:hover{background:var(--up2)}
+:focus-visible{outline:3px solid var(--t);outline-offset:3px}
+main{max-width:1360px;margin:0 auto;padding:clamp(14px,2.4vw,34px)}
+h1{font-size:clamp(30px,4.2vw,54px);font-weight:800;line-height:1.05;margin:0 0 18px;letter-spacing:-.015em;max-width:16ch}
+h2{font-size:clamp(22px,2.2vw,30px);font-weight:800;margin:56px 0 14px}
+p{margin:0}
+.show{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(290px,1fr);gap:clamp(18px,2.6vw,40px);align-items:end}
+.screen{position:relative;border-radius:10px;overflow:hidden;background:#000;aspect-ratio:16/9}
+.screen video{width:100%;height:100%;display:block}
+.screen video::cue{background:rgba(0,0,0,.8)}
+#sound{position:absolute;left:14px;top:14px;background:var(--ink);color:#1b191e;font-weight:700}
+#sound[hidden]{display:none}
+.about h3{font-size:clamp(28px,3vw,42px);font-weight:800;line-height:1.05;margin:0 0 10px}
+.about dl{margin:18px 0 20px;display:grid;gap:12px}
+.about dt{color:var(--dim);font-size:15px}
+.about dd{margin:0}
+.pick{background:var(--t);color:#17140f;font-weight:800;width:100%;min-height:52px}
+.pick:hover{background:var(--t);filter:brightness(1.12)}
+.ask{margin-top:44px}
+.ask h2{margin-top:0}
+.kinds{display:flex;flex-wrap:wrap;gap:8px}
+.kinds button[aria-pressed=true]{background:var(--ink);color:#1b191e;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:26px 20px;align-items:start}
+.grid.best{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));margin-top:22px}
+.tile{padding:0;align-self:start;background:none;text-align:left;display:block;border-radius:10px;min-width:0;transition:opacity .2s}
+.tile:hover{background:none}
+.tile span.v{display:block;position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;box-shadow:0 0 0 0 var(--c)}
+.tile:hover .v,.tile[aria-current=true] .v{box-shadow:0 0 0 3px var(--c)}
+.tile video,.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile video{opacity:0}.tile.on video{opacity:1}
+.tile b{display:block;font-size:19px;font-weight:800;margin:10px 0 2px}
+.tile small{display:block;font-size:16px;color:var(--dim);line-height:1.4}
+.voices{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.voice{display:flex;align-items:center;gap:14px;text-align:left;padding:12px 16px;min-height:64px;width:100%}
+.voice[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--t)}
+.voice i{flex:none;width:34px;height:26px;display:flex;align-items:center;gap:3px}
+.voice i::before,.voice i::after,.voice i u{content:"";flex:1;height:30%;background:var(--dim);border-radius:2px}
+.voice i u{height:85%}
+.voice.play i::before,.voice.play i::after,.voice.play i u{background:var(--t);animation:b .5s infinite alternate}
+.voice.play i u{animation-delay:-.25s}
+@keyframes b{from{height:20%}to{height:95%}}
+.voice span{line-height:1.3}.voice small{display:block;color:var(--dim);font-size:15px}
+#said{position:fixed;left:50%;bottom:22px;transform:translate(-50%,90px);background:var(--ink);color:#1b191e;font-weight:700;padding:12px 20px;border-radius:8px;transition:transform .25s;max-width:calc(100vw - 28px)}
+#said.up{transform:translate(-50%,0)}
+.note{color:var(--dim);font-size:16px;max-width:64ch;margin:0 0 16px}
+@media(max-width:860px){.show{grid-template-columns:1fr}.pick{width:100%}}
+@media(max-width:560px){.kinds button{flex:1 1 auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>What should your next video look like?</h1>
+<section class="show" aria-label="Selected style">
+ <div class="screen"><video id="big" playsinline controls muted preload="auto"></video><button id="sound">Play with sound</button></div>
+ <div class="about" aria-live="polite"><h3 id="n"></h3><p id="l"></p><dl><div><dt>A story it tells well</dt><dd id="st"></dd></div><div><dt>Leave it for</dt><dd id="av"></dd></div></dl><button class="pick" id="pick">Copy this pick</button></div>
+</section>
+<section class="ask"><h2>What is it about?</h2><div class="kinds" id="kinds"></div><div class="grid best" id="best"></div></section>
+<div id="all"></div>
+<section><h2>Who tells it?</h2><p class="note">The same line in every voice. The mixes are new. Tap to hear one, and it joins your pick.</p><div class="voices" id="voices"></div></section>
+</main>
+<div id="said" role="status"></div>
+<script>
+{
+const D=__DATA__;
+const $=i=>document.getElementById(i),el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.textContent=h;return e};
+const big=$('big'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,touch=matchMedia('(hover:none)').matches;
+let cur,kind=null,voice=null,snd=new Audio(),timer;
+const seen=new IntersectionObserver(es=>es.forEach(e=>touch&&!calm&&run(e.target,e.isIntersecting)),{threshold:.85});
+const run=(t,on)=>{let v=t.querySelector('video');if(on&&!v){v=el('video');Object.assign(v,{muted:true,loop:true,playsInline:true,src:'clips/'+t.dataset.id+'.mp4'});v.setAttribute('aria-hidden','true');v.onplaying=()=>t.classList.add('on');t.querySelector('.v').append(v)}if(!v)return;if(on)v.play().catch(()=>{});else{v.pause();t.classList.remove('on')}};
+const tile=s=>{const b=el('button','tile');b.dataset.id=s.id;b.style.setProperty('--c',s.tint);const v=el('span','v'),i=el('img');i.src='clips/'+s.id+'.jpg';i.alt='';i.loading='lazy';v.append(i);b.append(v,el('b','',s.name),el('small','',s.line));
+ b.onclick=()=>{show(s,true);document.querySelector('.show').scrollIntoView({behavior:calm?'auto':'smooth',block:'start'})};if(!calm&&!touch){b.onmouseenter=b.onfocus=()=>run(b,true);b.onmouseleave=b.onblur=()=>run(b,false)}seen.observe(b);return b};
+function show(s,loud){cur=s;document.documentElement.style.setProperty('--t',s.tint);[...big.querySelectorAll('track')].forEach(x=>x.remove());for(const k of big.textTracks)k.mode='disabled';
+ big.poster='clips/'+s.id+'.jpg';big.src='clips/'+s.id+'.mp4';
+ if(s.caps){const k=big.addTextTrack('captions','English '+s.name,'en');k.mode='showing';for(const [a,b,t] of s.caps)k.addCue(new VTTCue(a,b,t))}
+ big.muted=!loud;big.loop=!loud;$('sound').hidden=!!loud;if(loud||!calm)big.play().catch(()=>{});
+ $('n').textContent=s.name;$('l').textContent=s.line;$('st').textContent=s.story;$('av').textContent=s.avoid[0].toUpperCase()+s.avoid.slice(1)+'.';
+ document.querySelectorAll('.tile').forEach(t=>t.setAttribute('aria-current',t.dataset.id===s.id))}
+$('sound').onclick=()=>{snd.pause();big.loop=false;big.muted=false;big.currentTime=0;big.play();$('sound').hidden=true};
+big.onvolumechange=()=>{if(!big.muted)$('sound').hidden=true};big.onplay=()=>{if(!big.muted){snd.pause();document.querySelectorAll('.voice').forEach(v=>v.classList.remove('play'))}};
+const words=()=>`Make the video in the ${cur.name} style${kind?', about: '+D.topics[kind].toLowerCase():''}.${voice?' Voice: '+voice.name+' ('+voice.mix+').':''}`;
+$('pick').onclick=async()=>{const w=words();let ok=true;try{await navigator.clipboard.writeText(w)}catch{const a=el('textarea');a.value=w;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}say(ok?'Copied. Paste it to Claude with your topic.':w)};
+const say=t=>{$('said').textContent=t;$('said').classList.add('up');clearTimeout(timer);timer=setTimeout(()=>$('said').classList.remove('up'),3200)};
+for(const [k,t] of Object.entries(D.topics)){const b=el('button','',t);b.setAttribute('aria-pressed',false);b.onclick=()=>{kind=kind===k?null:k;for(const x of $('kinds').children)x.setAttribute('aria-pressed',x===b&&!!kind);$('best').replaceChildren(...(kind?D.best[k].map(i=>tile(D.styles.find(s=>s.id===i))):[]))};$('kinds').append(b)}
+for(const [g,t] of Object.entries(D.groups)){const L=D.styles.filter(s=>s.group===g);if(!L.length)continue;const s=el('section'),q=el('div','grid');s.append(el('h2','',t),q);q.append(...L.map(tile));$('all').append(s)}
+for(const v of D.voices){const b=el('button','voice'),i=el('i'),s=el('span');i.append(el('u'));s.append(el('b','',v.name),el('small','',v.note));b.append(i,s);b.setAttribute('aria-pressed',false);b.onclick=()=>{const was=b.classList.contains('play');document.querySelectorAll('.voice').forEach(x=>{x.classList.remove('play');x.setAttribute('aria-pressed',x===b)});voice=v;snd.pause();if(was)return;big.pause();snd.src='voices/'+v.id+'.mp4';snd.play();b.classList.add('play');snd.onended=()=>b.classList.remove('play')};$('voices').append(b)}
+show(D.styles[0]);
+}
+</script>
+</body>
+</html>
